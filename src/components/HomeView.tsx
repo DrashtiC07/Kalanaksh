@@ -116,6 +116,13 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
+      {/* Minimal Ornamental Divider */}
+      <div className="heritage-divider" aria-hidden="true">
+        <span className="heritage-divider__line" />
+        <span className="heritage-divider__gem">❖</span>
+        <span className="heritage-divider__line" />
+      </div>
+
       {/* Crafts Archive */}
       <section id="crafts-archive" className="crafts-section" aria-label="18 crafts archive">
         <div className="crafts-section__header">
