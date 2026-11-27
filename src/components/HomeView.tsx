@@ -122,20 +122,25 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
               className="craft-tile-card craft-tile-card--interactive"
               onClick={() => onOpenStudio(style.id)}
             >
+              {/* Pattern preview swatch */}
               <div
                 className="craft-tile-card__swatch"
                 style={{
                   backgroundImage: bg,
                   backgroundSize: `${tileSize}px ${tileSize}px`,
+                  backgroundRepeat: 'repeat',
                 }}
               />
-              <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.05rem' }}>
-                {style.name}
-              </strong>
-              <span className="craft-tile-card__region">{style.craft.region}</span>
-              <span style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
-                {style.shortDesc}
-              </span>
+              {/* Card meta */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', paddingTop: '0.1rem' }}>
+                <span className="craft-tile-card__region">{style.craft.region}</span>
+                <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1rem', lineHeight: 1.2, color: 'var(--ink-primary)' }}>
+                  {style.name}
+                </strong>
+                <span style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', lineHeight: 1.4 }}>
+                  {style.shortDesc}
+                </span>
+              </div>
             </button>
           ))}
         </div>

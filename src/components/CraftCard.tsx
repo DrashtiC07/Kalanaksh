@@ -5,43 +5,49 @@ interface CraftCardProps {
 }
 
 export function CraftCard({ craft }: CraftCardProps) {
-  const giText =
+  const giLabel =
     craft.giStatus === 'yes'
-      ? `GI-tagged${craft.giNote ? ` (${craft.giNote})` : ''}`
+      ? `GI-tagged${craft.giNote ? ` · ${craft.giNote}` : ''}`
       : craft.giStatus === 'no'
         ? 'Not GI-tagged'
         : 'GI status unverified';
 
   return (
-    <section className="panel" aria-label={`About ${craft.craftName}`}>
-      <h2 style={{ fontSize: '1.05rem', marginBottom: '0.6rem' }}>
-        About this craft
-      </h2>
+    <section
+      className="panel"
+      style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}
+      aria-label={`About ${craft.craftName}`}
+    >
+      {/* Header row */}
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--space-2)' }}>
+        <h2 style={{ fontSize: '0.95rem', fontFamily: 'var(--font-sans)', fontWeight: 700, margin: 0 }}>
+          About this craft
+        </h2>
+        <span className="gi-badge">{giLabel}</span>
+      </div>
+
+      {/* Key facts */}
       <dl className="craft-dl">
-        <div className="craft-dl__row">
-          <dt>Craft:</dt>
-          <dd>{craft.craftName}</dd>
-        </div>
-        <div className="craft-dl__row">
-          <dt>Region:</dt>
-          <dd>{craft.region}</dd>
-        </div>
-        <div className="craft-dl__row">
-          <dt>Community:</dt>
-          <dd>{craft.community}</dd>
-        </div>
-        <div className="craft-dl__row">
-          <dt>Recognition:</dt>
-          <dd>
-            <span className="gi-badge">{giText}</span>
-          </dd>
-        </div>
+        {[
+          ['Craft',     craft.craftName],
+          ['Region',    craft.region],
+          ['Community', craft.community],
+        ].map(([k, v]) => (
+          <div key={k} className="craft-dl__row">
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
       </dl>
-      <p style={{ fontSize: '0.88rem', color: 'var(--ink-secondary)', marginTop: '0.75rem' }}>
+
+      {/* How-made blurb */}
+      <p style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.55 }}>
         {craft.howMade}
       </p>
+
+      {/* Sources */}
       {craft.sources.length > 0 && (
-        <p style={{ fontSize: '0.8rem', margin: 0 }}>
+        <p style={{ fontSize: '0.78rem', color: 'var(--ink-tertiary)', margin: 0 }}>
           Sources:{' '}
           {craft.sources.map((src, i) => (
             <span key={src.url}>
