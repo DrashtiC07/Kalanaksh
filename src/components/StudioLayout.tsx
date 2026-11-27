@@ -1,69 +1,360 @@
-export function StudioLayout() {
+import { useMemo, useState } from 'react';
+import {
+  PATTERN_STYLES,
+  PNG_PRESETS,
+  downloadPng,
+  downloadSvg,
+  getDefaultOptions,
+  getStyleById,
+  tileToCss,
+  tileToDataUri,
+  tileToPatternSvg,
+  type Palette,
+  type PngSizePreset,
+  type StyleOptions,
+} from '../engine';
+import { CraftCard } from './CraftCard';
+
+type PreviewMode = 'tile' | 'wallpaper' | 'hero';
+
+interface StudioLayoutProps {
+  initialStyleId?: string;
+}
+
+export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps) {
+  const [styleId, setStyleId] = useState<string>(initialStyleId);
+  const style = useMemo(() => getStyleById(styleId), [styleId]);
+
+  const [options, setOptions] = useState<StyleOptions>(() =>
+    getDefaultOptions(style),
+  );
+  const [palette, setPalette] = useState<Palette>(() => style.presets[0]);
+  const [previewMode, setPreviewMode] = useState<PreviewMode>('tile');
+  const [pngPreset, setPngPreset] = useState<PngSizePreset>('square');
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => {
+      setToast((current) => (current === msg ? null : current));
+    }, 2600);
+  };
+
+  const handleSelectStyle = (nextId: string) => {
+    const next = getStyleById(nextId);
+    setStyleId(next.id);
+    setOptions(getDefaultOptions(next));
+    setPalette(next.presets[0]);
+  };
+
+  const { tile, size } = useMemo(
+    () => style.render(options, palette),
+    [style, options, palette],
+  );
+
+  const dataUri = useMemo(() => tileToDataUri(tile, size), [tile, size]);
+  const cssSnippet = useMemo(() => tileToCss(tile, size), [tile, size]);
+
+  const handleCopyCss = async () => {
+    try {
+      await navigator.clipboard.writeText(cssSnippet);
+      showToast('CSS copied to clipboard');
+    } catch {
+      showToast('Copy failed — select the code and copy manually');
+    }
+  };
+
+  const handleDownloadSvg = () => {
+    const fullSvg = tileToPatternSvg(tile, size, size * 4, size * 4);
+    downloadSvg(`taana-baana-${style.id}.svg`, fullSvg);
+    showToast('Downloaded SVG pattern');
+  };
+
+  const handleDownloadPng = async () => {
+    const preset = PNG_PRESETS[pngPreset];
+    try {
+      await downloadPng(
+        `taana-baana-${style.id}-${preset.width}x${preset.height}.png`,
+        tile,
+        size,
+        preset.width,
+        preset.height,
+      );
+      showToast(`Downloaded ${preset.width}×${preset.height} PNG`);
+    } catch {
+      showToast('PNG export failed in this browser');
+    }
+  };
+
+  const previewBgSize =
+    previewMode === 'wallpaper'
+      ? `${Math.round(size * 0.65)}px ${Math.round(size * 0.65)}px`
+      : `${size}px ${size}px`;
+
   return (
     <div className="studio-grid">
       <aside className="panel" aria-label="Pattern controls">
-        <h2 className="panel__heading">Controls</h2>
-        <div className="placeholder-box">
-          Style picker, craft controls, and palette swatches will be wired up in
-          Phase 2.
+        <div className="control-group">
+          <div className="control-label">
+            <span>Craft</span>
+          </div>
+          <div className="pill-group" role="group" aria-label="Craft style">
+            {PATTERN_STYLES.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`btn btn--sm ${s.id === style.id ? 'btn--active' : ''}`}
+                onClick={() => handleSelectStyle(s.id)}
+                aria-pressed={s.id === style.id}
+              >
+                {s.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {style.controls.map((ctrl) => {
+          if (ctrl.type === 'select') {
+            return (
+              <div className="control-group" key={ctrl.key}>
+                <div className="control-label">
+                  <span>{ctrl.label}</span>
+                </div>
+                <div className="pill-group" role="group" aria-label={ctrl.label}>
+                  {ctrl.options.map((opt) => {
+                    const active = options[ctrl.key] === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        className={`btn btn--sm ${active ? 'btn--active' : ''}`}
+                        onClick={() =>
+                          setOptions((prev) => ({ ...prev, [ctrl.key]: opt.value }))
+                        }
+                        aria-pressed={active}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          }
+
+          if (ctrl.type === 'range') {
+            const val = Number(options[ctrl.key] ?? ctrl.defaultValue);
+            const inputId = `ctrl-${style.id}-${ctrl.key}`;
+            return (
+              <div className="control-group" key={ctrl.key}>
+                <label className="control-label" htmlFor={inputId}>
+                  <span>{ctrl.label}</span>
+                  <span className="control-value">
+                    {val}
+                    {ctrl.unit ?? ''}
+                  </span>
+                </label>
+                <input
+                  id={inputId}
+                  type="range"
+                  className="range-input"
+                  min={ctrl.min}
+                  max={ctrl.max}
+                  step={ctrl.step}
+                  value={val}
+                  aria-valuetext={`${val}${ctrl.unit ?? ''}`}
+                  onChange={(e) =>
+                    setOptions((prev) => ({
+                      ...prev,
+                      [ctrl.key]: Number(e.target.value),
+                    }))
+                  }
+                />
+              </div>
+            );
+          }
+
+          return null;
+        })}
+
+        <div className="control-group" style={{ marginBottom: 0 }}>
+          <div className="control-label">
+            <span>Palette</span>
+          </div>
+          <div className="swatch-row" role="group" aria-label="Palette presets">
+            {style.presets.map((preset) => {
+              const isSelected =
+                preset.ground === palette.ground &&
+                preset.main === palette.main &&
+                preset.accent === palette.accent;
+              return (
+                <button
+                  key={preset.name ?? preset.ground}
+                  type="button"
+                  className={`swatch-btn ${isSelected ? 'swatch-btn--active' : ''}`}
+                  onClick={() => setPalette(preset)}
+                  aria-label={`Select palette ${preset.name ?? preset.ground}`}
+                  aria-pressed={isSelected}
+                  title={preset.name}
+                >
+                  <span style={{ backgroundColor: preset.ground }} />
+                  <span style={{ backgroundColor: preset.main }} />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="color-pickers">
+            <label className="color-field">
+              <span>Ground</span>
+              <input
+                type="color"
+                value={palette.ground}
+                onChange={(e) =>
+                  setPalette((p) => ({ ...p, name: 'Custom', ground: e.target.value }))
+                }
+              />
+            </label>
+            <label className="color-field">
+              <span>Main</span>
+              <input
+                type="color"
+                value={palette.main}
+                onChange={(e) =>
+                  setPalette((p) => ({ ...p, name: 'Custom', main: e.target.value }))
+                }
+              />
+            </label>
+            <label className="color-field">
+              <span>Accent</span>
+              <input
+                type="color"
+                value={palette.accent}
+                onChange={(e) =>
+                  setPalette((p) => ({ ...p, name: 'Custom', accent: e.target.value }))
+                }
+              />
+            </label>
+          </div>
         </div>
       </aside>
 
       <section className="preview-column" aria-label="Pattern preview and export">
-        <div className="panel">
-          <div className="preview-toolbar">
-            <h2 className="panel__heading" style={{ borderBottom: 0, marginBottom: 0, paddingBottom: 0 }}>
-              Preview
-            </h2>
-            <div className="preview-tabs" role="group" aria-label="Preview mode">
-              <button type="button" className="btn btn--active" disabled>
+        <div className="preview-frame">
+          <span className="washi-tape" aria-hidden="true" />
+          <div
+            className={`preview-canvas ${previewMode === 'hero' ? 'preview-canvas--hero' : ''}`}
+            style={{
+              backgroundImage: `url("${dataUri}")`,
+              backgroundSize: previewBgSize,
+              backgroundRepeat: 'repeat',
+            }}
+            role="img"
+            aria-label={`Seamless ${style.name} pattern preview in ${previewMode} mode`}
+          >
+            {previewMode === 'hero' && (
+              <div className="hero-sample-card">
+                <h3 style={{ marginBottom: '0.4rem' }}>Website hero preview</h3>
+                <p style={{ fontSize: '0.88rem', marginBottom: 0 }}>
+                  Your seamless tile sits behind content cards, headers, or
+                  posters without visible seams.
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="preview-meta">
+            <p className="craft-disclaimer">
+              A simple geometric pattern inspired by {style.name}. Not a handmade
+              textile.
+            </p>
+            <div className="pill-group" role="group" aria-label="Preview mode">
+              <button
+                type="button"
+                className={`btn btn--sm ${previewMode === 'tile' ? 'btn--active' : ''}`}
+                onClick={() => setPreviewMode('tile')}
+                aria-pressed={previewMode === 'tile'}
+              >
                 Tile
               </button>
-              <button type="button" className="btn" disabled>
+              <button
+                type="button"
+                className={`btn btn--sm ${previewMode === 'wallpaper' ? 'btn--active' : ''}`}
+                onClick={() => setPreviewMode('wallpaper')}
+                aria-pressed={previewMode === 'wallpaper'}
+              >
                 Wallpaper
               </button>
-              <button type="button" className="btn" disabled>
+              <button
+                type="button"
+                className={`btn btn--sm ${previewMode === 'hero' ? 'btn--active' : ''}`}
+                onClick={() => setPreviewMode('hero')}
+                aria-pressed={previewMode === 'hero'}
+              >
                 Website hero
               </button>
             </div>
           </div>
-
-          <div className="preview-canvas" style={{ marginTop: '0.75rem' }}>
-            Seamless SVG tile preview will appear here in Phase 2.
-          </div>
-
-          <p className="craft-disclaimer" style={{ marginTop: '0.75rem' }}>
-            A simple geometric pattern inspired by Gujarat&apos;s textile crafts. Not a
-            handmade textile.
-          </p>
         </div>
 
-        <div className="panel">
-          <h2 className="panel__heading">Export</h2>
-          <div className="export-bar">
-            <button type="button" className="btn btn--primary" disabled>
-              Copy CSS
-            </button>
-            <button type="button" className="btn" disabled>
-              Download SVG
-            </button>
-            <button type="button" className="btn" disabled>
-              Download PNG
-            </button>
-          </div>
-          <pre className="code-preview">
-            <code>{`/* CSS background-image snippet will appear here in Phase 2 */`}</code>
-          </pre>
-        </div>
+        <div className="studio-bottom-grid">
+          <CraftCard craft={style.craft} />
 
-        <div className="panel">
-          <h2 className="panel__heading">About this craft</h2>
-          <div className="placeholder-box">
-            Craft details, region, community, GI status, and source links will
-            appear here alongside each style.
-          </div>
+          <section className="code-card" aria-label="Export CSS, SVG, or PNG">
+            <span className="code-card__label">CSS &amp; Downloads</span>
+            <pre className="code-preview">
+              <code>{cssSnippet}</code>
+            </pre>
+            <div className="export-bar">
+              <button
+                type="button"
+                className="btn btn--gold btn--sm"
+                onClick={handleCopyCss}
+              >
+                Copy CSS
+              </button>
+              <button
+                type="button"
+                className="btn btn--sm"
+                onClick={handleDownloadSvg}
+                style={{ color: '#211a14' }}
+              >
+                SVG
+              </button>
+              <button
+                type="button"
+                className="btn btn--sm"
+                onClick={handleDownloadPng}
+                style={{ color: '#211a14' }}
+              >
+                PNG
+              </button>
+              <label className="skip-link" htmlFor="png-size-select">
+                PNG export size
+              </label>
+              <select
+                id="png-size-select"
+                className="png-select"
+                aria-label="PNG export size"
+                value={pngPreset}
+                onChange={(e) => setPngPreset(e.target.value as PngSizePreset)}
+              >
+                {Object.entries(PNG_PRESETS).map(([key, val]) => (
+                  <option key={key} value={key}>
+                    {val.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </section>
         </div>
       </section>
+
+      {toast && (
+        <div className="toast" role="status" aria-live="polite">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }

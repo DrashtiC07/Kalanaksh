@@ -1,5 +1,5 @@
 export type Theme = 'light' | 'dark';
-export type View = 'studio' | 'credits';
+export type View = 'home' | 'studio' | 'credits';
 
 interface HeaderProps {
   theme: Theme;
@@ -17,17 +17,26 @@ export function Header({
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <div className="site-brand">
-          <h1 className="site-brand__title">Taana Baana</h1>
-          <span className="site-brand__subtitle">
-            Seamless pattern studio inspired by Gujarat&apos;s textile crafts
-          </span>
-        </div>
+        <button
+          type="button"
+          className="site-brand"
+          onClick={() => onSelectView('home')}
+        >
+          <span className="site-brand__title">Taana Baana</span>
+        </button>
 
         <nav className="site-nav" aria-label="Primary">
           <button
             type="button"
-            className={`btn ${activeView === 'studio' ? 'btn--active' : ''}`}
+            className={`nav-link ${activeView === 'home' ? 'nav-link--active' : ''}`}
+            onClick={() => onSelectView('home')}
+            aria-current={activeView === 'home' ? 'page' : undefined}
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            className={`nav-link ${activeView === 'studio' ? 'nav-link--active' : ''}`}
             onClick={() => onSelectView('studio')}
             aria-current={activeView === 'studio' ? 'page' : undefined}
           >
@@ -35,7 +44,7 @@ export function Header({
           </button>
           <button
             type="button"
-            className={`btn ${activeView === 'credits' ? 'btn--active' : ''}`}
+            className={`nav-link ${activeView === 'credits' ? 'nav-link--active' : ''}`}
             onClick={() => onSelectView('credits')}
             aria-current={activeView === 'credits' ? 'page' : undefined}
           >
@@ -43,11 +52,18 @@ export function Header({
           </button>
           <button
             type="button"
-            className="btn"
+            className="btn btn--sm"
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
           >
             {theme === 'light' ? 'Dark theme' : 'Light theme'}
+          </button>
+          <button
+            type="button"
+            className="btn btn--dark btn--sm"
+            onClick={() => onSelectView('studio')}
+          >
+            Open the studio
           </button>
         </nav>
       </div>
