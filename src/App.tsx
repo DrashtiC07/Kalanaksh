@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { CreditsView } from './components/CreditsView';
+import { Footer } from './components/Footer';
 import { Header, type Theme, type View } from './components/Header';
 import { HomeView } from './components/HomeView';
 
@@ -57,39 +58,7 @@ export function App() {
         {activeView === 'credits' && <CreditsView />}
       </main>
 
-      <footer className="site-footer">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-          <span style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>
-            Taana Baana (તાણા બાણા) · Living Textile Archive of Gujarat
-          </span>
-          <span style={{ fontSize: '0.76rem', color: 'var(--ink-tertiary)' }}>
-            Sabarmati Banks · 23.0225° N, 72.5714° E · Pure Mathematical Vector Geometry · MIT License
-          </span>
-        </div>
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-          <button
-            type="button"
-            className="nav-link"
-            onClick={() => setActiveView('home')}
-          >
-            Home
-          </button>
-          <button
-            type="button"
-            className="nav-link"
-            onClick={() => openStudio('bandhani')}
-          >
-            Studio
-          </button>
-          <button
-            type="button"
-            className="nav-link"
-            onClick={() => setActiveView('credits')}
-          >
-            Credits &amp; Ethics
-          </button>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

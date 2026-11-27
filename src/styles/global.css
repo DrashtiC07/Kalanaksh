@@ -562,10 +562,60 @@ a { color: var(--accent); text-decoration: none; }
 .code-preview code { display: block; word-break: break-all; overflow-wrap: break-word; white-space: pre-wrap; }
 [data-theme='dark'] .code-preview { color: var(--ink-primary); }
 
-.png-select {
+/* ─── Custom Apple-Style Dropdown ─── */
+.custom-select {
+  position: relative;
+  display: inline-block;
+}
+.custom-select__trigger {
+  display: inline-flex; align-items: center; gap: 0.45rem;
   background-color: var(--bg-elevated); color: var(--ink-primary);
   border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
-  padding: 0.3rem 0.65rem; font-size: 0.775rem; cursor: pointer;
+  padding: 0.32rem 0.78rem; font-size: 0.78rem; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.custom-select__trigger:hover,
+.custom-select__trigger--open {
+  background-color: var(--bg-surface);
+  border-color: var(--accent);
+}
+.custom-select__chevron {
+  transition: transform 0.2s var(--ease-apple);
+  color: var(--ink-tertiary);
+}
+.custom-select__chevron--open {
+  transform: rotate(180deg);
+}
+.custom-select__menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 55;
+  min-width: 225px; margin: 0; padding: 4px; list-style: none;
+  background-color: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  animation: dropdown-in 0.18s var(--ease-apple) both;
+}
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.custom-select__option {
+  width: 100%; background: transparent; border: none;
+  padding: 0.48rem 0.7rem; border-radius: var(--radius-sm);
+  font-size: 0.8rem; color: var(--ink-primary); text-align: left;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  transition: background-color 0.12s ease;
+}
+.custom-select__option:hover {
+  background-color: var(--bg-surface);
+}
+.custom-select__option--active {
+  background-color: var(--accent-subtle);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 /* ─── Craft Info DL ─── */
@@ -594,12 +644,82 @@ a { color: var(--accent); text-decoration: none; }
   to   { transform: translateY(0) scale(1);       opacity: 1; }
 }
 
-/* ─── Footer ─── */
-.site-footer {
-  max-width: min(1380px, 94vw); margin: 0 auto;
-  padding: var(--space-6) var(--space-4); border-top: 1px solid var(--border);
+/* ─── Animated Heritage Footer (Gujarat Garba & Stepwell Frieze) ─── */
+.heritage-footer {
+  margin-top: var(--space-7);
+  border-top: 1px solid var(--border);
+  background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-surface) 60%, transparent) 100%);
+  overflow: hidden;
+}
+.heritage-footer__scene {
+  max-width: min(1380px, 96vw);
+  margin: 0 auto;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: var(--ink-primary);
+}
+.heritage-footer__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.heritage-footer__bar {
+  max-width: min(1380px, 94vw);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border);
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: var(--space-3); font-size: 0.84rem; color: var(--ink-secondary);
+  gap: var(--space-2); font-size: 0.8rem; color: var(--ink-tertiary);
+}
+
+/* Smooth GPU-accelerated Garba dance rhythm */
+.hf-dancer {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+.hf-dancer--1 { animation: garba-sway 3.2s ease-in-out infinite; }
+.hf-dancer--2 { animation: garba-sway-alt 3.2s ease-in-out infinite 0.4s; }
+.hf-dancer--3 { animation: garba-sway 3.2s ease-in-out infinite 0.8s; }
+.hf-dancer--4 { animation: garba-sway-alt 3.2s ease-in-out infinite 1.2s; }
+
+.hf-skirt {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: skirt-twirl 1.6s ease-in-out infinite alternate;
+}
+
+.hf-toran {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: toran-sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes garba-sway {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  25%      { transform: translateY(-4px) rotate(0deg); }
+  50%      { transform: translateY(0) rotate(2.5deg); }
+  75%      { transform: translateY(-3px) rotate(0deg); }
+}
+@keyframes garba-sway-alt {
+  0%, 100% { transform: translateY(0) rotate(2.5deg); }
+  25%      { transform: translateY(-3px) rotate(0deg); }
+  50%      { transform: translateY(-4px) rotate(-2.5deg); }
+  75%      { transform: translateY(0) rotate(0deg); }
+}
+@keyframes skirt-twirl {
+  0%   { transform: scaleX(0.96); }
+  100% { transform: scaleX(1.05); }
+}
+@keyframes toran-sway {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-dancer, .hf-skirt, .hf-toran { animation: none; }
 }
 
 /* ─── Responsive ─── */

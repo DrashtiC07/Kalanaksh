@@ -28,7 +28,7 @@ export function Header({
           <Logo size={30} />
           <div className="site-brand__text">
             <span className="site-brand__title">Taana Baana</span>
-            <span className="site-brand__sub">ગુજરાત વસ્ત્ર કળા</span>
+            <span className="site-brand__sub">Gujarat Textile Studio</span>
           </div>
         </button>
 

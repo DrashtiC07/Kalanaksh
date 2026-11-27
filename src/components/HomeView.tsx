@@ -14,21 +14,6 @@ interface HomeViewProps {
 
 type CraftFilter = 'all' | 'kutch' | 'saurashtra' | 'north' | 'central';
 
-const GUJARATI_CRAFT_NAMES: Record<string, string> = {
-  bandhani: 'બાંધણી',
-  patola: 'પટોળા',
-  ajrakh: 'અજરખ',
-  sodagari: 'સોદાગરી',
-  sujani: 'સુજની',
-  lippan: 'લીંપણ',
-  tangaliya: 'તાંગલિયા',
-  rabari: 'રબારી',
-  kathi: 'કાઠી',
-  mashru: 'મશરૂ',
-  rogan: 'રોગન',
-  pachedi: 'પછેડી',
-};
-
 export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
   const [filter, setFilter] = useState<CraftFilter>('all');
 
@@ -81,22 +66,18 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
 
   return (
     <div className="home-container">
-      {/* Minimal Editorial Hero */}
+      {/* Minimal Global Hero */}
       <section className="hero" aria-label="Introduction">
         <div className="hero__content">
-          <div className="heritage-eyebrow">
-            <span>ગુર્જર વસ્ત્ર શિલ્પ</span>
-            <span className="heritage-eyebrow__dot">·</span>
-            <span>GUJARAT TEXTILE ARCHIVE</span>
-          </div>
+          <div className="heritage-eyebrow">GUJARAT TEXTILE ARCHIVE</div>
 
           <h1 className="hero__title">
             Living patterns from the looms of Gujarat.
           </h1>
 
           <p className="hero__lead">
-            Twelve regional textile and mural geometries rendered in pure
-            mathematical SVG. Customize palettes and copy ready-to-use CSS.
+            Twelve regional textile and mural geometries in pure vector SVG.
+            Customize palettes and export CSS, React, or PNGs.
           </p>
 
           <div className="hero__actions">
@@ -107,9 +88,6 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
             >
               Open Studio
             </button>
-            <a className="btn btn--outline btn--lg" href="#crafts-archive">
-              Explore Archive
-            </a>
           </div>
         </div>
 
@@ -123,7 +101,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
             }}
           >
             <span className="washi-tape washi-tape--gold" />
-            <span className="polaroid-caption">Patan Patola · પટોળા</span>
+            <span className="polaroid-caption">Patan Patola</span>
           </div>
           <div
             className="swatch-polaroid swatch-polaroid--front"
@@ -133,26 +111,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
             }}
           >
             <span className="washi-tape washi-tape--terracotta" />
-            <span className="polaroid-caption">Nirona Rogan · રોગન</span>
-          </div>
-
-          <div className="heritage-seal">
-            <svg viewBox="0 0 100 100" className="heritage-seal__svg" aria-hidden="true">
-              <path
-                id="curve"
-                d="M 20 50 A 30 30 0 1 1 80 50 A 30 30 0 1 1 20 50"
-                fill="none"
-              />
-              <text className="heritage-seal__text">
-                <textPath href="#curve">
-                  · GUJARAT HERITAGE · PURE VECTOR ·
-                </textPath>
-              </text>
-            </svg>
-            <div className="heritage-seal__center">
-              <span>૧૨</span>
-              <small>CRAFTS</small>
-            </div>
+            <span className="polaroid-caption">Nirona Rogan</span>
           </div>
         </div>
       </section>
@@ -160,12 +119,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
       {/* Crafts Archive */}
       <section id="crafts-archive" className="crafts-section" aria-label="12 crafts archive">
         <div className="crafts-section__header">
-          <div>
-            <h2 className="section-title">The Craft Archive</h2>
-            <p className="crafts-section__sub">
-              Select a tradition to customize its geometry and dye palette.
-            </p>
-          </div>
+          <h2 className="section-title">12 Heritage Crafts</h2>
 
           <div className="filter-segmented" role="group" aria-label="Filter crafts by region">
             {(
@@ -217,12 +171,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
                 <span className="craft-tile-card__region">
                   {style.craft.region.replace(', Gujarat', '')}
                 </span>
-                <div className="craft-tile-card__title-row">
-                  <strong className="craft-tile-card__title">{style.name}</strong>
-                  <span className="craft-tile-card__gujarati">
-                    {GUJARATI_CRAFT_NAMES[style.id] ?? ''}
-                  </span>
-                </div>
+                <strong className="craft-tile-card__title">{style.name}</strong>
                 <p className="craft-tile-card__desc">{style.shortDesc}</p>
               </div>
             </button>
@@ -242,7 +191,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
           className="promise-band__link"
           onClick={() => onNavigate('credits')}
         >
-          Artisan credits &amp; sources →
+          Artisan credits →
         </button>
       </section>
     </div>

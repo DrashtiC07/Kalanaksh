@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   PATTERN_STYLES,
   PNG_PRESETS,
@@ -64,8 +64,28 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [codeTab, setCodeTab] = useState<CodeTab>('css');
   const [pngPreset, setPngPreset] = useState<PngSizePreset>('square');
+  const [pngMenuOpen, setPngMenuOpen] = useState(false);
+  const pngMenuRef = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!pngMenuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (pngMenuRef.current && !pngMenuRef.current.contains(e.target as Node)) {
+        setPngMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPngMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [pngMenuOpen]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -442,7 +462,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
           style={{ width: '100%' }}
           onClick={handleSurpriseMe}
         >
-          ✦ Throw the Shuttle / કાંતો (Surprise)
+          Surprise me
         </button>
       </aside>
 
@@ -611,22 +631,55 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                 </svg>
                 PNG
               </button>
-              <label className="skip-link" htmlFor="png-size-select">
-                PNG export size
-              </label>
-              <select
-                id="png-size-select"
-                className="png-select"
-                aria-label="PNG export size"
-                value={pngPreset}
-                onChange={(e) => setPngPreset(e.target.value as PngSizePreset)}
-              >
-                {Object.entries(PNG_PRESETS).map(([key, val]) => (
-                  <option key={key} value={key}>
-                    {val.label}
-                  </option>
-                ))}
-              </select>
+              <div className="custom-select" ref={pngMenuRef}>
+                <button
+                  type="button"
+                  id="png-size-select"
+                  className={`custom-select__trigger ${pngMenuOpen ? 'custom-select__trigger--open' : ''}`}
+                  aria-haspopup="listbox"
+                  aria-expanded={pngMenuOpen}
+                  aria-label="PNG export size"
+                  onClick={() => setPngMenuOpen((prev) => !prev)}
+                >
+                  <span>{PNG_PRESETS[pngPreset].label}</span>
+                  <svg
+                    className={`custom-select__chevron ${pngMenuOpen ? 'custom-select__chevron--open' : ''}`}
+                    width="12"
+                    height="12"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+                {pngMenuOpen && (
+                  <ul className="custom-select__menu" role="listbox" aria-label="PNG export size options">
+                    {Object.entries(PNG_PRESETS).map(([key, val]) => {
+                      const selected = pngPreset === key;
+                      return (
+                        <li key={key} role="option" aria-selected={selected}>
+                          <button
+                            type="button"
+                            className={`custom-select__option ${selected ? 'custom-select__option--active' : ''}`}
+                            onClick={() => {
+                              setPngPreset(key as PngSizePreset);
+                              setPngMenuOpen(false);
+                            }}
+                          >
+                            <span>{val.label}</span>
+                            {selected && (
+                              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8.5l3.5 3.5 6.5-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                            )}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
             </div>
           </div>
 
