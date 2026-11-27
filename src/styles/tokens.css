@@ -1,32 +1,34 @@
-/* Theme tokens — Rich Indian Heritage (Sandstone, Teak, Vermilion, Antique Brass) + Apple precision */
+/* Theme tokens — Soft Cool Indian Heritage (Udaipur Marble, Midnight Indigo, Lotus Rose, Peacock Teal) */
 
 :root {
-  --bg-page:     #f4efe6; /* Sun-warmed sandstone / raw khadi */
-  --bg-surface:  #ebe3d5; /* Aged parchment */
-  --bg-elevated: #fbf8f3; /* Warm ivory paper */
-  --bg-code:     #efe9de;
-  --bg-espresso: #1c140e; /* Deep carved teakwood */
+  --bg-page:     #f7f7fa; /* Cool Udaipur white marble */
+  --bg-surface:  #eeeef4; /* Soft misty stone */
+  --bg-elevated: #ffffff; /* Pure crisp paper */
+  --bg-code:     #f2f2f7;
+  --bg-espresso: #172136; /* Royal Midnight Indigo (Neel) */
 
-  --ink-primary:       #1c140e;
-  --ink-secondary:     #5a4c3e;
-  --ink-tertiary:      #8a7968;
-  --ink-on-accent:     #fbf8f3;
-  --ink-on-dark:       #f5efe4;
-  --ink-on-dark-muted: #c2b4a1;
+  --ink-primary:       #161b26;
+  --ink-secondary:     #515868;
+  --ink-tertiary:      #838a9b;
+  --ink-on-accent:     #ffffff;
+  --ink-on-dark:       #f5f7fb;
+  --ink-on-dark-muted: #b8c1d4;
 
-  /* Authentic Indian Mineral & Dye Pigments */
-  --accent:        #8c241b; /* Deep Kumkum / Madder Vermilion */
-  --accent-hover:  #701a13;
-  --accent-subtle: rgba(140, 36, 27, 0.08);
+  /* Soft Indian Lotus & Peacock Accents */
+  --accent:        #a8334c; /* Royal Lotus Crimson */
+  --accent-hover:  #8c263c;
+  --accent-subtle: rgba(168, 51, 76, 0.08);
 
-  --gold-accent:   #b08535; /* Burnished Temple Brass */
-  --gold-subtle:   rgba(176, 133, 53, 0.11);
-  --gold-border:   rgba(176, 133, 53, 0.25);
-  --tape-gold:     rgba(196, 154, 72, 0.82);
+  --gold-accent:   #246a73; /* Soft Peacock Teal */
+  --gold-subtle:   rgba(36, 106, 115, 0.09);
+  --gold-border:   rgba(36, 106, 115, 0.22);
+  --tape-gold:     rgba(190, 146, 158, 0.55); /* Soft dusty rose washi tape */
 
-  --border:        rgba(28, 20, 14, 0.09);
-  --border-strong: rgba(28, 20, 14, 0.18);
-  --focus-ring:    #8c241b;
+  --indigo-accent: #1d2d44;
+
+  --border:        rgba(22, 27, 38, 0.08);
+  --border-strong: rgba(22, 27, 38, 0.16);
+  --focus-ring:    #a8334c;
 
   --font-serif: Georgia, 'Times New Roman', serif;
   --font-sans:  -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -46,40 +48,42 @@
   --space-6: 2.25rem;
   --space-7: 3.25rem;
 
-  --shadow-sm: 0 1px 2px rgba(28, 20, 14, 0.04), 0 4px 12px rgba(28, 20, 14, 0.03);
-  --shadow-md: 0 6px 18px -4px rgba(28, 20, 14, 0.08), 0 2px 6px rgba(28, 20, 14, 0.04);
-  --shadow-hover: 0 18px 38px -10px rgba(28, 20, 14, 0.14), 0 4px 12px rgba(28, 20, 14, 0.05);
-  --shadow-lg: 0 12px 32px rgba(28, 20, 14, 0.12), 0 28px 64px rgba(28, 20, 14, 0.14);
+  --shadow-sm: 0 1px 2px rgba(22, 27, 38, 0.04), 0 4px 12px rgba(22, 27, 38, 0.03);
+  --shadow-md: 0 6px 18px -4px rgba(22, 27, 38, 0.08), 0 2px 6px rgba(22, 27, 38, 0.04);
+  --shadow-hover: 0 18px 38px -10px rgba(22, 27, 38, 0.13), 0 4px 12px rgba(22, 27, 38, 0.05);
+  --shadow-lg: 0 12px 32px rgba(22, 27, 38, 0.12), 0 28px 64px rgba(22, 27, 38, 0.14);
 
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme='dark'] {
-  --bg-page:     #120e0b; /* Deep roasted teak / kohl */
-  --bg-surface:  #1b1510;
-  --bg-elevated: #221b15;
-  --bg-code:     #18130f;
-  --bg-espresso: #0a0705;
+  --bg-page:     #0e1118; /* Cool Midnight Indigo */
+  --bg-surface:  #151a24;
+  --bg-elevated: #1c2230;
+  --bg-code:     #141822;
+  --bg-espresso: #090c12;
 
-  --ink-primary:       #f4ede2;
-  --ink-secondary:     #c4b6a3;
-  --ink-tertiary:      #8c7d6b;
-  --ink-on-accent:     #120e0b;
-  --ink-on-dark:       #f4ede2;
-  --ink-on-dark-muted: #c4b6a3;
+  --ink-primary:       #f2f4f9;
+  --ink-secondary:     #b6bece;
+  --ink-tertiary:      #7f889b;
+  --ink-on-accent:     #0e1118;
+  --ink-on-dark:       #f2f4f9;
+  --ink-on-dark-muted: #b6bece;
 
-  --accent:        #d96b52;
-  --accent-hover:  #e88068;
-  --accent-subtle: rgba(217, 107, 82, 0.14);
+  --accent:        #e46d84; /* Soft Lotus Rose */
+  --accent-hover:  #ef869a;
+  --accent-subtle: rgba(228, 109, 132, 0.14);
 
-  --gold-accent:   #d4aa5a;
-  --gold-subtle:   rgba(212, 170, 90, 0.14);
-  --gold-border:   rgba(212, 170, 90, 0.28);
-  --tape-gold:     rgba(212, 170, 90, 0.72);
+  --gold-accent:   #58b4b8; /* Soft Peacock Turquoise */
+  --gold-subtle:   rgba(88, 180, 184, 0.14);
+  --gold-border:   rgba(88, 180, 184, 0.28);
+  --tape-gold:     rgba(228, 109, 132, 0.45);
 
-  --border:        rgba(244, 237, 226, 0.09);
-  --border-strong: rgba(244, 237, 226, 0.18);
-  --focus-ring:    #d96b52;
+  --indigo-accent: #2c405e;
+
+  --border:        rgba(242, 244, 249, 0.09);
+  --border-strong: rgba(242, 244, 249, 0.18);
+  --focus-ring:    #e46d84;
 
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
