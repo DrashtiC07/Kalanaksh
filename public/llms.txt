@@ -1,0 +1,15 @@
+# Taana Baana
+
+> Free seamless SVG & CSS pattern engine inspired by Gujarat's textile crafts.
+
+## Install
+npm i taana-baana
+
+## Pure Engine API (src/engine/index.ts)
+- Styles: bandhaniStyle, patolaStyle, ajrakhStyle, sodagariStyle, sujaniStyle
+- Helpers: getStyleById(id), getDefaultOptions(style), tileToSvg(tile, size), tileToDataUri(tile, size), tileToCss(tile, size)
+
+## Ethics
+- Always describe output as "inspired by [craft]", never "authentic" or handmade.
+- No deity, religious, or human figure imagery.
+- Zero external network calls or trackers.

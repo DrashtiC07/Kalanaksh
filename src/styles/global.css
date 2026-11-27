@@ -829,4 +829,14 @@ a {
   .page-main {
     padding: var(--space-3);
   }
+
+  .panel,
+  .preview-frame,
+  .usage-card {
+    padding: var(--space-3);
+  }
+
+  .color-pickers {
+    grid-template-columns: 1fr;
+  }
 }

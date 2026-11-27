@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
+import { CreditsView } from './components/CreditsView';
 import { Header, type Theme, type View } from './components/Header';
 import { HomeView } from './components/HomeView';
 
@@ -53,15 +54,7 @@ export function App() {
             />
           </Suspense>
         )}
-        {activeView === 'credits' && (
-          <section className="panel" aria-label="Credits">
-            <h2>Credits</h2>
-            <p style={{ color: 'var(--ink-secondary)' }}>
-              Community acknowledgements, GI registry links, and artisan
-              support resources will be built in Phase 5.
-            </p>
-          </section>
-        )}
+        {activeView === 'credits' && <CreditsView />}
       </main>
 
       <footer className="site-footer">
