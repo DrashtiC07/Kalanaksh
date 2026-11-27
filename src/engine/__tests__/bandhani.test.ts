@@ -40,7 +40,7 @@ describe('Bandhani seamless tile engine', () => {
         expect(svg).toContain(`viewBox="0 0 ${size} ${size}"`);
 
         const css = tileToCss(tile, size);
-        expect(css).toContain('background-image: url("data:image/svg+xml;utf8,');
+        expect(css).toContain('background-image: url("data:image/svg+xml,');
         expect(css).toContain(`background-size: ${size}px ${size}px;`);
       }
     }

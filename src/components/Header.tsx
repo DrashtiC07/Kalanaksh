@@ -1,3 +1,5 @@
+import { Logo } from './Logo';
+
 export type Theme = 'light' | 'dark';
 export type View = 'home' | 'studio' | 'credits';
 
@@ -21,7 +23,9 @@ export function Header({
           type="button"
           className="site-brand"
           onClick={() => onSelectView('home')}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem' }}
         >
+          <Logo size={28} />
           <span className="site-brand__title">Taana Baana</span>
         </button>
 

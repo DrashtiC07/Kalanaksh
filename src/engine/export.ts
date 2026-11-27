@@ -14,16 +14,18 @@ export function tileToSvg(tile: string, size: number): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${tile}</svg>`;
 }
 
-/** Encode an SVG tile as a URL-encoded data URI safe for CSS background-image. */
+/** Encode an SVG tile as a compact data URI safe for CSS background-image. */
 export function tileToDataUri(tile: string, size: number): string {
   const svg = tileToSvg(tile, size)
     .replace(/\s+/g, ' ')
     .replace(/>\s+</g, '><')
+    .replace(/"/g, "'")
     .trim();
-  const encoded = encodeURIComponent(svg)
-    .replace(/'/g, '%27')
-    .replace(/"/g, '%22');
-  return `data:image/svg+xml;utf8,${encoded}`;
+  const compact = svg
+    .replace(/#/g, '%23')
+    .replace(/</g, '%3C')
+    .replace(/>/g, '%3E');
+  return `data:image/svg+xml,${compact}`;
 }
 
 /** Build a ready-to-paste CSS snippet for repeating the tile as a background. */

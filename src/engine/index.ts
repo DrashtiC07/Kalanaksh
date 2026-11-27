@@ -1,8 +1,10 @@
 import { ajrakhStyle } from './styles/ajrakh';
 import { bandhaniStyle } from './styles/bandhani';
+import { lippanStyle } from './styles/lippan';
 import { patolaStyle } from './styles/patola';
 import { sodagariStyle } from './styles/sodagari';
 import { sujaniStyle } from './styles/sujani';
+import { tangaliyaStyle } from './styles/tangaliya';
 import type { PatternStyle, StyleOptions } from './types';
 
 export * from './types';
@@ -13,6 +15,8 @@ export {
   ajrakhStyle,
   sodagariStyle,
   sujaniStyle,
+  lippanStyle,
+  tangaliyaStyle,
 };
 
 export const PATTERN_STYLES: PatternStyle[] = [
@@ -21,6 +25,8 @@ export const PATTERN_STYLES: PatternStyle[] = [
   ajrakhStyle,
   sodagariStyle,
   sujaniStyle,
+  lippanStyle,
+  tangaliyaStyle,
 ];
 
 export function getStyleById(id: string): PatternStyle {

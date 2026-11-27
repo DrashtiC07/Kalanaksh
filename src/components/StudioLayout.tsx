@@ -147,6 +147,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
   const dataUri = useMemo(() => tileToDataUri(tile, size), [tile, size]);
 
+  /** Raw code that gets copied to clipboard — always the full URI. */
   const activeCode = useMemo(() => {
     switch (codeTab) {
       case 'css':
@@ -160,7 +161,18 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     }
   }, [codeTab, tile, size, style.id, options, palette]);
 
-  const deferredCode = useDeferredValue(activeCode);
+  /** Display code — CSS tab shows a human-readable truncated URI so the box
+   *  isn't a wall of percent-encoded text. Other tabs show the full snippet. */
+  const displayCode = useMemo(() => {
+    if (codeTab !== 'css') return activeCode;
+    // Replace the data URI value with a short ellipsis placeholder
+    return activeCode.replace(
+      /url\("data:image\/svg\+xml,[^"]+"\)/,
+      `url("data:image/svg+xml,…")  /* copy → gets full URI */`,
+    );
+  }, [codeTab, activeCode]);
+
+  const deferredCode = useDeferredValue(displayCode);
 
   const availablePalettes = style.lockedPalettes ?? style.presets;
   const palettesLocked = Boolean(style.lockedPalettes);
@@ -550,20 +562,33 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
         <section className="usage-card" aria-label="Usage and exports">
           <div className="usage-header">
-            <h2 className="usage-title">&lt;&gt; Usage</h2>
+            <h2 className="usage-title">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={{ verticalAlign: '-1px', marginRight: '0.3em' }}>
+                <path d="M5 4L2 8l3 4M11 4l3 4-3 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              Usage
+            </h2>
             <div className="usage-downloads">
               <button
                 type="button"
                 className="btn btn--sm"
                 onClick={handleDownloadSvg}
+                title="Download repeating SVG"
               >
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2v9M5 8l3 3 3-3M2 13h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
                 SVG
               </button>
               <button
                 type="button"
                 className="btn btn--sm"
                 onClick={handleDownloadPng}
+                title="Download PNG at selected size"
               >
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2v9M5 8l3 3 3-3M2 13h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
                 PNG
               </button>
               <label className="skip-link" htmlFor="png-size-select">
@@ -610,9 +635,14 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
               </div>
               <button
                 type="button"
-                className="btn btn--dark btn--sm"
+                className="btn btn--copy btn--sm"
                 onClick={handleCopyCode}
+                title="Copy code to clipboard"
               >
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+                  <path d="M11 5V3a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="currentColor" strokeWidth="1.5"/>
+                </svg>
                 Copy
               </button>
             </div>
