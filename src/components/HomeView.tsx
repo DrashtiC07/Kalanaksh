@@ -108,8 +108,8 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      <section id="five-crafts" className="crafts-section" aria-label="Five crafts">
-        <h2>Five crafts, one studio</h2>
+      <section id="five-crafts" className="crafts-section" aria-label="Ten crafts">
+        <h2>Ten crafts, one studio</h2>
         <p className="crafts-section__sub">
           Each style comes with a short note on where the craft is from.
         </p>
