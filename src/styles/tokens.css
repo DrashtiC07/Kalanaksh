@@ -1,17 +1,17 @@
-/* Theme tokens for Taana Baana — warm paper editorial palette */
+/* Theme tokens for Taana Baana — refined editorial & tactile studio palette */
 
 :root {
-  --bg-page: #f7f2e8;
-  --bg-surface: #efe8da;
+  --bg-page: #faf8f4;
+  --bg-surface: #f2ede3;
   --bg-elevated: #ffffff;
-  --bg-code: #1f1914;
-  --bg-espresso: #1f1914;
+  --bg-code: #f6f3ec;
+  --bg-espresso: #1e1915;
 
-  --ink-primary: #211a14;
-  --ink-secondary: #5a4e43;
+  --ink-primary: #1c1713;
+  --ink-secondary: #594f45;
   --ink-on-accent: #ffffff;
-  --ink-on-dark: #f7f2e8;
-  --ink-on-dark-muted: #c8bdb0;
+  --ink-on-dark: #f7f3ec;
+  --ink-on-dark-muted: #c7bdb0;
 
   --accent: #a63a24;
   --accent-hover: #8a2e1b;
@@ -19,20 +19,21 @@
 
   --gold-btn: #dfb15b;
   --gold-btn-hover: #cfa049;
-  --gold-btn-ink: #1f1914;
+  --gold-btn-ink: #1e1915;
   --tape-gold: rgba(223, 177, 91, 0.85);
 
-  --border: #ded5c5;
-  --border-strong: #bfb29e;
+  --border: #e5ded2;
+  --border-strong: #c9beac;
+  --dot-grid: #dfd7c9;
   --focus-ring: #a63a24;
 
   --font-serif: Georgia, 'Times New Roman', serif;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
 
   --space-1: 0.25rem;
@@ -42,36 +43,37 @@
   --space-5: 1.5rem;
   --space-6: 2.25rem;
 
-  --shadow-sm: 0 2px 6px rgba(33, 26, 20, 0.06);
-  --shadow-md: 0 8px 24px rgba(33, 26, 20, 0.08);
+  --shadow-sm: 0 1px 2px rgba(28, 23, 19, 0.04), 0 4px 12px rgba(28, 23, 19, 0.04);
+  --shadow-md: 0 2px 6px rgba(28, 23, 19, 0.05), 0 12px 32px rgba(28, 23, 19, 0.08);
 }
 
 [data-theme='dark'] {
-  --bg-page: #181411;
-  --bg-surface: #221d18;
-  --bg-elevated: #2b241e;
-  --bg-code: #120f0c;
-  --bg-espresso: #120f0c;
+  --bg-page: #13110f;
+  --bg-surface: #1c1916;
+  --bg-elevated: #231f1b;
+  --bg-code: #171412;
+  --bg-espresso: #0d0b0a;
 
-  --ink-primary: #f5efe6;
-  --ink-secondary: #c4b8aa;
-  --ink-on-accent: #181411;
-  --ink-on-dark: #f5efe6;
-  --ink-on-dark-muted: #b8ab9d;
+  --ink-primary: #f6f2eb;
+  --ink-secondary: #c7bdb1;
+  --ink-on-accent: #13110f;
+  --ink-on-dark: #f6f2eb;
+  --ink-on-dark-muted: #c7bdb1;
 
-  --accent: #e07a5f;
-  --accent-hover: #ea9179;
-  --accent-subtle: rgba(224, 122, 95, 0.16);
+  --accent: #e58267;
+  --accent-hover: #ee977f;
+  --accent-subtle: rgba(229, 130, 103, 0.16);
 
   --gold-btn: #dfb15b;
   --gold-btn-hover: #ecc272;
-  --gold-btn-ink: #181411;
-  --tape-gold: rgba(223, 177, 91, 0.78);
+  --gold-btn-ink: #13110f;
+  --tape-gold: rgba(223, 177, 91, 0.75);
 
-  --border: #3d342d;
-  --border-strong: #584c42;
-  --focus-ring: #e07a5f;
+  --border: #363029;
+  --border-strong: #52493f;
+  --dot-grid: #2b2621;
+  --focus-ring: #e58267;
 
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
 }

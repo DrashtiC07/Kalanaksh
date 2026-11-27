@@ -8,7 +8,10 @@ import {
   getStyleById,
   tileToCss,
   tileToDataUri,
+  tileToJsSnippet,
   tileToPatternSvg,
+  tileToReactSnippet,
+  tileToVueSnippet,
   type Palette,
   type PngSizePreset,
   type StyleOptions,
@@ -16,6 +19,7 @@ import {
 import { CraftCard } from './CraftCard';
 
 type PreviewMode = 'tile' | 'wallpaper' | 'hero' | 'cloth';
+type CodeTab = 'css' | 'react' | 'vue' | 'js';
 
 const SAVED_PALETTES_KEY = 'taana-baana-saved-palettes';
 
@@ -57,6 +61,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     loadSavedPalettes(),
   );
   const [previewMode, setPreviewMode] = useState<PreviewMode>('tile');
+  const [codeTab, setCodeTab] = useState<CodeTab>('css');
   const [pngPreset, setPngPreset] = useState<PngSizePreset>('square');
   const [toast, setToast] = useState<string | null>(null);
 
@@ -141,17 +146,29 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   );
 
   const dataUri = useMemo(() => tileToDataUri(tile, size), [tile, size]);
-  const cssSnippet = useMemo(() => tileToCss(tile, size), [tile, size]);
-  // Defer code-box text update so dragging range sliders stays responsive
-  const deferredCssSnippet = useDeferredValue(cssSnippet);
+
+  const activeCode = useMemo(() => {
+    switch (codeTab) {
+      case 'css':
+        return tileToCss(tile, size);
+      case 'react':
+        return tileToReactSnippet(style.id, options, palette);
+      case 'vue':
+        return tileToVueSnippet(style.id, options, palette);
+      case 'js':
+        return tileToJsSnippet(style.id, options, palette);
+    }
+  }, [codeTab, tile, size, style.id, options, palette]);
+
+  const deferredCode = useDeferredValue(activeCode);
 
   const availablePalettes = style.lockedPalettes ?? style.presets;
   const palettesLocked = Boolean(style.lockedPalettes);
 
-  const handleCopyCss = async () => {
+  const handleCopyCode = async () => {
     try {
-      await navigator.clipboard.writeText(cssSnippet);
-      showToast('CSS copied to clipboard');
+      await navigator.clipboard.writeText(activeCode);
+      showToast(`${codeTab.toUpperCase()} snippet copied`);
     } catch {
       showToast('Copy failed — select the code and copy manually');
     }
@@ -295,9 +312,10 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
         <div className="control-group">
           <div className="control-label">
-            <span>Palette</span>
+            <span>Color</span>
+            <span className="control-value">{palette.name ?? 'Custom'}</span>
           </div>
-          <div className="swatch-row" role="group" aria-label="Palette presets">
+          <div className="swatch-pill-bar" role="group" aria-label="Palette presets">
             {availablePalettes.map((preset) => {
               const isSelected =
                 preset.ground === palette.ground &&
@@ -380,7 +398,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                     <button
                       type="button"
                       className="swatch-btn"
-                      style={{ width: '24px', height: '24px' }}
+                      style={{ width: '22px', height: '22px' }}
                       onClick={() => setPalette(sp)}
                       aria-label={`Apply saved palette ${sp.name ?? idx + 1}`}
                     >
@@ -414,7 +432,6 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
       <section className="preview-column" aria-label="Pattern preview and export">
         <div className="preview-frame">
-          <span className="washi-tape" aria-hidden="true" />
           {previewMode === 'cloth' && style.supportsClothPreview ? (
             <div
               className="cloth-preview"
@@ -531,27 +548,14 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
           </div>
         </div>
 
-        <div className="studio-bottom-grid">
-          <CraftCard craft={style.craft} />
-
-          <section className="code-card" aria-label="Export CSS, SVG, or PNG">
-            <span className="code-card__label">CSS &amp; Downloads</span>
-            <pre className="code-preview">
-              <code>{deferredCssSnippet}</code>
-            </pre>
-            <div className="export-bar">
-              <button
-                type="button"
-                className="btn btn--gold btn--sm"
-                onClick={handleCopyCss}
-              >
-                Copy CSS
-              </button>
+        <section className="usage-card" aria-label="Usage and exports">
+          <div className="usage-header">
+            <h2 className="usage-title">&lt;&gt; Usage</h2>
+            <div className="usage-downloads">
               <button
                 type="button"
                 className="btn btn--sm"
                 onClick={handleDownloadSvg}
-                style={{ color: '#211a14' }}
               >
                 SVG
               </button>
@@ -559,7 +563,6 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                 type="button"
                 className="btn btn--sm"
                 onClick={handleDownloadPng}
-                style={{ color: '#211a14' }}
               >
                 PNG
               </button>
@@ -580,8 +583,46 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                 ))}
               </select>
             </div>
-          </section>
-        </div>
+          </div>
+
+          <div className="usage-code-shell">
+            <div className="usage-tabs-bar">
+              <div className="pill-group" role="tablist" aria-label="Code framework">
+                {(
+                  [
+                    ['css', 'CSS'],
+                    ['react', 'React'],
+                    ['vue', 'Vue'],
+                    ['js', 'JavaScript'],
+                  ] as [CodeTab, string][]
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={codeTab === id}
+                    className={`usage-tab ${codeTab === id ? 'usage-tab--active' : ''}`}
+                    onClick={() => setCodeTab(id)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="btn btn--dark btn--sm"
+                onClick={handleCopyCode}
+              >
+                Copy
+              </button>
+            </div>
+            <pre className="code-preview">
+              <code>{deferredCode}</code>
+            </pre>
+          </div>
+        </section>
+
+        <CraftCard craft={style.craft} />
       </section>
 
       {toast && (

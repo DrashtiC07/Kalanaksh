@@ -36,6 +36,82 @@ export function tileToCss(tile: string, size: number): string {
   ].join('\n');
 }
 
+/** Build a ready-to-paste React component snippet using the taana-baana package. */
+export function tileToReactSnippet(
+  styleId: string,
+  options: Record<string, number | string | boolean>,
+  palette: { ground: string; main: string; accent: string; extra?: string },
+): string {
+  const optsJson = JSON.stringify(options);
+  const palJson = JSON.stringify(palette);
+  return [
+    `import { getStyleById, tileToDataUri } from "taana-baana";`,
+    ``,
+    `export function PatternBox() {`,
+    `  const style = getStyleById("${styleId}");`,
+    `  const { tile, size } = style.render(${optsJson}, ${palJson});`,
+    `  return (`,
+    `    <div`,
+    `      style={{`,
+    `        backgroundImage: \`url("\${tileToDataUri(tile, size)}")\`,`,
+    `        backgroundSize: \`\${size}px \${size}px\`,`,
+    `        backgroundRepeat: "repeat",`,
+    `      }}`,
+    `    />`,
+    `  );`,
+    `}`,
+  ].join('\n');
+}
+
+/** Build a ready-to-paste Vue 3 SFC snippet using the taana-baana package. */
+export function tileToVueSnippet(
+  styleId: string,
+  options: Record<string, number | string | boolean>,
+  palette: { ground: string; main: string; accent: string; extra?: string },
+): string {
+  const optsJson = JSON.stringify(options);
+  const palJson = JSON.stringify(palette);
+  return [
+    `<script setup>`,
+    `import { computed } from "vue";`,
+    `import { getStyleById, tileToDataUri } from "taana-baana";`,
+    ``,
+    `const patternStyle = computed(() => {`,
+    `  const { tile, size } = getStyleById("${styleId}").render(${optsJson}, ${palJson});`,
+    `  return {`,
+    `    backgroundImage: \`url("\${tileToDataUri(tile, size)}")\`,`,
+    `    backgroundSize: \`\${size}px \${size}px\`,`,
+    `    backgroundRepeat: "repeat",`,
+    `  };`,
+    `});`,
+    `</script>`,
+    ``,
+    `<template>`,
+    `  <div :style="patternStyle" />`,
+    `</template>`,
+  ].join('\n');
+}
+
+/** Build a ready-to-paste Vanilla JavaScript snippet using the taana-baana package. */
+export function tileToJsSnippet(
+  styleId: string,
+  options: Record<string, number | string | boolean>,
+  palette: { ground: string; main: string; accent: string; extra?: string },
+): string {
+  const optsJson = JSON.stringify(options);
+  const palJson = JSON.stringify(palette);
+  return [
+    `import { getStyleById, tileToDataUri } from "taana-baana";`,
+    ``,
+    `const { tile, size } = getStyleById("${styleId}").render(${optsJson}, ${palJson});`,
+    ``,
+    `const el = document.querySelector("#pattern-bg");`,
+    `el.style.backgroundImage = \`url("\${tileToDataUri(tile, size)}")\`;`,
+    `el.style.backgroundSize = \`\${size}px \${size}px\`;`,
+    `el.style.backgroundRepeat = "repeat";`,
+  ].join('\n');
+}
+
 /** Build a full-page repeating SVG document at target dimensions using <pattern>. */
 export function tileToPatternSvg(
   tile: string,
