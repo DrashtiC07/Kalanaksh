@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   PATTERN_STYLES,
   getDefaultOptions,
@@ -11,26 +12,40 @@ interface HomeViewProps {
   onNavigate: (view: View) => void;
 }
 
-const UPCOMING_CRAFTS = [
-  { id: 'sodagari', name: 'Sodagari', region: 'Ahmedabad, Gujarat', desc: 'Floral jaal built in layers, one block per colour.', phase: 'Phase 4' },
-  { id: 'sujani', name: 'Sujani', region: 'Bharuch, Gujarat', desc: 'Interlocking geometry with a stitched-line texture.', phase: 'Phase 4' },
-];
-
 export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
-  const patola = getStyleById('patola');
-  const bandhani = getStyleById('bandhani');
+  // Memoize static preview tiles once so theme toggles never re-run SVG encoding
+  const { primaryBg, primarySize, secondaryBg, secondarySize, craftCards } =
+    useMemo(() => {
+      const patola = getStyleById('patola');
+      const bandhani = getStyleById('bandhani');
 
-  const primaryTile = patola.render(
-    getDefaultOptions(patola),
-    patola.presets[0],
-  );
-  const secondaryTile = bandhani.render(
-    { ...getDefaultOptions(bandhani), clusterType: 'satbundi', layout: 'gharchola' },
-    bandhani.presets[1],
-  );
+      const pTile = patola.render(getDefaultOptions(patola), patola.presets[0]);
+      const sTile = bandhani.render(
+        {
+          ...getDefaultOptions(bandhani),
+          clusterType: 'satbundi',
+          layout: 'gharchola',
+        },
+        bandhani.presets[1],
+      );
 
-  const primaryBg = `url("${tileToDataUri(primaryTile.tile, primaryTile.size)}")`;
-  const secondaryBg = `url("${tileToDataUri(secondaryTile.tile, secondaryTile.size)}")`;
+      const cards = PATTERN_STYLES.map((style) => {
+        const preview = style.render(getDefaultOptions(style), style.presets[0]);
+        return {
+          style,
+          bg: `url("${tileToDataUri(preview.tile, preview.size)}")`,
+          tileSize: Math.round(preview.size * 0.72),
+        };
+      });
+
+      return {
+        primaryBg: `url("${tileToDataUri(pTile.tile, pTile.size)}")`,
+        primarySize: Math.round(pTile.size * 0.75),
+        secondaryBg: `url("${tileToDataUri(sTile.tile, sTile.size)}")`,
+        secondarySize: Math.round(sTile.size * 0.75),
+        craftCards: cards,
+      };
+    }, []);
 
   return (
     <div>
@@ -58,7 +73,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
               Read about the crafts
             </a>
           </div>
-          <div className="hero__tags" aria-label="Available and upcoming crafts">
+          <div className="hero__tags" aria-label="Available crafts">
             {PATTERN_STYLES.map((style) => (
               <button
                 key={style.id}
@@ -69,15 +84,6 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
                 {style.name}
               </button>
             ))}
-            {UPCOMING_CRAFTS.map((c) => (
-              <span
-                key={c.id}
-                className="btn btn--sm"
-                style={{ opacity: 0.65, cursor: 'default' }}
-              >
-                {c.name} ({c.phase})
-              </span>
-            ))}
           </div>
         </div>
 
@@ -86,7 +92,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
             className="swatch-polaroid swatch-polaroid--back"
             style={{
               backgroundImage: primaryBg,
-              backgroundSize: `${primaryTile.size * 0.75}px ${primaryTile.size * 0.75}px`,
+              backgroundSize: `${primarySize}px ${primarySize}px`,
             }}
           >
             <span className="washi-tape" />
@@ -95,12 +101,10 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
             className="swatch-polaroid swatch-polaroid--front"
             style={{
               backgroundImage: secondaryBg,
-              backgroundSize: `${secondaryTile.size * 0.75}px ${secondaryTile.size * 0.75}px`,
+              backgroundSize: `${secondarySize}px ${secondarySize}px`,
             }}
           />
-          <div className="editorial-stamp">
-            Inspired by, not handmade
-          </div>
+          <div className="editorial-stamp">Inspired by, not handmade</div>
         </div>
       </section>
 
@@ -111,47 +115,28 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
         </p>
 
         <div className="crafts-grid">
-          {PATTERN_STYLES.map((style) => {
-            const preview = style.render(getDefaultOptions(style), style.presets[0]);
-            const bg = `url("${tileToDataUri(preview.tile, preview.size)}")`;
-            return (
-              <button
-                key={style.id}
-                type="button"
-                className="craft-tile-card craft-tile-card--interactive"
-                onClick={() => onOpenStudio(style.id)}
-              >
-                <div
-                  className="craft-tile-card__swatch"
-                  style={{
-                    backgroundImage: bg,
-                    backgroundSize: `${preview.size * 0.75}px ${preview.size * 0.75}px`,
-                  }}
-                />
-                <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.05rem' }}>
-                  {style.name}
-                </strong>
-                <span className="craft-tile-card__region">{style.craft.region}</span>
-                <span style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
-                  {style.shortDesc}
-                </span>
-              </button>
-            );
-          })}
-
-          {UPCOMING_CRAFTS.map((craft) => (
-            <div key={craft.id} className="craft-tile-card" aria-label={`${craft.name} (${craft.phase})`}>
-              <div className="craft-tile-card__swatch">
-                <span>Coming in {craft.phase}</span>
-              </div>
+          {craftCards.map(({ style, bg, tileSize }) => (
+            <button
+              key={style.id}
+              type="button"
+              className="craft-tile-card craft-tile-card--interactive"
+              onClick={() => onOpenStudio(style.id)}
+            >
+              <div
+                className="craft-tile-card__swatch"
+                style={{
+                  backgroundImage: bg,
+                  backgroundSize: `${tileSize}px ${tileSize}px`,
+                }}
+              />
               <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.05rem' }}>
-                {craft.name}
+                {style.name}
               </strong>
-              <span className="craft-tile-card__region">{craft.region}</span>
+              <span className="craft-tile-card__region">{style.craft.region}</span>
               <span style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
-                {craft.desc}
+                {style.shortDesc}
               </span>
-            </div>
+            </button>
           ))}
         </div>
       </section>

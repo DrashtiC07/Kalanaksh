@@ -1,11 +1,24 @@
 {
   "name": "taana-baana",
-  "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Zero-dependency seamless SVG/CSS pattern engine inspired by Gujarat's textile crafts",
   "type": "module",
+  "main": "./dist-lib/taana-baana.cjs",
+  "module": "./dist-lib/taana-baana.js",
+  "exports": {
+    ".": {
+      "import": "./dist-lib/taana-baana.js",
+      "require": "./dist-lib/taana-baana.cjs"
+    }
+  },
+  "files": [
+    "dist-lib",
+    "README.md"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"

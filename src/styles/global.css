@@ -12,6 +12,8 @@ html {
 body {
   margin: 0;
   background-color: var(--bg-page);
+  background-image: radial-gradient(var(--border) 0.65px, transparent 0.65px);
+  background-size: 16px 16px;
   color: var(--ink-primary);
   font-family: var(--font-sans);
   line-height: 1.5;
@@ -476,6 +478,41 @@ a {
   width: 100%;
   accent-color: var(--accent);
   cursor: pointer;
+}
+
+.toggle-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.toggle-row input[type='checkbox'] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.saved-swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+}
+
+.saved-swatch-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--ink-secondary);
+  padding: 0 2px;
 }
 
 .swatch-row {

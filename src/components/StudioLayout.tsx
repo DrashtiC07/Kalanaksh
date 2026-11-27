@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import {
   PATTERN_STYLES,
   PNG_PRESETS,
@@ -17,6 +17,28 @@ import { CraftCard } from './CraftCard';
 
 type PreviewMode = 'tile' | 'wallpaper' | 'hero' | 'cloth';
 
+const SAVED_PALETTES_KEY = 'taana-baana-saved-palettes';
+
+function loadSavedPalettes(): Palette[] {
+  try {
+    const raw = window.localStorage.getItem(SAVED_PALETTES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistSavedPalettes(palettes: Palette[]): boolean {
+  try {
+    window.localStorage.setItem(SAVED_PALETTES_KEY, JSON.stringify(palettes));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 interface StudioLayoutProps {
   initialStyleId?: string;
 }
@@ -28,7 +50,12 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   const [options, setOptions] = useState<StyleOptions>(() =>
     getDefaultOptions(style),
   );
-  const [palette, setPalette] = useState<Palette>(() => style.presets[0]);
+  const [palette, setPalette] = useState<Palette>(
+    () => style.lockedPalettes?.[0] ?? style.presets[0],
+  );
+  const [savedPalettes, setSavedPalettes] = useState<Palette[]>(() =>
+    loadSavedPalettes(),
+  );
   const [previewMode, setPreviewMode] = useState<PreviewMode>('tile');
   const [pngPreset, setPngPreset] = useState<PngSizePreset>('square');
   const [toast, setToast] = useState<string | null>(null);
@@ -50,6 +77,64 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     }
   };
 
+  const handleSurpriseMe = () => {
+    const randomStyle =
+      PATTERN_STYLES[Math.floor(Math.random() * PATTERN_STYLES.length)];
+    const nextOpts: StyleOptions = {};
+    for (const ctrl of randomStyle.controls) {
+      if (ctrl.type === 'select') {
+        const pick =
+          ctrl.options[Math.floor(Math.random() * ctrl.options.length)];
+        nextOpts[ctrl.key] = pick.value;
+      } else if (ctrl.type === 'range') {
+        const steps = Math.floor((ctrl.max - ctrl.min) / ctrl.step);
+        const rStep = Math.floor(Math.random() * (steps + 1));
+        nextOpts[ctrl.key] = Number((ctrl.min + rStep * ctrl.step).toFixed(2));
+      } else if (ctrl.type === 'toggle') {
+        nextOpts[ctrl.key] = Math.random() > 0.5;
+      }
+    }
+    const pool = randomStyle.lockedPalettes ?? randomStyle.presets;
+    const randomPalette = pool[Math.floor(Math.random() * pool.length)];
+
+    setStyleId(randomStyle.id);
+    setOptions(nextOpts);
+    setPalette(randomPalette);
+    if (!randomStyle.supportsClothPreview && previewMode === 'cloth') {
+      setPreviewMode('tile');
+    }
+    showToast(`Surprised with ${randomStyle.name}`);
+  };
+
+  const handleSavePalette = () => {
+    const exists = savedPalettes.some(
+      (p) =>
+        p.ground === palette.ground &&
+        p.main === palette.main &&
+        p.accent === palette.accent,
+    );
+    if (exists) {
+      showToast('Palette already saved');
+      return;
+    }
+    const next = [
+      ...savedPalettes,
+      { ...palette, name: `Saved ${savedPalettes.length + 1}` },
+    ];
+    setSavedPalettes(next);
+    if (persistSavedPalettes(next)) {
+      showToast('Palette saved to browser');
+    } else {
+      showToast('Could not access localStorage');
+    }
+  };
+
+  const handleRemoveSavedPalette = (index: number) => {
+    const next = savedPalettes.filter((_, i) => i !== index);
+    setSavedPalettes(next);
+    persistSavedPalettes(next);
+  };
+
   const { tile, size } = useMemo(
     () => style.render(options, palette),
     [style, options, palette],
@@ -57,6 +142,8 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
   const dataUri = useMemo(() => tileToDataUri(tile, size), [tile, size]);
   const cssSnippet = useMemo(() => tileToCss(tile, size), [tile, size]);
+  // Defer code-box text update so dragging range sliders stays responsive
+  const deferredCssSnippet = useDeferredValue(cssSnippet);
 
   const availablePalettes = style.lockedPalettes ?? style.presets;
   const palettesLocked = Boolean(style.lockedPalettes);
@@ -180,10 +267,33 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
             );
           }
 
+          if (ctrl.type === 'toggle') {
+            const checked = Boolean(options[ctrl.key] ?? ctrl.defaultValue);
+            const toggleId = `ctrl-${style.id}-${ctrl.key}`;
+            return (
+              <div className="control-group" key={ctrl.key}>
+                <label className="toggle-row" htmlFor={toggleId}>
+                  <input
+                    id={toggleId}
+                    type="checkbox"
+                    checked={checked}
+                    onChange={(e) =>
+                      setOptions((prev) => ({
+                        ...prev,
+                        [ctrl.key]: e.target.checked,
+                      }))
+                    }
+                  />
+                  <span>{ctrl.label}</span>
+                </label>
+              </div>
+            );
+          }
+
           return null;
         })}
 
-        <div className="control-group" style={{ marginBottom: 0 }}>
+        <div className="control-group">
           <div className="control-label">
             <span>Palette</span>
           </div>
@@ -223,40 +333,83 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
               for {style.name}.
             </p>
           ) : (
-            <div className="color-pickers">
-              <label className="color-field">
-                <span>Ground</span>
-                <input
-                  type="color"
-                  value={palette.ground}
-                  onChange={(e) =>
-                    setPalette((p) => ({ ...p, name: 'Custom', ground: e.target.value }))
-                  }
-                />
-              </label>
-              <label className="color-field">
-                <span>Main</span>
-                <input
-                  type="color"
-                  value={palette.main}
-                  onChange={(e) =>
-                    setPalette((p) => ({ ...p, name: 'Custom', main: e.target.value }))
-                  }
-                />
-              </label>
-              <label className="color-field">
-                <span>Accent</span>
-                <input
-                  type="color"
-                  value={palette.accent}
-                  onChange={(e) =>
-                    setPalette((p) => ({ ...p, name: 'Custom', accent: e.target.value }))
-                  }
-                />
-              </label>
-            </div>
+            <>
+              <div className="color-pickers">
+                <label className="color-field">
+                  <span>Ground</span>
+                  <input
+                    type="color"
+                    value={palette.ground}
+                    onChange={(e) =>
+                      setPalette((p) => ({ ...p, name: 'Custom', ground: e.target.value }))
+                    }
+                  />
+                </label>
+                <label className="color-field">
+                  <span>Main</span>
+                  <input
+                    type="color"
+                    value={palette.main}
+                    onChange={(e) =>
+                      setPalette((p) => ({ ...p, name: 'Custom', main: e.target.value }))
+                    }
+                  />
+                </label>
+                <label className="color-field">
+                  <span>Accent</span>
+                  <input
+                    type="color"
+                    value={palette.accent}
+                    onChange={(e) =>
+                      setPalette((p) => ({ ...p, name: 'Custom', accent: e.target.value }))
+                    }
+                  />
+                </label>
+              </div>
+
+              <div style={{ marginTop: '0.65rem', display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
+                <button
+                  type="button"
+                  className="btn btn--sm"
+                  onClick={handleSavePalette}
+                >
+                  Save palette
+                </button>
+                {savedPalettes.map((sp, idx) => (
+                  <span key={`${sp.ground}-${sp.main}-${idx}`} className="saved-swatch-chip">
+                    <button
+                      type="button"
+                      className="swatch-btn"
+                      style={{ width: '24px', height: '24px' }}
+                      onClick={() => setPalette(sp)}
+                      aria-label={`Apply saved palette ${sp.name ?? idx + 1}`}
+                    >
+                      <span style={{ backgroundColor: sp.ground }} />
+                      <span style={{ backgroundColor: sp.main }} />
+                    </button>
+                    <button
+                      type="button"
+                      className="saved-swatch-remove"
+                      onClick={() => handleRemoveSavedPalette(idx)}
+                      aria-label={`Delete saved palette ${sp.name ?? idx + 1}`}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            </>
           )}
         </div>
+
+        <button
+          type="button"
+          className="btn btn--primary"
+          style={{ width: '100%' }}
+          onClick={handleSurpriseMe}
+        >
+          Surprise me
+        </button>
       </aside>
 
       <section className="preview-column" aria-label="Pattern preview and export">
@@ -270,7 +423,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                 borderColor: palette.extra || '#151515',
               }}
               role="img"
-              aria-label={`Ajrakh cloth preview with end panels, border band, and central body`}
+              aria-label="Ajrakh cloth preview with end panels, border band, and central body"
             >
               <div
                 className="cloth-preview__end"
@@ -384,7 +537,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
           <section className="code-card" aria-label="Export CSS, SVG, or PNG">
             <span className="code-card__label">CSS &amp; Downloads</span>
             <pre className="code-preview">
-              <code>{cssSnippet}</code>
+              <code>{deferredCssSnippet}</code>
             </pre>
             <div className="export-bar">
               <button
@@ -439,3 +592,5 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     </div>
   );
 }
+
+export default StudioLayout;

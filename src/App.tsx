@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Header, type Theme, type View } from './components/Header';
 import { HomeView } from './components/HomeView';
-import { StudioLayout } from './components/StudioLayout';
+
+const StudioLayout = lazy(() => import('./components/StudioLayout'));
 
 export function App() {
   const [theme, setTheme] = useState<Theme>('light');
@@ -39,7 +40,18 @@ export function App() {
           <HomeView onOpenStudio={openStudio} onNavigate={setActiveView} />
         )}
         {activeView === 'studio' && (
-          <StudioLayout key={selectedStyleId} initialStyleId={selectedStyleId} />
+          <Suspense
+            fallback={
+              <div className="panel" role="status">
+                Loading studio…
+              </div>
+            }
+          >
+            <StudioLayout
+              key={selectedStyleId}
+              initialStyleId={selectedStyleId}
+            />
+          </Suspense>
         )}
         {activeView === 'credits' && (
           <section className="panel" aria-label="Credits">
