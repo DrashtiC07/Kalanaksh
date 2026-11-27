@@ -64,6 +64,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   const [codeTab, setCodeTab] = useState<CodeTab>('css');
   const [pngPreset, setPngPreset] = useState<PngSizePreset>('square');
   const [toast, setToast] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -180,7 +181,9 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   const handleCopyCode = async () => {
     try {
       await navigator.clipboard.writeText(activeCode);
-      showToast(`${codeTab.toUpperCase()} snippet copied`);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+      showToast(`${codeTab.toUpperCase()} snippet copied to clipboard!`);
     } catch {
       showToast('Copy failed — select the code and copy manually');
     }
@@ -635,15 +638,26 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
               </div>
               <button
                 type="button"
-                className="btn btn--copy btn--sm"
+                className={`btn btn--copy btn--sm ${copied ? 'btn--copied' : ''}`}
                 onClick={handleCopyCode}
                 title="Copy code to clipboard"
               >
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-                  <path d="M11 5V3a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="currentColor" strokeWidth="1.5"/>
-                </svg>
-                Copy
+                {copied ? (
+                  <>
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8.5l3.5 3.5 6.5-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+                      <path d="M11 5V3a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="currentColor" strokeWidth="1.5"/>
+                    </svg>
+                    Copy
+                  </>
+                )}
               </button>
             </div>
             <pre className="code-preview">

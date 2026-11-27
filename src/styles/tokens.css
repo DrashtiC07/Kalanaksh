@@ -1,36 +1,40 @@
-/* Theme tokens for Taana Baana — refined editorial & tactile studio palette */
+/* Theme tokens for Taana Baana — Indian Textile Heritage & Apple-grade Studio Foundation */
 
 :root {
-  --bg-page:     #faf8f4;
-  --bg-surface:  #f2ede3;
+  --bg-page:     #faf7f2;
+  --bg-surface:  #f3ede2;
   --bg-elevated: #ffffff;
-  --bg-code:     #f4f1ea;
-  --bg-espresso: #1e1915;
+  --bg-code:     #f4f0e6;
+  --bg-espresso: #1a1512;
 
-  --ink-primary:       #1c1713;
-  --ink-secondary:     #5c5248;
-  --ink-tertiary:      #8c8278;
+  --ink-primary:       #1a1512;
+  --ink-secondary:     #574d42;
+  --ink-tertiary:      #8a7e70;
   --ink-on-accent:     #ffffff;
-  --ink-on-dark:       #f7f3ec;
-  --ink-on-dark-muted: #c7bdb0;
+  --ink-on-dark:       #fcfaf6;
+  --ink-on-dark-muted: #c7bea8;
 
-  --accent:        #a63a24;
-  --accent-hover:  #8a2e1b;
-  --accent-subtle: rgba(166, 58, 36, 0.10);
+  /* Royal Heritage Accents */
+  --accent:        #9e2a2b;       /* Madder Crimson / Majith */
+  --accent-hover:  #801f20;
+  --accent-subtle: rgba(158, 42, 43, 0.08);
 
-  --gold-btn:       #dfb15b;
-  --gold-btn-hover: #cfa049;
-  --gold-btn-ink:   #1e1915;
-  --tape-gold:      rgba(223, 177, 91, 0.82);
+  --gold-accent:      #d4af37;    /* Metallic Gold leaf / Zari */
+  --gold-hover:       #c19d28;
+  --gold-subtle:      rgba(212, 175, 55, 0.14);
+  --gold-border:      rgba(212, 175, 55, 0.32);
+  --tape-gold:        rgba(212, 175, 55, 0.85);
 
-  --border:        #e5ded2;
-  --border-strong: #c9beac;
-  --dot-grid:      #ddd6c8;
-  --focus-ring:    #a63a24;
+  --indigo-accent:    #1d2d44;    /* Natural Neel / Kutch Indigo */
+
+  --border:        #e6ded2;
+  --border-strong: #c8bdab;
+  --dot-grid:      #ded4c3;
+  --focus-ring:    #9e2a2b;
 
   --font-serif: Georgia, 'Times New Roman', serif;
-  --font-sans:  system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans:  -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:  ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --radius-sm:   8px;
   --radius-md:   14px;
@@ -46,40 +50,45 @@
   --space-6: 2.25rem;
   --space-7: 3rem;
 
-  --shadow-sm: 0 1px 2px rgba(28, 23, 19, 0.04), 0 4px 12px rgba(28, 23, 19, 0.04);
-  --shadow-md: 0 2px 6px rgba(28, 23, 19, 0.06), 0 12px 32px rgba(28, 23, 19, 0.09);
-  --shadow-lg: 0 4px 12px rgba(28, 23, 19, 0.08), 0 24px 64px rgba(28, 23, 19, 0.14);
+  --shadow-sm: 0 1px 2px rgba(26, 21, 18, 0.04), 0 4px 12px rgba(26, 21, 18, 0.03);
+  --shadow-md: 0 4px 12px rgba(26, 21, 18, 0.06), 0 16px 36px rgba(26, 21, 18, 0.08);
+  --shadow-lg: 0 8px 24px rgba(26, 21, 18, 0.08), 0 28px 72px rgba(26, 21, 18, 0.12);
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme='dark'] {
-  --bg-page:     #111009;
-  --bg-surface:  #1b1813;
-  --bg-elevated: #232019;
-  --bg-code:     #1a1813;
-  --bg-espresso: #0a0908;
+  --bg-page:     #0d0b09;
+  --bg-surface:  #16130f;
+  --bg-elevated: #1e1a14;
+  --bg-code:     #171410;
+  --bg-espresso: #070605;
 
-  --ink-primary:       #f2eed7;
-  --ink-secondary:     #c8bfae;
-  --ink-tertiary:      #8c8278;
-  --ink-on-accent:     #111009;
-  --ink-on-dark:       #f2eed7;
-  --ink-on-dark-muted: #c8bfae;
+  --ink-primary:       #fcfaf6;
+  --ink-secondary:     #c7bea8;
+  --ink-tertiary:      #8a7e70;
+  --ink-on-accent:     #0d0b09;
+  --ink-on-dark:       #fcfaf6;
+  --ink-on-dark-muted: #c7bea8;
 
-  --accent:        #e58267;
-  --accent-hover:  #ee977f;
-  --accent-subtle: rgba(229, 130, 103, 0.16);
+  --accent:        #e0624a;
+  --accent-hover:  #ec765f;
+  --accent-subtle: rgba(224, 98, 74, 0.14);
 
-  --gold-btn:       #e0b75e;
-  --gold-btn-hover: #ecc272;
-  --gold-btn-ink:   #111009;
-  --tape-gold:      rgba(224, 183, 94, 0.72);
+  --gold-accent:      #e5b858;
+  --gold-hover:       #efc66e;
+  --gold-subtle:      rgba(229, 184, 88, 0.14);
+  --gold-border:      rgba(229, 184, 88, 0.35);
+  --tape-gold:        rgba(229, 184, 88, 0.75);
 
-  --border:        #353028;
-  --border-strong: #514a3f;
-  --dot-grid:      #262318;
-  --focus-ring:    #e58267;
+  --indigo-accent:    #2d415e;
+
+  --border:        #2e271e;
+  --border-strong: #4a3f32;
+  --dot-grid:      #211d17;
+  --focus-ring:    #e0624a;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.65);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 12px 42px rgba(0, 0, 0, 0.72);
 }

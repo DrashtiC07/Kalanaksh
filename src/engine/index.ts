@@ -3,8 +3,10 @@ import { bandhaniStyle } from './styles/bandhani';
 import { kathiStyle } from './styles/kathi';
 import { lippanStyle } from './styles/lippan';
 import { mashruStyle } from './styles/mashru';
+import { pachediStyle } from './styles/pachedi';
 import { patolaStyle } from './styles/patola';
 import { rabariStyle } from './styles/rabari';
+import { roganStyle } from './styles/rogan';
 import { sodagariStyle } from './styles/sodagari';
 import { sujaniStyle } from './styles/sujani';
 import { tangaliyaStyle } from './styles/tangaliya';
@@ -23,6 +25,8 @@ export {
   rabariStyle,
   kathiStyle,
   mashruStyle,
+  roganStyle,
+  pachediStyle,
 };
 
 export const PATTERN_STYLES: PatternStyle[] = [
@@ -36,6 +40,8 @@ export const PATTERN_STYLES: PatternStyle[] = [
   rabariStyle,
   kathiStyle,
   mashruStyle,
+  roganStyle,
+  pachediStyle,
 ];
 
 export function getStyleById(id: string): PatternStyle {
