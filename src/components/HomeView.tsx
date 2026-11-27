@@ -76,7 +76,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
           </h1>
 
           <p className="hero__lead">
-            Twelve regional textile and mural geometries in pure vector SVG.
+            Eighteen regional textile and mural geometries in pure vector SVG.
             Customize palettes and export CSS, React, or PNGs.
           </p>
 
@@ -117,9 +117,9 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
       </section>
 
       {/* Crafts Archive */}
-      <section id="crafts-archive" className="crafts-section" aria-label="12 crafts archive">
+      <section id="crafts-archive" className="crafts-section" aria-label="18 crafts archive">
         <div className="crafts-section__header">
-          <h2 className="section-title">12 Heritage Crafts</h2>
+          <h2 className="section-title">18 Heritage Crafts</h2>
 
           <div className="filter-segmented" role="group" aria-label="Filter crafts by region">
             {(

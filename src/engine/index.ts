@@ -1,15 +1,21 @@
 import { ajrakhStyle } from './styles/ajrakh';
 import { bandhaniStyle } from './styles/bandhani';
+import { batikStyle } from './styles/batik';
+import { jatStyle } from './styles/jat';
 import { kathiStyle } from './styles/kathi';
+import { khadiStyle } from './styles/khadi';
 import { lippanStyle } from './styles/lippan';
 import { mashruStyle } from './styles/mashru';
+import { motiStyle } from './styles/moti';
 import { pachediStyle } from './styles/pachedi';
 import { patolaStyle } from './styles/patola';
 import { rabariStyle } from './styles/rabari';
 import { roganStyle } from './styles/rogan';
 import { sodagariStyle } from './styles/sodagari';
+import { soofStyle } from './styles/soof';
 import { sujaniStyle } from './styles/sujani';
 import { tangaliyaStyle } from './styles/tangaliya';
+import { zariStyle } from './styles/zari';
 import type { PatternStyle, StyleOptions } from './types';
 
 export * from './types';
@@ -27,6 +33,12 @@ export {
   mashruStyle,
   roganStyle,
   pachediStyle,
+  soofStyle,
+  zariStyle,
+  motiStyle,
+  jatStyle,
+  khadiStyle,
+  batikStyle,
 };
 
 export const PATTERN_STYLES: PatternStyle[] = [
@@ -42,6 +54,12 @@ export const PATTERN_STYLES: PatternStyle[] = [
   mashruStyle,
   roganStyle,
   pachediStyle,
+  soofStyle,
+  zariStyle,
+  motiStyle,
+  jatStyle,
+  khadiStyle,
+  batikStyle,
 ];
 
 export function getStyleById(id: string): PatternStyle {
