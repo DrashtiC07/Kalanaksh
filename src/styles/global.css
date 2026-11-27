@@ -657,14 +657,17 @@ a { color: var(--accent); text-decoration: none; }
   overflow: hidden;
   background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-surface) 45%, transparent) 100%);
 }
-.heritage-footer__bg-track {
+.heritage-footer__bg-parallax {
   position: absolute;
-  inset: 0;
+  inset: 0 -24px;
+  will-change: transform;
+}
+.heritage-footer__bg-track {
   width: 200%;
   height: 100%;
   display: flex;
   will-change: transform;
-  animation: hf-parallax 40s linear infinite;
+  animation: hf-parallax 120s linear infinite;
 }
 .heritage-footer__bg-img {
   width: 50%;
@@ -696,6 +699,13 @@ a { color: var(--accent); text-decoration: none; }
   padding-bottom: 4px;
   z-index: 3;
   pointer-events: none;
+  transition: transform 0.35s var(--ease-apple);
+}
+.heritage-footer__scene:hover .heritage-footer__stage {
+  transform: translateY(-3px) scale(1.03);
+}
+.heritage-footer__scene:hover .heritage-footer__dancer {
+  filter: drop-shadow(0 10px 20px rgba(23, 33, 54, 0.28));
 }
 .heritage-footer__lean {
   height: 84%;
@@ -752,7 +762,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heritage-footer__bg-track { animation-duration: 80s; }
+  .heritage-footer__bg-track { animation-duration: 240s; }
   .heritage-footer__toran { animation-duration: 7.2s; }
   .heritage-footer__dancer--woman,
   .heritage-footer__dancer--man { animation-duration: 5s; }

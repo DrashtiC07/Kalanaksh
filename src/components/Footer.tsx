@@ -4,6 +4,7 @@ const BASE = import.meta.env.BASE_URL;
 
 export function Footer() {
   const sceneRef = useRef<HTMLDivElement>(null);
+  const bgParallaxRef = useRef<HTMLDivElement>(null);
   const womanLeanRef = useRef<HTMLDivElement>(null);
   const manLeanRef = useRef<HTMLDivElement>(null);
 
@@ -17,14 +18,17 @@ export function Footer() {
 
     const tick = () => {
       currentX += (targetX - currentX) * 0.08;
+      if (bgParallaxRef.current) {
+        bgParallaxRef.current.style.transform = `translate3d(${(-currentX * 18).toFixed(2)}px, 0, 0)`;
+      }
       if (womanLeanRef.current) {
-        const wOffset = currentX > 0 ? -currentX * 10 : -currentX * 6;
-        const wTilt = -currentX * 3.5;
+        const wOffset = currentX > 0 ? -currentX * 16 : -currentX * 10;
+        const wTilt = -currentX * 5.5;
         womanLeanRef.current.style.transform = `translate3d(${wOffset.toFixed(2)}px, 0, 0) rotate(${wTilt.toFixed(2)}deg)`;
       }
       if (manLeanRef.current) {
-        const mOffset = currentX < 0 ? -currentX * 10 : -currentX * 6;
-        const mTilt = -currentX * 3.5;
+        const mOffset = currentX < 0 ? -currentX * 16 : -currentX * 10;
+        const mTilt = -currentX * 5.5;
         manLeanRef.current.style.transform = `translate3d(${mOffset.toFixed(2)}px, 0, 0) rotate(${mTilt.toFixed(2)}deg)`;
       }
       if (Math.abs(targetX - currentX) > 0.002) {
@@ -59,7 +63,8 @@ export function Footer() {
     <footer className="heritage-footer" aria-label="Footer">
       <div className="heritage-footer__scene" ref={sceneRef}>
         {/* Seamless horizontal parallax drift background */}
-        <div className="heritage-footer__bg-track" aria-hidden="true">
+        <div className="heritage-footer__bg-parallax" ref={bgParallaxRef} aria-hidden="true">
+          <div className="heritage-footer__bg-track">
           <img
             src={`${BASE}assets/footer-bg.webp`}
             alt=""
@@ -80,6 +85,7 @@ export function Footer() {
             draggable={false}
             className="heritage-footer__bg-img"
           />
+          </div>
         </div>
 
         {/* Top edge: gently swaying marigold toran */}
