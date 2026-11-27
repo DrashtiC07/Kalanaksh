@@ -558,6 +558,40 @@ a {
   padding: var(--space-5);
 }
 
+.cloth-preview {
+  min-height: 320px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+}
+
+.cloth-preview__end {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 10px,
+    rgba(255, 255, 255, 0.25) 10px 12px
+  );
+}
+
+.cloth-preview__center {
+  display: grid;
+  grid-template-rows: 20px minmax(0, 1fr) 20px;
+}
+
+.cloth-preview__band {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0 12px,
+    rgba(255, 255, 255, 0.28) 12px 14px
+  );
+}
+
+.cloth-preview__body {
+  min-height: 276px;
+}
+
 .hero-sample-card {
   background-color: rgba(250, 246, 239, 0.94);
   color: #211a14;

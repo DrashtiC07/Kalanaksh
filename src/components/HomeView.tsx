@@ -1,6 +1,7 @@
 import {
   PATTERN_STYLES,
   getDefaultOptions,
+  getStyleById,
   tileToDataUri,
 } from '../engine';
 import type { View } from './Header';
@@ -11,17 +12,17 @@ interface HomeViewProps {
 }
 
 const UPCOMING_CRAFTS = [
-  { id: 'patola', name: 'Patola', region: 'Patan, Gujarat', desc: 'Diamond lattices: Chhabdi, Paan, Phulwadi, Ratan Chowk.', phase: 'Phase 3' },
-  { id: 'ajrakh', name: 'Ajrakh', region: 'Kutch, Gujarat', desc: 'Trefoil, star, jaal and borders in indigo, red and cream.', phase: 'Phase 3' },
   { id: 'sodagari', name: 'Sodagari', region: 'Ahmedabad, Gujarat', desc: 'Floral jaal built in layers, one block per colour.', phase: 'Phase 4' },
   { id: 'sujani', name: 'Sujani', region: 'Bharuch, Gujarat', desc: 'Interlocking geometry with a stitched-line texture.', phase: 'Phase 4' },
 ];
 
 export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
-  const bandhani = PATTERN_STYLES[0];
-  const primaryTile = bandhani.render(
-    getDefaultOptions(bandhani),
-    bandhani.presets[0],
+  const patola = getStyleById('patola');
+  const bandhani = getStyleById('bandhani');
+
+  const primaryTile = patola.render(
+    getDefaultOptions(patola),
+    patola.presets[0],
   );
   const secondaryTile = bandhani.render(
     { ...getDefaultOptions(bandhani), clusterType: 'satbundi', layout: 'gharchola' },
@@ -85,7 +86,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
             className="swatch-polaroid swatch-polaroid--back"
             style={{
               backgroundImage: primaryBg,
-              backgroundSize: `${primaryTile.size}px ${primaryTile.size}px`,
+              backgroundSize: `${primaryTile.size * 0.75}px ${primaryTile.size * 0.75}px`,
             }}
           >
             <span className="washi-tape" />
@@ -94,7 +95,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
             className="swatch-polaroid swatch-polaroid--front"
             style={{
               backgroundImage: secondaryBg,
-              backgroundSize: `${secondaryTile.size}px ${secondaryTile.size}px`,
+              backgroundSize: `${secondaryTile.size * 0.75}px ${secondaryTile.size * 0.75}px`,
             }}
           />
           <div className="editorial-stamp">

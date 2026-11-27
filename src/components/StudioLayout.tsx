@@ -15,7 +15,7 @@ import {
 } from '../engine';
 import { CraftCard } from './CraftCard';
 
-type PreviewMode = 'tile' | 'wallpaper' | 'hero';
+type PreviewMode = 'tile' | 'wallpaper' | 'hero' | 'cloth';
 
 interface StudioLayoutProps {
   initialStyleId?: string;
@@ -44,7 +44,10 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     const next = getStyleById(nextId);
     setStyleId(next.id);
     setOptions(getDefaultOptions(next));
-    setPalette(next.presets[0]);
+    setPalette(next.lockedPalettes?.[0] ?? next.presets[0]);
+    if (!next.supportsClothPreview && previewMode === 'cloth') {
+      setPreviewMode('tile');
+    }
   };
 
   const { tile, size } = useMemo(
@@ -54,6 +57,9 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
   const dataUri = useMemo(() => tileToDataUri(tile, size), [tile, size]);
   const cssSnippet = useMemo(() => tileToCss(tile, size), [tile, size]);
+
+  const availablePalettes = style.lockedPalettes ?? style.presets;
+  const palettesLocked = Boolean(style.lockedPalettes);
 
   const handleCopyCss = async () => {
     try {
@@ -182,7 +188,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
             <span>Palette</span>
           </div>
           <div className="swatch-row" role="group" aria-label="Palette presets">
-            {style.presets.map((preset) => {
+            {availablePalettes.map((preset) => {
               const isSelected =
                 preset.ground === palette.ground &&
                 preset.main === palette.main &&
@@ -204,64 +210,129 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
             })}
           </div>
 
-          <div className="color-pickers">
-            <label className="color-field">
-              <span>Ground</span>
-              <input
-                type="color"
-                value={palette.ground}
-                onChange={(e) =>
-                  setPalette((p) => ({ ...p, name: 'Custom', ground: e.target.value }))
-                }
-              />
-            </label>
-            <label className="color-field">
-              <span>Main</span>
-              <input
-                type="color"
-                value={palette.main}
-                onChange={(e) =>
-                  setPalette((p) => ({ ...p, name: 'Custom', main: e.target.value }))
-                }
-              />
-            </label>
-            <label className="color-field">
-              <span>Accent</span>
-              <input
-                type="color"
-                value={palette.accent}
-                onChange={(e) =>
-                  setPalette((p) => ({ ...p, name: 'Custom', accent: e.target.value }))
-                }
-              />
-            </label>
-          </div>
+          {palettesLocked ? (
+            <p
+              style={{
+                fontSize: '0.78rem',
+                color: 'var(--ink-secondary)',
+                marginTop: '0.5rem',
+                marginBottom: 0,
+              }}
+            >
+              Palette is limited to indigo, madder red, black, and cream variants
+              for {style.name}.
+            </p>
+          ) : (
+            <div className="color-pickers">
+              <label className="color-field">
+                <span>Ground</span>
+                <input
+                  type="color"
+                  value={palette.ground}
+                  onChange={(e) =>
+                    setPalette((p) => ({ ...p, name: 'Custom', ground: e.target.value }))
+                  }
+                />
+              </label>
+              <label className="color-field">
+                <span>Main</span>
+                <input
+                  type="color"
+                  value={palette.main}
+                  onChange={(e) =>
+                    setPalette((p) => ({ ...p, name: 'Custom', main: e.target.value }))
+                  }
+                />
+              </label>
+              <label className="color-field">
+                <span>Accent</span>
+                <input
+                  type="color"
+                  value={palette.accent}
+                  onChange={(e) =>
+                    setPalette((p) => ({ ...p, name: 'Custom', accent: e.target.value }))
+                  }
+                />
+              </label>
+            </div>
+          )}
         </div>
       </aside>
 
       <section className="preview-column" aria-label="Pattern preview and export">
         <div className="preview-frame">
           <span className="washi-tape" aria-hidden="true" />
-          <div
-            className={`preview-canvas ${previewMode === 'hero' ? 'preview-canvas--hero' : ''}`}
-            style={{
-              backgroundImage: `url("${dataUri}")`,
-              backgroundSize: previewBgSize,
-              backgroundRepeat: 'repeat',
-            }}
-            role="img"
-            aria-label={`Seamless ${style.name} pattern preview in ${previewMode} mode`}
-          >
-            {previewMode === 'hero' && (
-              <div className="hero-sample-card">
-                <h3 style={{ marginBottom: '0.4rem' }}>Website hero preview</h3>
-                <p style={{ fontSize: '0.88rem', marginBottom: 0 }}>
-                  Your seamless tile sits behind content cards, headers, or
-                  posters without visible seams.
-                </p>
+          {previewMode === 'cloth' && style.supportsClothPreview ? (
+            <div
+              className="cloth-preview"
+              style={{
+                backgroundColor: palette.ground,
+                borderColor: palette.extra || '#151515',
+              }}
+              role="img"
+              aria-label={`Ajrakh cloth preview with end panels, border band, and central body`}
+            >
+              <div
+                className="cloth-preview__end"
+                style={{
+                  backgroundColor: palette.accent,
+                  borderRight: `3px solid ${palette.main}`,
+                }}
+              />
+              <div className="cloth-preview__center">
+                <div
+                  className="cloth-preview__band"
+                  style={{
+                    backgroundColor: palette.extra || '#151515',
+                    borderBottom: `2px solid ${palette.main}`,
+                  }}
+                />
+                <div
+                  className="cloth-preview__body"
+                  style={{
+                    backgroundImage: `url("${dataUri}")`,
+                    backgroundSize: `${Math.round(size * 0.7)}px ${Math.round(size * 0.7)}px`,
+                    backgroundRepeat: 'repeat',
+                  }}
+                />
+                <div
+                  className="cloth-preview__band"
+                  style={{
+                    backgroundColor: palette.extra || '#151515',
+                    borderTop: `2px solid ${palette.main}`,
+                  }}
+                />
               </div>
-            )}
-          </div>
+              <div
+                className="cloth-preview__end"
+                style={{
+                  backgroundColor: palette.accent,
+                  borderLeft: `3px solid ${palette.main}`,
+                }}
+              />
+            </div>
+          ) : (
+            <div
+              className={`preview-canvas ${previewMode === 'hero' ? 'preview-canvas--hero' : ''}`}
+              style={{
+                backgroundImage: `url("${dataUri}")`,
+                backgroundSize: previewBgSize,
+                backgroundRepeat: 'repeat',
+              }}
+              role="img"
+              aria-label={`Seamless ${style.name} pattern preview in ${previewMode} mode`}
+            >
+              {previewMode === 'hero' && (
+                <div className="hero-sample-card">
+                  <h3 style={{ marginBottom: '0.4rem' }}>Website hero preview</h3>
+                  <p style={{ fontSize: '0.88rem', marginBottom: 0 }}>
+                    Your seamless tile sits behind content cards, headers, or
+                    posters without visible seams.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="preview-meta">
             <p className="craft-disclaimer">
@@ -293,6 +364,16 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
               >
                 Website hero
               </button>
+              {style.supportsClothPreview && (
+                <button
+                  type="button"
+                  className={`btn btn--sm ${previewMode === 'cloth' ? 'btn--active' : ''}`}
+                  onClick={() => setPreviewMode('cloth')}
+                  aria-pressed={previewMode === 'cloth'}
+                >
+                  Cloth
+                </button>
+              )}
             </div>
           </div>
         </div>

@@ -1,10 +1,16 @@
+import { ajrakhStyle } from './styles/ajrakh';
 import { bandhaniStyle } from './styles/bandhani';
+import { patolaStyle } from './styles/patola';
 import type { PatternStyle, StyleOptions } from './types';
 
 export * from './types';
 export * from './export';
 
-export const PATTERN_STYLES: PatternStyle[] = [bandhaniStyle];
+export const PATTERN_STYLES: PatternStyle[] = [
+  bandhaniStyle,
+  patolaStyle,
+  ajrakhStyle,
+];
 
 export function getStyleById(id: string): PatternStyle {
   return PATTERN_STYLES.find((s) => s.id === id) ?? PATTERN_STYLES[0];
