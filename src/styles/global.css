@@ -334,24 +334,32 @@ a { color: var(--accent); text-decoration: none; }
 .quick-pill {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  padding: 0.25rem 0.7rem;
+  padding: 0.22rem 0.65rem;
   border-radius: var(--radius-pill);
   font-size: 0.78rem;
   color: var(--ink-secondary);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   transition: all 0.14s ease;
+}
+.quick-pill__guj {
+  font-size: 0.7rem;
+  color: var(--accent);
+  opacity: 0.85;
 }
 .quick-pill:hover {
   color: var(--accent);
   border-color: var(--accent);
   background: var(--accent-subtle);
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
 }
 
 /* Visual Polaroid Composition */
 .hero__visual {
   position: relative;
-  min-height: 310px;
+  min-height: 330px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -390,14 +398,98 @@ a { color: var(--accent); text-decoration: none; }
   text-align: center;
 }
 
+/* Washi Tapes with fibrous torn ends */
 .washi-tape {
   position: absolute; top: -11px; left: 50%;
   transform: translateX(-50%) rotate(-1.5deg);
   width: 78px; height: 22px;
-  background-color: var(--tape-gold);
   box-shadow: 0 1px 3px rgba(0,0,0,0.15);
   pointer-events: none;
   opacity: 0.88;
+}
+.washi-tape--gold {
+  background-color: var(--tape-gold);
+}
+.washi-tape--terracotta {
+  background-color: rgba(185, 56, 41, 0.75);
+}
+
+/* Kraft Swatch Tag pinned to Fabric */
+.kraft-swatch-tag {
+  position: absolute;
+  top: -16px; right: -12px;
+  background: #d9c5a5;
+  color: #3b2f21;
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-family: var(--font-mono);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #bba37f;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.kraft-swatch-tag__hole {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #2a2016;
+  border: 1px solid #e7d8c1;
+  margin-bottom: 2px;
+}
+.kraft-swatch-tag__num {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.kraft-swatch-tag__text {
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  color: #5c4934;
+}
+
+/* Vintage Indian Postage Stamp */
+.vintage-post-stamp {
+  position: absolute;
+  top: 15px; left: -10px;
+  width: 62px; height: 72px;
+  background: #fbf6ec;
+  border: 1.5px dashed #caa265;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  transform: rotate(-14deg);
+  pointer-events: none;
+  z-index: 6;
+}
+.vintage-post-stamp__inner {
+  margin: 3px;
+  height: calc(100% - 6px);
+  background: #efe4d0;
+  border: 1px solid #c9b189;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3px;
+  text-align: center;
+  color: #632219;
+}
+.vintage-post-stamp__top, .vintage-post-stamp__bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.vintage-post-stamp__icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.postal-cancellation {
+  position: absolute;
+  top: 14px; left: 24px;
+  color: #3b2a24;
+  pointer-events: none;
 }
 
 /* Heritage Wax Seal (Trazo + Indian Royal seal inspired) */
@@ -562,6 +654,20 @@ a { color: var(--accent); text-decoration: none; }
   backdrop-filter: blur(8px);
 }
 
+.craft-card__technique-pill {
+  position: absolute;
+  top: 8px; right: 8px;
+  background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  color: var(--ink-secondary);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.48rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
 .craft-tile-card__body {
   padding: 0.35rem 0.4rem 0.25rem 0.4rem;
   display: flex;
@@ -583,12 +689,26 @@ a { color: var(--accent); text-decoration: none; }
 
 .region-icon { font-size: 0.72rem; }
 
+.craft-tile-card__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
 .craft-tile-card__title {
   font-family: var(--font-serif);
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--ink-primary);
+}
+
+.craft-tile-card__gujarati {
+  font-size: 0.75rem;
+  color: var(--gold-accent);
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .craft-tile-card__desc {
@@ -611,8 +731,21 @@ a { color: var(--accent); text-decoration: none; }
   color: var(--accent);
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.3rem;
   transition: transform 0.15s ease;
+}
+.open-arrow {
+  display: inline-block;
+  transition: transform 0.18s var(--ease-spring);
+}
+.craft-tile-card:hover .open-arrow {
+  transform: translateX(4px);
+}
+
+.eyebrow-divider {
+  margin: 0 0.35rem;
+  color: var(--gold-accent);
+  opacity: 0.6;
 }
 .craft-tile-card:hover .craft-tile-card__open {
   transform: translateX(3px);

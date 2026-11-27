@@ -58,14 +58,21 @@ export function App() {
       </main>
 
       <footer className="site-footer">
-        <span>Free to use. Made with care for the crafts of Gujarat.</span>
-        <div style={{ display: 'flex', gap: '1rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+          <span style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>
+            Taana Baana (તાણા બાણા) · Living Textile Archive of Gujarat
+          </span>
+          <span style={{ fontSize: '0.76rem', color: 'var(--ink-tertiary)' }}>
+            Sabarmati Banks · 23.0225° N, 72.5714° E · Pure Mathematical Vector Geometry · MIT License
+          </span>
+        </div>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
           <button
             type="button"
             className="nav-link"
-            onClick={() => setActiveView('credits')}
+            onClick={() => setActiveView('home')}
           >
-            Credits
+            Home
           </button>
           <button
             type="button"
@@ -73,6 +80,13 @@ export function App() {
             onClick={() => openStudio('bandhani')}
           >
             Studio
+          </button>
+          <button
+            type="button"
+            className="nav-link"
+            onClick={() => setActiveView('credits')}
+          >
+            Credits &amp; Ethics
           </button>
         </div>
       </footer>

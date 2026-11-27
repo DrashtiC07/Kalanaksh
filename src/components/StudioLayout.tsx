@@ -61,6 +61,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     loadSavedPalettes(),
   );
   const [previewMode, setPreviewMode] = useState<PreviewMode>('tile');
+  const [zoomScale, setZoomScale] = useState<number>(1);
   const [codeTab, setCodeTab] = useState<CodeTab>('css');
   const [pngPreset, setPngPreset] = useState<PngSizePreset>('square');
   const [toast, setToast] = useState<string | null>(null);
@@ -213,8 +214,8 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
   const previewBgSize =
     previewMode === 'wallpaper'
-      ? `${Math.round(size * 0.65)}px ${Math.round(size * 0.65)}px`
-      : `${size}px ${size}px`;
+      ? `${Math.round(size * 0.65 * zoomScale)}px ${Math.round(size * 0.65 * zoomScale)}px`
+      : `${Math.round(size * zoomScale)}px ${Math.round(size * zoomScale)}px`;
 
   return (
     <div className="studio-grid">
@@ -441,7 +442,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
           style={{ width: '100%' }}
           onClick={handleSurpriseMe}
         >
-          Surprise me
+          ✦ Throw the Shuttle / કાંતો (Surprise)
         </button>
       </aside>
 
@@ -524,41 +525,57 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
               A simple geometric pattern inspired by {style.name}. Not a handmade
               textile.
             </p>
-            <div className="pill-group" role="group" aria-label="Preview mode">
-              <button
-                type="button"
-                className={`btn btn--sm ${previewMode === 'tile' ? 'btn--active' : ''}`}
-                onClick={() => setPreviewMode('tile')}
-                aria-pressed={previewMode === 'tile'}
-              >
-                Tile
-              </button>
-              <button
-                type="button"
-                className={`btn btn--sm ${previewMode === 'wallpaper' ? 'btn--active' : ''}`}
-                onClick={() => setPreviewMode('wallpaper')}
-                aria-pressed={previewMode === 'wallpaper'}
-              >
-                Wallpaper
-              </button>
-              <button
-                type="button"
-                className={`btn btn--sm ${previewMode === 'hero' ? 'btn--active' : ''}`}
-                onClick={() => setPreviewMode('hero')}
-                aria-pressed={previewMode === 'hero'}
-              >
-                Website hero
-              </button>
-              {style.supportsClothPreview && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem' }}>
+              <div className="pill-group" role="group" aria-label="Preview zoom scale">
+                {[0.75, 1, 1.5].map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className={`btn btn--sm ${zoomScale === s ? 'btn--active' : ''}`}
+                    style={{ padding: '0.22rem 0.55rem', fontSize: '0.74rem' }}
+                    onClick={() => setZoomScale(s)}
+                    aria-label={`Scale ${s}x`}
+                  >
+                    {s}x
+                  </button>
+                ))}
+              </div>
+              <div className="pill-group" role="group" aria-label="Preview mode">
                 <button
                   type="button"
-                  className={`btn btn--sm ${previewMode === 'cloth' ? 'btn--active' : ''}`}
-                  onClick={() => setPreviewMode('cloth')}
-                  aria-pressed={previewMode === 'cloth'}
+                  className={`btn btn--sm ${previewMode === 'tile' ? 'btn--active' : ''}`}
+                  onClick={() => setPreviewMode('tile')}
+                  aria-pressed={previewMode === 'tile'}
                 >
-                  Cloth
+                  Tile
                 </button>
-              )}
+                <button
+                  type="button"
+                  className={`btn btn--sm ${previewMode === 'wallpaper' ? 'btn--active' : ''}`}
+                  onClick={() => setPreviewMode('wallpaper')}
+                  aria-pressed={previewMode === 'wallpaper'}
+                >
+                  Wallpaper
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn--sm ${previewMode === 'hero' ? 'btn--active' : ''}`}
+                  onClick={() => setPreviewMode('hero')}
+                  aria-pressed={previewMode === 'hero'}
+                >
+                  Website hero
+                </button>
+                {style.supportsClothPreview && (
+                  <button
+                    type="button"
+                    className={`btn btn--sm ${previewMode === 'cloth' ? 'btn--active' : ''}`}
+                    onClick={() => setPreviewMode('cloth')}
+                    aria-pressed={previewMode === 'cloth'}
+                  >
+                    Cloth
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
