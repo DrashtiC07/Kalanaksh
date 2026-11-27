@@ -675,51 +675,71 @@ a { color: var(--accent); text-decoration: none; }
 }
 
 /* Smooth GPU-accelerated Garba dance rhythm */
-.hf-dancer {
+.hf-dancer-woman,
+.hf-dancer-man {
   transform-box: fill-box;
   transform-origin: bottom center;
   will-change: transform;
 }
-.hf-dancer--1 { animation: garba-sway 3.2s ease-in-out infinite; }
-.hf-dancer--2 { animation: garba-sway-alt 3.2s ease-in-out infinite 0.4s; }
-.hf-dancer--3 { animation: garba-sway 3.2s ease-in-out infinite 0.8s; }
-.hf-dancer--4 { animation: garba-sway-alt 3.2s ease-in-out infinite 1.2s; }
+.hf-dancer-woman { animation: garba-woman 2.4s ease-in-out infinite; }
+.hf-dancer-man   { animation: garba-man 2.4s ease-in-out infinite; }
+
+.hf-arms-woman {
+  transform-box: fill-box;
+  transform-origin: center 40%;
+  animation: garba-arms 1.2s ease-in-out infinite alternate;
+}
+.hf-arms-man {
+  transform-box: fill-box;
+  transform-origin: center 40%;
+  animation: garba-arms-alt 1.2s ease-in-out infinite alternate;
+}
 
 .hf-skirt {
   transform-box: fill-box;
   transform-origin: top center;
-  animation: skirt-twirl 1.6s ease-in-out infinite alternate;
+  animation: skirt-twirl 1.2s ease-in-out infinite alternate;
 }
 
 .hf-toran {
   transform-box: fill-box;
   transform-origin: top center;
-  animation: toran-sway 5s ease-in-out infinite alternate;
+  animation: toran-sway 4s ease-in-out infinite alternate;
 }
 
-@keyframes garba-sway {
-  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
-  25%      { transform: translateY(-4px) rotate(0deg); }
-  50%      { transform: translateY(0) rotate(2.5deg); }
-  75%      { transform: translateY(-3px) rotate(0deg); }
+@keyframes garba-woman {
+  0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+  25%      { transform: translate(-8px, -6px) rotate(1deg); }
+  50%      { transform: translate(0px, 0px) rotate(3deg); }
+  75%      { transform: translate(8px, -6px) rotate(-1deg); }
 }
-@keyframes garba-sway-alt {
-  0%, 100% { transform: translateY(0) rotate(2.5deg); }
-  25%      { transform: translateY(-3px) rotate(0deg); }
-  50%      { transform: translateY(-4px) rotate(-2.5deg); }
-  75%      { transform: translateY(0) rotate(0deg); }
+@keyframes garba-man {
+  0%, 100% { transform: translate(0px, 0px) rotate(3deg); }
+  25%      { transform: translate(8px, -6px) rotate(-1deg); }
+  50%      { transform: translate(0px, 0px) rotate(-3deg); }
+  75%      { transform: translate(-8px, -6px) rotate(1deg); }
+}
+@keyframes garba-arms {
+  0%   { transform: rotate(-6deg) translateY(1px); }
+  100% { transform: rotate(6deg) translateY(-2px); }
+}
+@keyframes garba-arms-alt {
+  0%   { transform: rotate(6deg) translateY(-2px); }
+  100% { transform: rotate(-6deg) translateY(1px); }
 }
 @keyframes skirt-twirl {
-  0%   { transform: scaleX(0.96); }
-  100% { transform: scaleX(1.05); }
+  0%   { transform: scaleX(0.93) skewX(-3deg); }
+  100% { transform: scaleX(1.08) skewX(3deg); }
 }
 @keyframes toran-sway {
   0%   { transform: translateY(0); }
-  100% { transform: translateY(2px); }
+  100% { transform: translateY(2.5px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hf-dancer, .hf-skirt, .hf-toran { animation: none; }
+  .hf-dancer-woman, .hf-dancer-man, .hf-arms-woman, .hf-arms-man, .hf-skirt, .hf-toran {
+    animation: none;
+  }
 }
 
 /* ─── Responsive ─── */
