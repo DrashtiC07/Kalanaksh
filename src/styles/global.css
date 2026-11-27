@@ -644,21 +644,17 @@ a { color: var(--accent); text-decoration: none; }
   to   { transform: translateY(0) scale(1);       opacity: 1; }
 }
 
-/* ─── Animated Heritage Footer (Gujarat Garba & Stepwell Frieze) ─── */
+/* ─── Animated Heritage Footer ─── */
 .heritage-footer {
   margin-top: var(--space-7);
   border-top: 1px solid var(--border);
-  background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-surface) 60%, transparent) 100%);
+  width: 100%;
   overflow: hidden;
 }
 .heritage-footer__scene {
-  max-width: min(1380px, 96vw);
-  margin: 0 auto;
-  height: 150px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  color: var(--ink-primary);
+  width: 100%;
+  height: 220px;
+  display: block;
 }
 .heritage-footer__svg {
   width: 100%;
@@ -668,78 +664,14 @@ a { color: var(--accent); text-decoration: none; }
 .heritage-footer__bar {
   max-width: min(1380px, 94vw);
   margin: 0 auto;
-  padding: var(--space-4) var(--space-4) var(--space-5);
-  border-top: 1px solid var(--border);
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: var(--space-2); font-size: 0.8rem; color: var(--ink-tertiary);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  justify-content: center;
+  font-size: 0.76rem;
+  color: var(--ink-tertiary);
 }
-
-/* Smooth GPU-accelerated Garba dance rhythm */
-.hf-dancer-woman,
-.hf-dancer-man {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  will-change: transform;
-}
-.hf-dancer-woman { animation: garba-woman 2.4s ease-in-out infinite; }
-.hf-dancer-man   { animation: garba-man 2.4s ease-in-out infinite; }
-
-.hf-arms-woman {
-  transform-box: fill-box;
-  transform-origin: center 40%;
-  animation: garba-arms 1.2s ease-in-out infinite alternate;
-}
-.hf-arms-man {
-  transform-box: fill-box;
-  transform-origin: center 40%;
-  animation: garba-arms-alt 1.2s ease-in-out infinite alternate;
-}
-
-.hf-skirt {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: skirt-twirl 1.2s ease-in-out infinite alternate;
-}
-
-.hf-toran {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: toran-sway 4s ease-in-out infinite alternate;
-}
-
-@keyframes garba-woman {
-  0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
-  25%      { transform: translate(-8px, -6px) rotate(1deg); }
-  50%      { transform: translate(0px, 0px) rotate(3deg); }
-  75%      { transform: translate(8px, -6px) rotate(-1deg); }
-}
-@keyframes garba-man {
-  0%, 100% { transform: translate(0px, 0px) rotate(3deg); }
-  25%      { transform: translate(8px, -6px) rotate(-1deg); }
-  50%      { transform: translate(0px, 0px) rotate(-3deg); }
-  75%      { transform: translate(-8px, -6px) rotate(1deg); }
-}
-@keyframes garba-arms {
-  0%   { transform: rotate(-6deg) translateY(1px); }
-  100% { transform: rotate(6deg) translateY(-2px); }
-}
-@keyframes garba-arms-alt {
-  0%   { transform: rotate(6deg) translateY(-2px); }
-  100% { transform: rotate(-6deg) translateY(1px); }
-}
-@keyframes skirt-twirl {
-  0%   { transform: scaleX(0.93) skewX(-3deg); }
-  100% { transform: scaleX(1.08) skewX(3deg); }
-}
-@keyframes toran-sway {
-  0%   { transform: translateY(0); }
-  100% { transform: translateY(2.5px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hf-dancer-woman, .hf-dancer-man, .hf-arms-woman, .hf-arms-man, .hf-skirt, .hf-toran {
-    animation: none;
-  }
+@media (max-width: 720px) {
+  .heritage-footer__scene { height: 160px; }
 }
 
 /* ─── Responsive ─── */
