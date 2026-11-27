@@ -646,7 +646,7 @@ a { color: var(--accent); text-decoration: none; }
 
 /* ─── Premium Animated Gujarat Heritage Footer ─── */
 .heritage-footer {
-  margin-top: var(--space-7);
+  margin-top: var(--space-5);
   border-top: 1px solid var(--border);
   width: 100%;
   overflow: hidden;
@@ -654,7 +654,7 @@ a { color: var(--accent); text-decoration: none; }
 .heritage-footer__scene {
   position: relative;
   width: 100%;
-  height: 240px;
+  height: 160px;
   overflow: hidden;
   background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-surface) 45%, transparent) 100%);
 }
@@ -680,7 +680,7 @@ a { color: var(--accent); text-decoration: none; }
   top: 0;
   left: 0;
   width: 100%;
-  height: 38px;
+  height: 26px;
   pointer-events: none;
   transform-origin: top center;
   will-change: transform;
@@ -693,13 +693,13 @@ a { color: var(--accent); text-decoration: none; }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(0.75rem, 3vw, 2.5rem);
-  padding-bottom: 6px;
+  gap: clamp(0.6rem, 2.5vw, 2rem);
+  padding-bottom: 4px;
   z-index: 3;
   pointer-events: none;
 }
 .heritage-footer__lean {
-  height: 82%;
+  height: 84%;
   display: flex;
   align-items: flex-end;
   transform-origin: bottom center;
@@ -724,10 +724,10 @@ a { color: var(--accent); text-decoration: none; }
 .heritage-footer__bar {
   max-width: min(1380px, 94vw);
   margin: 0 auto;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--space-4);
   display: flex;
   justify-content: center;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--ink-tertiary);
 }
 
@@ -759,7 +759,7 @@ a { color: var(--accent); text-decoration: none; }
   .heritage-footer__dancer--man { animation-duration: 5s; }
 }
 @media (max-width: 720px) {
-  .heritage-footer__scene { height: 170px; }
+  .heritage-footer__scene { height: 120px; }
 }
 
 /* ─── Responsive ─── */
