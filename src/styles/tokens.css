@@ -28,6 +28,7 @@
 
   --border:        rgba(22, 27, 38, 0.08);
   --border-strong: rgba(22, 27, 38, 0.16);
+  --dot-grid:      rgba(22, 27, 38, 0.13);
   --focus-ring:    #a8334c;
 
   --font-serif: Georgia, 'Times New Roman', serif;
@@ -83,6 +84,7 @@
 
   --border:        rgba(242, 244, 249, 0.09);
   --border-strong: rgba(242, 244, 249, 0.18);
+  --dot-grid:      rgba(242, 244, 249, 0.09);
   --focus-ring:    #e46d84;
 
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);

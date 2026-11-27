@@ -126,7 +126,15 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
       {/* Crafts Archive */}
       <section id="crafts-archive" className="crafts-section" aria-label="18 crafts archive">
         <div className="crafts-section__header">
-          <h2 className="section-title">18 Heritage Crafts</h2>
+          <div>
+            <div className="jharokha-crest" aria-hidden="true">
+              <svg viewBox="0 0 36 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+                <path d="M2 15 Q9 15 11 9 Q14 3 18 1 Q22 3 25 9 Q27 15 34 15" />
+                <circle cx="18" cy="9" r="1.8" fill="currentColor" />
+              </svg>
+            </div>
+            <h2 className="section-title">18 Heritage Crafts</h2>
+          </div>
 
           <div className="filter-segmented" role="group" aria-label="Filter crafts by region">
             {(
