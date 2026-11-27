@@ -116,25 +116,79 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* Minimal Ornamental Divider */}
-      <div className="heritage-divider" aria-hidden="true">
-        <span className="heritage-divider__line" />
-        <span className="heritage-divider__gem">❖</span>
-        <span className="heritage-divider__line" />
+      {/* Sun-kissed Indian Heritage Motif Strip (Kamal, Hathi, Marigold & Peacock) */}
+      <div className="heritage-motif-strip" aria-hidden="true">
+        <svg viewBox="0 0 960 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="heritage-motif-strip__svg">
+          <line x1="0" y1="54" x2="960" y2="54" stroke="var(--border-strong)" strokeWidth="1" strokeDasharray="3 4" />
+
+          {/* Left Royal Hathi (Elephant) facing right */}
+          <g transform="translate(150, 10)">
+            {/* Body & Head */}
+            <path d="M14 34 Q14 14 34 14 L46 14 Q56 14 58 24 Q60 32 66 30 Q68 35 62 37 Q54 38 52 30 L52 44 H45 V34 H37 V44 H30 V34 H22 V44 H16 V34 Z" fill="#59b5e6" />
+            {/* Ear */}
+            <ellipse cx="44" cy="22" rx="5.5" ry="7" fill="#3b94c7" />
+            {/* Colorful Jhul (Saddlecloth) */}
+            <path d="M20 17 Q32 13 40 17 L39 30 Q30 33 21 30 Z" fill="#b8293d" />
+            <path d="M22 20 Q30 18 38 20" stroke="#f4b942" strokeWidth="2" />
+            <circle cx="30" cy="25" r="2" fill="#f4b942" />
+            {/* Crown & Tusk */}
+            <path d="M47 13 L50 8 L53 13 Z" fill="#f4b942" />
+            <path d="M56 27 Q62 29 63 25" stroke="#fff9eb" strokeWidth="1.8" strokeLinecap="round" />
+            <circle cx="51" cy="20" r="1.2" fill="#161b26" />
+          </g>
+
+          {/* Mint & Marigold Leaves (Left-Center) */}
+          <g transform="translate(295, 20)">
+            <ellipse cx="14" cy="18" rx="10" ry="5" transform="rotate(-25 14 18)" fill="#4fb396" />
+            <ellipse cx="34" cy="18" rx="10" ry="5" transform="rotate(25 34 18)" fill="#4fb396" />
+            <circle cx="24" cy="12" r="7" fill="#f4b942" />
+            <circle cx="24" cy="12" r="3" fill="#b8293d" />
+          </g>
+
+          {/* Center Blooming Pink Kamal (Lotus) & Sun */}
+          <g transform="translate(432, 4)">
+            {/* Sun-kissed halo */}
+            <circle cx="48" cy="26" r="22" fill="#fde68a" fillOpacity="0.45" />
+            {/* Mint pads */}
+            <ellipse cx="22" cy="44" rx="14" ry="5" fill="#4fb396" />
+            <ellipse cx="74" cy="44" rx="14" ry="5" fill="#4fb396" />
+            {/* Outer petals */}
+            <path d="M48 44 Q24 40 22 22 Q36 26 48 44 Z" fill="#f497ad" />
+            <path d="M48 44 Q72 40 74 22 Q60 26 48 44 Z" fill="#f497ad" />
+            {/* Mid petals */}
+            <path d="M48 44 Q32 32 34 14 Q44 22 48 44 Z" fill="#e85d7e" />
+            <path d="M48 44 Q64 32 62 14 Q52 22 48 44 Z" fill="#e85d7e" />
+            {/* Center petal */}
+            <path d="M48 44 Q38 24 48 8 Q58 24 48 44 Z" fill="#b8293d" />
+            <circle cx="48" cy="18" r="2.2" fill="#f4b942" />
+          </g>
+
+          {/* Mint & Sky Blue Floral (Right-Center) */}
+          <g transform="translate(615, 20)">
+            <ellipse cx="14" cy="18" rx="10" ry="5" transform="rotate(-25 14 18)" fill="#4fb396" />
+            <ellipse cx="34" cy="18" rx="10" ry="5" transform="rotate(25 34 18)" fill="#4fb396" />
+            <circle cx="24" cy="12" r="7" fill="#59b5e6" />
+            <circle cx="24" cy="12" r="3" fill="#f497ad" />
+          </g>
+
+          {/* Right Royal Hathi (Elephant) facing left */}
+          <g transform="translate(740, 10) scale(-1, 1) translate(-72, 0)">
+            <path d="M14 34 Q14 14 34 14 L46 14 Q56 14 58 24 Q60 32 66 30 Q68 35 62 37 Q54 38 52 30 L52 44 H45 V34 H37 V44 H30 V34 H22 V44 H16 V34 Z" fill="#59b5e6" />
+            <ellipse cx="44" cy="22" rx="5.5" ry="7" fill="#3b94c7" />
+            <path d="M20 17 Q32 13 40 17 L39 30 Q30 33 21 30 Z" fill="#b8293d" />
+            <path d="M22 20 Q30 18 38 20" stroke="#f4b942" strokeWidth="2" />
+            <circle cx="30" cy="25" r="2" fill="#f4b942" />
+            <path d="M47 13 L50 8 L53 13 Z" fill="#f4b942" />
+            <path d="M56 27 Q62 29 63 25" stroke="#fff9eb" strokeWidth="1.8" strokeLinecap="round" />
+            <circle cx="51" cy="20" r="1.2" fill="#161b26" />
+          </g>
+        </svg>
       </div>
 
       {/* Crafts Archive */}
       <section id="crafts-archive" className="crafts-section" aria-label="18 crafts archive">
         <div className="crafts-section__header">
-          <div>
-            <div className="jharokha-crest" aria-hidden="true">
-              <svg viewBox="0 0 36 16" fill="none" stroke="currentColor" strokeWidth="1.4">
-                <path d="M2 15 Q9 15 11 9 Q14 3 18 1 Q22 3 25 9 Q27 15 34 15" />
-                <circle cx="18" cy="9" r="1.8" fill="currentColor" />
-              </svg>
-            </div>
-            <h2 className="section-title">18 Heritage Crafts</h2>
-          </div>
+          <h2 className="section-title">18 Heritage Crafts</h2>
 
           <div className="filter-segmented" role="group" aria-label="Filter crafts by region">
             {(

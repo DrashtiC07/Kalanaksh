@@ -256,8 +256,8 @@ a { color: var(--accent); text-decoration: none; }
   transform: translateX(-50%) rotate(-1.5deg);
   width: 72px; height: 20px; pointer-events: none; opacity: 0.85;
 }
-.washi-tape--gold       { background-color: var(--tape-gold); }
-.washi-tape--terracotta { background-color: rgba(140, 36, 27, 0.72); }
+.washi-tape--gold       { background-color: rgba(244, 151, 173, 0.62); }
+.washi-tape--terracotta { background-color: rgba(79, 179, 150, 0.58); }
 
 .heritage-seal {
   position: absolute; bottom: 12px; left: 8%;
@@ -278,35 +278,17 @@ a { color: var(--accent); text-decoration: none; }
 .heritage-seal__center span  { font-size: 1.25rem; }
 .heritage-seal__center small { font-size: 0.52rem; letter-spacing: 0.08em; color: var(--ink-tertiary); }
 
-/* ─── Ornamental Divider & Crafts Archive ─── */
-.heritage-divider {
+/* ─── Sun-kissed Indian Heritage Motif Strip (Kamal, Hathi & Mint/Sky) ─── */
+.heritage-motif-strip {
+  width: 100%;
+  margin: var(--space-1) 0 var(--space-4);
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-2) 0 var(--space-5);
+  justify-content: center;
 }
-.heritage-divider__line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
-}
-.heritage-divider__gem {
-  color: var(--gold-accent);
-  font-size: 0.85rem;
-  opacity: 0.75;
-}
-/* ─── Jharokha Arch & Heritage UI Flourishes (Pinterest Inspo) ─── */
-.jharokha-crest {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--gold-accent);
-  margin-bottom: 0.35rem;
-}
-.jharokha-crest svg {
-  width: 28px;
-  height: 14px;
-  opacity: 0.85;
+.heritage-motif-strip__svg {
+  width: min(960px, 100%);
+  height: auto;
+  display: block;
 }
 .crafts-section {
   padding: var(--space-4) 0 var(--space-6);

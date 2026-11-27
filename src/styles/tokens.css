@@ -14,16 +14,20 @@
   --ink-on-dark:       #f5f7fb;
   --ink-on-dark-muted: #b8c1d4;
 
-  /* Soft Indian Lotus & Peacock Accents */
-  --accent:        #a8334c; /* Royal Lotus Crimson */
-  --accent-hover:  #8c263c;
-  --accent-subtle: rgba(168, 51, 76, 0.08);
+  /* Sun-Kissed Rajasthan & Gujarat Heritage Accents */
+  --accent:        #b8293d; /* Rich Gulab Crimson */
+  --accent-hover:  #991f30;
+  --accent-subtle: rgba(184, 41, 61, 0.08);
 
-  --gold-accent:   #246a73; /* Soft Peacock Teal */
-  --gold-subtle:   rgba(36, 106, 115, 0.09);
-  --gold-border:   rgba(36, 106, 115, 0.22);
-  --tape-gold:     rgba(190, 146, 158, 0.55); /* Soft dusty rose washi tape */
+  --gold-accent:   #1b7a5e; /* Rich Mint-Emerald */
+  --gold-subtle:   rgba(79, 179, 150, 0.12);
+  --gold-border:   rgba(79, 179, 150, 0.28);
+  --tape-gold:     rgba(244, 151, 173, 0.65); /* Soft sun-kissed pink washi tape */
 
+  --sky-accent:    #59b5e6;
+  --sun-accent:    #f4b942;
+  --mint-accent:   #4fb396;
+  --pink-accent:   #f497ad;
   --indigo-accent: #1d2d44;
 
   --border:        rgba(22, 27, 38, 0.08);
