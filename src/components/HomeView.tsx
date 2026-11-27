@@ -20,34 +20,18 @@ const GUJARATI_CRAFT_NAMES: Record<string, string> = {
   ajrakh: 'અજરખ',
   sodagari: 'સોદાગરી',
   sujani: 'સુજની',
-  lippan: 'લીંપણ કામ',
+  lippan: 'લીંપણ',
   tangaliya: 'તાંગલિયા',
-  rabari: 'રબારી ભરત',
-  kathi: 'કાઠી ભરત',
-  mashru: 'મશરૂ વણાટ',
-  rogan: 'રોગન કળા',
-  pachedi: 'માતાની પછેડી',
-};
-
-const CRAFT_TECHNIQUES: Record<string, string> = {
-  bandhani: 'Plangi Tie-Dye',
-  patola: 'Double-Ikat Silk',
-  ajrakh: '16-Stage Resist Print',
-  sodagari: 'Teak Block Print',
-  sujani: 'Quilted Double Weave',
-  lippan: 'Mud & Mirror Mural',
-  tangaliya: 'Dana Dot Weave',
-  rabari: 'Pastoral Needlework',
-  kathi: 'Satin-Stitch Geometry',
-  mashru: 'Silk-Cotton Satin',
-  rogan: 'Castor Stylus Paint',
-  pachedi: 'Sacred Kalamkari',
+  rabari: 'રબારી',
+  kathi: 'કાઠી',
+  mashru: 'મશરૂ',
+  rogan: 'રોગન',
+  pachedi: 'પછેડી',
 };
 
 export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
   const [filter, setFilter] = useState<CraftFilter>('all');
 
-  // Memoize static preview tiles once so theme toggles never re-run SVG encoding
   const { primaryBg, primarySize, secondaryBg, secondarySize, craftCards } =
     useMemo(() => {
       const patola = getStyleById('patola');
@@ -72,7 +56,6 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
         )
           regionGroup = 'saurashtra';
         else if (regLower.includes('patan')) regionGroup = 'north';
-        else regionGroup = 'central';
 
         return {
           style,
@@ -98,62 +81,40 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
 
   return (
     <div className="home-container">
-      {/* Hero Section */}
+      {/* Minimal Editorial Hero */}
       <section className="hero" aria-label="Introduction">
         <div className="hero__content">
-          {/* Heritage Ribbon Eyebrow */}
           <div className="heritage-eyebrow">
-            <span className="heritage-eyebrow__ornament">❖</span>
-            <span>ગુર્જર વસ્ત્ર શિલ્પ · GUJARAT TEXTILE ARCHIVE</span>
-            <span className="heritage-eyebrow__ornament">❖</span>
+            <span>ગુર્જર વસ્ત્ર શિલ્પ</span>
+            <span className="heritage-eyebrow__dot">·</span>
+            <span>GUJARAT TEXTILE ARCHIVE</span>
           </div>
 
           <h1 className="hero__title">
-            Patterns from the living looms of Gujarat.
+            Living patterns from the looms of Gujarat.
           </h1>
 
           <p className="hero__lead">
-            Explore 12 timeless textile and mural traditions. Select your craft,
-            fine-tune geometric parameters, and export mathematical, zero-dependency
-            seamless SVGs and CSS background patterns.
+            Twelve regional textile and mural geometries rendered in pure
+            mathematical SVG. Customize palettes and copy ready-to-use CSS.
           </p>
 
           <div className="hero__actions">
             <button
               type="button"
               className="btn btn--primary btn--lg"
-              onClick={() => onOpenStudio('bandhani')}
+              onClick={() => onOpenStudio('patola')}
             >
-              Open Pattern Studio →
+              Open Studio
             </button>
             <a className="btn btn--outline btn--lg" href="#crafts-archive">
-              Browse 12 Crafts ↓
+              Explore Archive
             </a>
-          </div>
-
-          {/* Quick style pill selector */}
-          <div className="hero__craft-pills" aria-label="Quick pick craft">
-            <span className="hero__pills-label">Living Mastercrafts:</span>
-            {['patola', 'bandhani', 'ajrakh', 'rogan', 'pachedi', 'lippan'].map((id) => {
-              const s = getStyleById(id);
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  className="quick-pill"
-                  onClick={() => onOpenStudio(s.id)}
-                >
-                  <span className="quick-pill__guj">{GUJARATI_CRAFT_NAMES[s.id]}</span>
-                  <span>{s.name}</span>
-                </button>
-              );
-            })}
           </div>
         </div>
 
-        {/* Visual Swatch Polaroid Composition with Kraft Tag & Indian Post Stamp */}
+        {/* Clean Tactile Swatch Composition */}
         <div className="hero__visual" aria-hidden="true">
-          {/* Back Polaroid Card with Kraft Swatch Tag */}
           <div
             className="swatch-polaroid swatch-polaroid--back"
             style={{
@@ -162,16 +123,8 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
             }}
           >
             <span className="washi-tape washi-tape--gold" />
-            {/* Textile Mill Swatch Tag */}
-            <div className="kraft-swatch-tag">
-              <span className="kraft-swatch-tag__hole" />
-              <span className="kraft-swatch-tag__num">NO. 1947</span>
-              <span className="kraft-swatch-tag__text">PATAN · SILK</span>
-            </div>
             <span className="polaroid-caption">Patan Patola · પટોળા</span>
           </div>
-
-          {/* Front Polaroid Card */}
           <div
             className="swatch-polaroid swatch-polaroid--front"
             style={{
@@ -180,34 +133,9 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
             }}
           >
             <span className="washi-tape washi-tape--terracotta" />
-            <span className="polaroid-caption">Nirona Rogan · રોગન કળા</span>
+            <span className="polaroid-caption">Nirona Rogan · રોગન</span>
           </div>
 
-          {/* Vintage Indian Postage Stamp with Postmark */}
-          <div className="vintage-post-stamp" title="Commemorating 12 mastercrafts of Gujarat">
-            <div className="vintage-post-stamp__inner">
-              <div className="vintage-post-stamp__top">
-                <span>INDIA</span>
-                <span>૨૫ પ.</span>
-              </div>
-              <div className="vintage-post-stamp__icon">🪡</div>
-              <div className="vintage-post-stamp__bottom">
-                <span>ગુજરાત</span>
-                <span>CRAFTS</span>
-              </div>
-            </div>
-            {/* Postal cancellation wavy stamp */}
-            <div className="postal-cancellation">
-              <svg width="74" height="42" viewBox="0 0 74 42" fill="none">
-                <path d="M 0 10 Q 18 2 37 10 T 74 10" stroke="currentColor" strokeWidth="1.2" opacity="0.6"/>
-                <path d="M 0 21 Q 18 13 37 21 T 74 21" stroke="currentColor" strokeWidth="1.2" opacity="0.6"/>
-                <path d="M 0 32 Q 18 24 37 32 T 74 32" stroke="currentColor" strokeWidth="1.2" opacity="0.6"/>
-                <circle cx="24" cy="21" r="16" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 2" opacity="0.5"/>
-              </svg>
-            </div>
-          </div>
-
-          {/* Authentic wax seal stamp */}
           <div className="heritage-seal">
             <svg viewBox="0 0 100 100" className="heritage-seal__svg" aria-hidden="true">
               <path
@@ -217,7 +145,7 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
               />
               <text className="heritage-seal__text">
                 <textPath href="#curve">
-                  · GUJARAT HERITAGE · CRAFTED WITH MATH ·
+                  · GUJARAT HERITAGE · PURE VECTOR ·
                 </textPath>
               </text>
             </svg>
@@ -229,30 +157,24 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* Crafts Archive Section */}
+      {/* Crafts Archive */}
       <section id="crafts-archive" className="crafts-section" aria-label="12 crafts archive">
         <div className="crafts-section__header">
           <div>
-            <div className="section-eyebrow">
-              <span>THE ARCHIVE</span>
-              <span className="eyebrow-divider">/</span>
-              <span>સંગ્રહ</span>
-            </div>
-            <h2 className="section-title">Twelve crafts, one creative studio</h2>
+            <h2 className="section-title">The Craft Archive</h2>
             <p className="crafts-section__sub">
-              Every pattern is calculated from first principles without images or external fonts.
+              Select a tradition to customize its geometry and dye palette.
             </p>
           </div>
 
-          {/* Region / Category Filter Bar */}
           <div className="filter-segmented" role="group" aria-label="Filter crafts by region">
             {(
               [
-                ['all', 'All (12)'],
+                ['all', 'All'],
                 ['kutch', 'Kutch'],
                 ['saurashtra', 'Saurashtra'],
                 ['north', 'North Gujarat'],
-                ['central', 'Central Gujarat'],
+                ['central', 'Central'],
               ] as [CraftFilter, string][]
             ).map(([fKey, fLabel]) => (
               <button
@@ -267,7 +189,6 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
           </div>
         </div>
 
-        {/* 12 Crafts Grid */}
         <div className="crafts-grid">
           {filteredCards.map(({ style, bg, tileSize }) => (
             <button
@@ -276,75 +197,52 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
               className="craft-tile-card craft-tile-card--interactive"
               onClick={() => onOpenStudio(style.id)}
             >
-              {/* Pattern preview swatch */}
-              <div
-                className="craft-tile-card__swatch"
-                style={{
-                  backgroundImage: bg,
-                  backgroundSize: `${tileSize}px ${tileSize}px`,
-                  backgroundRepeat: 'repeat',
-                }}
-              >
-                {style.craft.giStatus === 'yes' ? (
-                  <span className="craft-card__gi-pill" title="Government of India Geographical Indication Certified">
-                    GI TAGGED
-                  </span>
-                ) : (
-                  <span className="craft-card__technique-pill">
-                    {CRAFT_TECHNIQUES[style.id] ?? 'Heritage Weave'}
+              <div className="craft-tile-card__swatch-wrap">
+                <div
+                  className="craft-tile-card__swatch"
+                  style={{
+                    backgroundImage: bg,
+                    backgroundSize: `${tileSize}px ${tileSize}px`,
+                    backgroundRepeat: 'repeat',
+                  }}
+                />
+                {style.craft.giStatus === 'yes' && (
+                  <span className="craft-card__gi-pill" title="Geographical Indication Certified">
+                    GI
                   </span>
                 )}
               </div>
 
-              {/* Card metadata */}
               <div className="craft-tile-card__body">
-                <div className="craft-tile-card__region-row">
-                  <span className="region-icon">📍</span>
-                  <span className="craft-tile-card__region">{style.craft.region}</span>
-                </div>
+                <span className="craft-tile-card__region">
+                  {style.craft.region.replace(', Gujarat', '')}
+                </span>
                 <div className="craft-tile-card__title-row">
-                  <strong className="craft-tile-card__title">
-                    {style.name}
-                  </strong>
+                  <strong className="craft-tile-card__title">{style.name}</strong>
                   <span className="craft-tile-card__gujarati">
                     {GUJARATI_CRAFT_NAMES[style.id] ?? ''}
                   </span>
                 </div>
-                <p className="craft-tile-card__desc">
-                  {style.shortDesc}
-                </p>
-                <div className="craft-tile-card__footer">
-                  <span className="craft-tile-card__open">
-                    Customize in Studio
-                    <span className="open-arrow">→</span>
-                  </span>
-                </div>
+                <p className="craft-tile-card__desc">{style.shortDesc}</p>
               </div>
             </button>
           ))}
         </div>
       </section>
 
-      {/* Cultural Pledge & Ethical Attribution Banner */}
+      {/* Ethical Attribution Banner */}
       <section className="promise-band" aria-label="Our ethical promise">
-        <div className="promise-band__header">
-          <div className="promise-band__badge">ETHICAL ATTRIBUTION PLEDGE</div>
-          <span className="promise-band__symbol">❖</span>
-        </div>
+        <div className="promise-band__badge">ETHICAL PLEDGE</div>
         <h2 className="promise-band__quote">
-          Inspired by, never imitating. Every pattern is a pure mathematical
-          projection celebrating Gujarat’s living artisan communities.
+          Inspired by, never imitating. Mathematical projections honouring
+          Gujarat’s living artisan communities.
         </h2>
-        <p className="promise-band__sub">
-          We do not claim our software creates handmade textiles. We celebrate the master
-          weavers, dyers, and needleworkers whose centuries of geometric intuition inspire us.
-        </p>
         <button
           type="button"
           className="promise-band__link"
           onClick={() => onNavigate('credits')}
         >
-          Read the full artisan credit & research notes →
+          Artisan credits &amp; sources →
         </button>
       </section>
     </div>
