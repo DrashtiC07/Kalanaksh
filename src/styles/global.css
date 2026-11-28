@@ -187,8 +187,12 @@ a { color: var(--accent); text-decoration: none; }
 /* ─── Main Container ─── */
 .page-main {
   max-width: min(1380px, 94vw);
+  min-height: calc(100vh - 210px);
   margin: 0 auto;
   padding: var(--space-6) var(--space-4);
+}
+.studio-skeleton {
+  min-height: 75vh;
 }
 
 /* ─── Hero Section ─── */
@@ -681,6 +685,14 @@ a { color: var(--accent); text-decoration: none; }
   position: absolute;
   inset: 0 -24px;
   will-change: transform;
+  opacity: 0.36;
+  filter: saturate(0.8);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 34%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 34%, black 92%, transparent 100%);
+  transition: opacity 0.35s ease;
+}
+.heritage-footer__scene:hover .heritage-footer__bg-parallax {
+  opacity: 0.48;
 }
 .heritage-footer__bg-track {
   width: 200%;
@@ -728,27 +740,64 @@ a { color: var(--accent); text-decoration: none; }
   filter: drop-shadow(0 10px 20px rgba(23, 33, 54, 0.28));
 }
 .heritage-footer__lean {
-  height: 84%;
+  height: 86%;
   display: flex;
   align-items: flex-end;
   transform-origin: bottom center;
   will-change: transform;
 }
-.heritage-footer__dancer {
+.heritage-footer__dancer-wrap {
+  position: relative;
   height: 100%;
-  width: auto;
-  object-fit: contain;
+  aspect-ratio: 423 / 522;
   transform-origin: bottom center;
   will-change: transform;
-  filter: drop-shadow(0 6px 14px rgba(28, 20, 14, 0.22));
-  user-select: none;
 }
-.heritage-footer__dancer--woman {
+.heritage-footer__dancer-wrap--man {
+  aspect-ratio: 334 / 504;
+}
+.heritage-footer__dancer-wrap--woman {
   animation: hf-orbit-woman 2.5s ease-in-out infinite;
 }
-.heritage-footer__dancer--man {
+.heritage-footer__dancer-wrap--man {
   animation: hf-orbit-man 2.5s ease-in-out infinite;
   animation-delay: -1.25s;
+}
+.heritage-footer__dancer {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  will-change: transform;
+  filter: drop-shadow(0 6px 14px rgba(22, 27, 38, 0.2));
+  user-select: none;
+}
+/* Articulated Lower Body (Skirt swirl + Footwork step) */
+.heritage-footer__dancer--lower {
+  mask-image: linear-gradient(to bottom, transparent 42%, black 52%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 42%, black 52%);
+  transform-origin: 50% 48%;
+  animation: hf-skirt-step 1.25s ease-in-out infinite alternate;
+}
+.heritage-footer__dancer--lower-m {
+  mask-image: linear-gradient(to bottom, transparent 45%, black 55%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 45%, black 55%);
+  transform-origin: 50% 50%;
+  animation: hf-legs-step 1.25s ease-in-out infinite alternate;
+}
+/* Articulated Upper Body (Hands, Dandiya sticks & Torso sway) */
+.heritage-footer__dancer--upper-w {
+  mask-image: linear-gradient(to bottom, black 46%, transparent 56%);
+  -webkit-mask-image: linear-gradient(to bottom, black 46%, transparent 56%);
+  transform-origin: 48% 48%;
+  animation: hf-upper-w 1.25s ease-in-out infinite alternate;
+}
+.heritage-footer__dancer--upper-m {
+  mask-image: linear-gradient(to bottom, black 48%, transparent 58%);
+  -webkit-mask-image: linear-gradient(to bottom, black 48%, transparent 58%);
+  transform-origin: 52% 50%;
+  animation: hf-upper-m 1.25s ease-in-out infinite alternate;
 }
 .heritage-footer__bar {
   max-width: min(1380px, 94vw);
@@ -769,23 +818,43 @@ a { color: var(--accent); text-decoration: none; }
   100% { transform: rotate(2deg); }
 }
 @keyframes hf-orbit-woman {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
-  25%      { transform: translate3d(10px, -8px, 0) rotate(1.5deg); }
-  50%      { transform: translate3d(18px, 0, 0) rotate(2.5deg); }
-  75%      { transform: translate3d(8px, -6px, 0) rotate(-0.5deg); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(10px, -7px, 0); }
+  50%      { transform: translate3d(18px, 0, 0); }
+  75%      { transform: translate3d(8px, -5px, 0); }
 }
 @keyframes hf-orbit-man {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(2deg); }
-  25%      { transform: translate3d(-10px, -8px, 0) rotate(-1.5deg); }
-  50%      { transform: translate3d(-18px, 0, 0) rotate(-2.5deg); }
-  75%      { transform: translate3d(-8px, -6px, 0) rotate(0.5deg); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(-10px, -7px, 0); }
+  50%      { transform: translate3d(-18px, 0, 0); }
+  75%      { transform: translate3d(-8px, -5px, 0); }
+}
+@keyframes hf-skirt-step {
+  0%   { transform: scaleX(0.94) skewX(-4deg) rotate(-3deg); }
+  100% { transform: scaleX(1.07) skewX(4deg) rotate(3deg); }
+}
+@keyframes hf-legs-step {
+  0%   { transform: skewX(3deg) rotate(3deg); }
+  100% { transform: skewX(-4deg) rotate(-4deg); }
+}
+@keyframes hf-upper-w {
+  0%   { transform: rotate(-6deg) translate3d(-2px, 1px, 0); }
+  100% { transform: rotate(7deg) translate3d(3px, -2px, 0); }
+}
+@keyframes hf-upper-m {
+  0%   { transform: rotate(6deg) translate3d(2px, 1px, 0); }
+  100% { transform: rotate(-7deg) translate3d(-3px, -2px, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .heritage-footer__bg-track { animation-duration: 240s; }
   .heritage-footer__toran { animation-duration: 7.2s; }
-  .heritage-footer__dancer--woman,
-  .heritage-footer__dancer--man { animation-duration: 5s; }
+  .heritage-footer__dancer-wrap--woman,
+  .heritage-footer__dancer-wrap--man { animation-duration: 5s; }
+  .heritage-footer__dancer--lower,
+  .heritage-footer__dancer--lower-m,
+  .heritage-footer__dancer--upper-w,
+  .heritage-footer__dancer--upper-m { animation-duration: 2.5s; }
 }
 @media (max-width: 720px) {
   .heritage-footer__scene { height: 120px; }

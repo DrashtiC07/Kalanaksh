@@ -116,71 +116,60 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* Sun-kissed Indian Heritage Motif Strip (Kamal, Hathi, Marigold & Peacock) */}
+      {/* Heirloom Pichwai Kamal & Jharokha Motif Strip (Editorial Line & Wash) */}
       <div className="heritage-motif-strip" aria-hidden="true">
-        <svg viewBox="0 0 960 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="heritage-motif-strip__svg">
-          <line x1="0" y1="54" x2="960" y2="54" stroke="var(--border-strong)" strokeWidth="1" strokeDasharray="3 4" />
+        <svg viewBox="0 0 960 72" fill="none" xmlns="http://www.w3.org/2000/svg" className="heritage-motif-strip__svg">
+          {/* Fine archival rule */}
+          <line x1="40" y1="62" x2="920" y2="62" stroke="var(--border-strong)" strokeWidth="0.9" />
+          <circle cx="40" cy="62" r="2" fill="var(--accent)" opacity="0.55" />
+          <circle cx="920" cy="62" r="2" fill="var(--accent)" opacity="0.55" />
 
-          {/* Left Royal Hathi (Elephant) facing right */}
-          <g transform="translate(150, 10)">
-            {/* Body & Head */}
-            <path d="M14 34 Q14 14 34 14 L46 14 Q56 14 58 24 Q60 32 66 30 Q68 35 62 37 Q54 38 52 30 L52 44 H45 V34 H37 V44 H30 V34 H22 V44 H16 V34 Z" fill="#59b5e6" />
-            {/* Ear */}
-            <ellipse cx="44" cy="22" rx="5.5" ry="7" fill="#3b94c7" />
-            {/* Colorful Jhul (Saddlecloth) */}
-            <path d="M20 17 Q32 13 40 17 L39 30 Q30 33 21 30 Z" fill="#b8293d" />
-            <path d="M22 20 Q30 18 38 20" stroke="#f4b942" strokeWidth="2" />
-            <circle cx="30" cy="25" r="2" fill="#f4b942" />
-            {/* Crown & Tusk */}
-            <path d="M47 13 L50 8 L53 13 Z" fill="#f4b942" />
-            <path d="M56 27 Q62 29 63 25" stroke="#fff9eb" strokeWidth="1.8" strokeLinecap="round" />
-            <circle cx="51" cy="20" r="1.2" fill="#161b26" />
+          {/* Left Haveli Jharokha Silhouette + Lotus Bud */}
+          <g transform="translate(210, 14)" stroke="var(--ink-secondary)" strokeWidth="1.1">
+            <path d="M6 48 V22 Q10 14 16 14 Q20 7 24 4 Q28 7 32 14 Q38 14 42 22 V48" opacity="0.55" />
+            <path d="M12 48 V25 Q18 16 24 12 Q30 16 36 25 V48" stroke="#c99c42" opacity="0.7" />
+            <path d="M24 38 Q19 29 24 22 Q29 29 24 38 Z" fill="#d97988" stroke="#8f2430" strokeWidth="0.9" />
           </g>
 
-          {/* Mint & Marigold Leaves (Left-Center) */}
-          <g transform="translate(295, 20)">
-            <ellipse cx="14" cy="18" rx="10" ry="5" transform="rotate(-25 14 18)" fill="#4fb396" />
-            <ellipse cx="34" cy="18" rx="10" ry="5" transform="rotate(25 34 18)" fill="#4fb396" />
-            <circle cx="24" cy="12" r="7" fill="#f4b942" />
-            <circle cx="24" cy="12" r="3" fill="#b8293d" />
+          {/* Left-Center Pichwai Leaf & Bud */}
+          <g transform="translate(335, 32)">
+            <path d="M30 28 Q16 26 10 14 Q22 14 30 28 Z" fill="#4f6f58" fillOpacity="0.82" stroke="#2f4836" strokeWidth="0.8" />
+            <path d="M30 28 Q34 16 42 12 Q40 24 30 28 Z" fill="#d97988" stroke="#8f2430" strokeWidth="0.8" />
           </g>
 
-          {/* Center Blooming Pink Kamal (Lotus) & Sun */}
-          <g transform="translate(432, 4)">
-            {/* Sun-kissed halo */}
-            <circle cx="48" cy="26" r="22" fill="#fde68a" fillOpacity="0.45" />
-            {/* Mint pads */}
-            <ellipse cx="22" cy="44" rx="14" ry="5" fill="#4fb396" />
-            <ellipse cx="74" cy="44" rx="14" ry="5" fill="#4fb396" />
+          {/* Center Heirloom Pichwai Kamal (Detailed Layered Lotus in Brass Urli) */}
+          <g transform="translate(432, 6)">
+            {/* Subtle warm gold aura */}
+            <circle cx="48" cy="28" r="24" fill="#c99c42" fillOpacity="0.1" />
+            {/* Pichwai lotus pads */}
+            <path d="M48 48 Q22 48 16 38 Q30 36 48 48 Z" fill="#4f6f58" stroke="#2f4836" strokeWidth="0.9" />
+            <path d="M48 48 Q74 48 80 38 Q66 36 48 48 Z" fill="#4f6f58" stroke="#2f4836" strokeWidth="0.9" />
             {/* Outer petals */}
-            <path d="M48 44 Q24 40 22 22 Q36 26 48 44 Z" fill="#f497ad" />
-            <path d="M48 44 Q72 40 74 22 Q60 26 48 44 Z" fill="#f497ad" />
-            {/* Mid petals */}
-            <path d="M48 44 Q32 32 34 14 Q44 22 48 44 Z" fill="#e85d7e" />
-            <path d="M48 44 Q64 32 62 14 Q52 22 48 44 Z" fill="#e85d7e" />
-            {/* Center petal */}
-            <path d="M48 44 Q38 24 48 8 Q58 24 48 44 Z" fill="#b8293d" />
-            <circle cx="48" cy="18" r="2.2" fill="#f4b942" />
+            <path d="M48 44 Q22 39 18 22 Q34 25 48 44 Z" fill="#e8a5b2" stroke="#8f2430" strokeWidth="0.9" />
+            <path d="M48 44 Q74 39 78 22 Q62 25 48 44 Z" fill="#e8a5b2" stroke="#8f2430" strokeWidth="0.9" />
+            {/* Inner petals */}
+            <path d="M48 44 Q30 32 31 14 Q43 22 48 44 Z" fill="#d97988" stroke="#8f2430" strokeWidth="0.9" />
+            <path d="M48 44 Q66 32 65 14 Q53 22 48 44 Z" fill="#d97988" stroke="#8f2430" strokeWidth="0.9" />
+            {/* Central crown petal */}
+            <path d="M48 44 Q37 22 48 6 Q59 22 48 44 Z" fill="#9e2a3b" stroke="#5e1622" strokeWidth="0.9" />
+            {/* Gold stamen & veined detail */}
+            <circle cx="48" cy="17" r="2" fill="#e0b55c" />
+            <path d="M48 44 V19" stroke="#e0b55c" strokeWidth="0.7" opacity="0.7" />
+            {/* Brass Urli / Pedestal base */}
+            <path d="M32 49 H64 Q60 56 48 56 Q36 56 32 49 Z" fill="#c99c42" stroke="#7d5e22" strokeWidth="0.9" />
           </g>
 
-          {/* Mint & Sky Blue Floral (Right-Center) */}
-          <g transform="translate(615, 20)">
-            <ellipse cx="14" cy="18" rx="10" ry="5" transform="rotate(-25 14 18)" fill="#4fb396" />
-            <ellipse cx="34" cy="18" rx="10" ry="5" transform="rotate(25 34 18)" fill="#4fb396" />
-            <circle cx="24" cy="12" r="7" fill="#59b5e6" />
-            <circle cx="24" cy="12" r="3" fill="#f497ad" />
+          {/* Right-Center Pichwai Leaf & Bud */}
+          <g transform="translate(565, 32)">
+            <path d="M30 28 Q44 26 50 14 Q38 14 30 28 Z" fill="#4f6f58" fillOpacity="0.82" stroke="#2f4836" strokeWidth="0.8" />
+            <path d="M30 28 Q26 16 18 12 Q20 24 30 28 Z" fill="#d97988" stroke="#8f2430" strokeWidth="0.8" />
           </g>
 
-          {/* Right Royal Hathi (Elephant) facing left */}
-          <g transform="translate(740, 10) scale(-1, 1) translate(-72, 0)">
-            <path d="M14 34 Q14 14 34 14 L46 14 Q56 14 58 24 Q60 32 66 30 Q68 35 62 37 Q54 38 52 30 L52 44 H45 V34 H37 V44 H30 V34 H22 V44 H16 V34 Z" fill="#59b5e6" />
-            <ellipse cx="44" cy="22" rx="5.5" ry="7" fill="#3b94c7" />
-            <path d="M20 17 Q32 13 40 17 L39 30 Q30 33 21 30 Z" fill="#b8293d" />
-            <path d="M22 20 Q30 18 38 20" stroke="#f4b942" strokeWidth="2" />
-            <circle cx="30" cy="25" r="2" fill="#f4b942" />
-            <path d="M47 13 L50 8 L53 13 Z" fill="#f4b942" />
-            <path d="M56 27 Q62 29 63 25" stroke="#fff9eb" strokeWidth="1.8" strokeLinecap="round" />
-            <circle cx="51" cy="20" r="1.2" fill="#161b26" />
+          {/* Right Haveli Jharokha Silhouette + Lotus Bud */}
+          <g transform="translate(702, 14)" stroke="var(--ink-secondary)" strokeWidth="1.1">
+            <path d="M6 48 V22 Q10 14 16 14 Q20 7 24 4 Q28 7 32 14 Q38 14 42 22 V48" opacity="0.55" />
+            <path d="M12 48 V25 Q18 16 24 12 Q30 16 36 25 V48" stroke="#c99c42" opacity="0.7" />
+            <path d="M24 38 Q19 29 24 22 Q29 29 24 38 Z" fill="#d97988" stroke="#8f2430" strokeWidth="0.9" />
           </g>
         </svg>
       </div>

@@ -22,6 +22,12 @@ export function App() {
   const openStudio = (styleId = 'bandhani') => {
     setSelectedStyleId(styleId);
     setActiveView('studio');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleSelectView = (view: View) => {
+    setActiveView(view);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   return (
@@ -34,18 +40,18 @@ export function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         activeView={activeView}
-        onSelectView={setActiveView}
+        onSelectView={handleSelectView}
       />
 
       <main id="main-content" className="page-main">
         {activeView === 'home' && (
-          <HomeView onOpenStudio={openStudio} onNavigate={setActiveView} />
+          <HomeView onOpenStudio={openStudio} onNavigate={handleSelectView} />
         )}
         {activeView === 'studio' && (
           <Suspense
             fallback={
-              <div className="panel" role="status">
-                Loading studio…
+              <div className="studio-skeleton" role="status" aria-label="Loading studio">
+                <div className="panel" style={{ minHeight: '420px' }}>Loading studio…</div>
               </div>
             }
           >

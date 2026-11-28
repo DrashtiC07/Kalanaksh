@@ -111,31 +111,57 @@ export function Footer() {
           ))}
         </svg>
 
-        {/* Foreground: Garba / Dandiya couple */}
+        {/* Foreground: Garba / Dandiya couple with articulated upper/lower body motion */}
         <div className="heritage-footer__stage">
           <div className="heritage-footer__lean" ref={womanLeanRef}>
-            <img
-              src={`${BASE}assets/garba-woman.webp`}
-              alt="Gujarati Garba dancer in chaniya choli"
-              width={423}
-              height={522}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="heritage-footer__dancer heritage-footer__dancer--woman"
-            />
+            <div className="heritage-footer__dancer-wrap heritage-footer__dancer-wrap--woman">
+              <img
+                src={`${BASE}assets/garba-woman.webp`}
+                alt="Gujarati Garba dancer in chaniya choli"
+                width={423}
+                height={522}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="heritage-footer__dancer heritage-footer__dancer--lower"
+              />
+              <img
+                src={`${BASE}assets/garba-woman.webp`}
+                alt=""
+                aria-hidden="true"
+                width={423}
+                height={522}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="heritage-footer__dancer heritage-footer__dancer--upper-w"
+              />
+            </div>
           </div>
           <div className="heritage-footer__lean" ref={manLeanRef}>
-            <img
-              src={`${BASE}assets/garba-man.webp`}
-              alt="Gujarati Garba dancer in kediyu and paghdi"
-              width={334}
-              height={504}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="heritage-footer__dancer heritage-footer__dancer--man"
-            />
+            <div className="heritage-footer__dancer-wrap heritage-footer__dancer-wrap--man">
+              <img
+                src={`${BASE}assets/garba-man.webp`}
+                alt="Gujarati Garba dancer in kediyu and paghdi"
+                width={334}
+                height={504}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="heritage-footer__dancer heritage-footer__dancer--lower-m"
+              />
+              <img
+                src={`${BASE}assets/garba-man.webp`}
+                alt=""
+                aria-hidden="true"
+                width={334}
+                height={504}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="heritage-footer__dancer heritage-footer__dancer--upper-m"
+              />
+            </div>
           </div>
         </div>
       </div>
