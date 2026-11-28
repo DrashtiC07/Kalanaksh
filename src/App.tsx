@@ -13,6 +13,10 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#0E0B09' : '#F4EDE0');
+    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

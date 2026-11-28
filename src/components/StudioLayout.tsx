@@ -17,7 +17,6 @@ import {
   type StyleOptions,
 } from '../engine';
 import { CraftCard } from './CraftCard';
-import { MotifCorner } from './motifs';
 
 type PreviewMode = 'tile' | 'wallpaper' | 'hero' | 'cloth';
 type CodeTab = 'css' | 'react' | 'vue' | 'js';
@@ -44,6 +43,20 @@ function persistSavedPalettes(palettes: Palette[]): boolean {
   }
 }
 
+function groupRegion(region: string): string {
+  const r = region.toLowerCase();
+  if (r.includes('kutch')) return 'Kutch';
+  if (
+    r.includes('saurashtra') ||
+    r.includes('surendranagar') ||
+    r.includes('bhavnagar') ||
+    r.includes('junagadh')
+  )
+    return 'Saurashtra';
+  if (r.includes('patan')) return 'North Gujarat';
+  return 'Central & South';
+}
+
 interface StudioLayoutProps {
   initialStyleId?: string;
 }
@@ -52,13 +65,13 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   const [styleId, setStyleId] = useState<string>(initialStyleId);
   const style = useMemo(() => getStyleById(styleId), [styleId]);
 
-  const [options, setOptions] = useState<StyleOptions>(() =>
-    getDefaultOptions(style),
-  );
+  const [options, setOptions] = useState<StyleOptions>(() => getDefaultOptions(style));
   const [palette, setPalette] = useState<Palette>(
     () => style.lockedPalettes?.[0] ?? style.presets[0],
   );
-  // Debounced render inputs (~120ms) so slider/color drags stay at 60fps
+  const [isDragging, setIsDragging] = useState(false);
+
+  // 120ms debounced state for heavy SVG regeneration
   const [renderOptions, setRenderOptions] = useState<StyleOptions>(options);
   const [renderPalette, setRenderPalette] = useState<Palette>(palette);
   useEffect(() => {
@@ -68,17 +81,36 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     }, 120);
     return () => window.clearTimeout(t);
   }, [options, palette]);
-  const [savedPalettes, setSavedPalettes] = useState<Palette[]>(() =>
-    loadSavedPalettes(),
-  );
+
+  const [savedPalettes, setSavedPalettes] = useState<Palette[]>(() => loadSavedPalettes());
   const [previewMode, setPreviewMode] = useState<PreviewMode>('tile');
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [codeTab, setCodeTab] = useState<CodeTab>('css');
+  const [usageOpen, setUsageOpen] = useState(false);
   const [pngPreset, setPngPreset] = useState<PngSizePreset>('square');
   const [pngMenuOpen, setPngMenuOpen] = useState(false);
   const pngMenuRef = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  // Precompute 48px mini craft swatches once
+  const groupedStyles = useMemo(() => {
+    const groups = new Map<string, Array<{ id: string; name: string; bg: string; size: number }>>();
+    for (const s of PATTERN_STYLES) {
+      const grp = groupRegion(s.craft.region);
+      const t = s.render(getDefaultOptions(s), s.presets[0]);
+      const entry = {
+        id: s.id,
+        name: s.name,
+        bg: `url("${tileToDataUri(t.tile, t.size)}")`,
+        size: Math.round(t.size * 0.45),
+      };
+      const arr = groups.get(grp) ?? [];
+      arr.push(entry);
+      groups.set(grp, arr);
+    }
+    return Array.from(groups.entries());
+  }, []);
 
   useEffect(() => {
     if (!pngMenuOpen) return;
@@ -98,35 +130,37 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     };
   }, [pngMenuOpen]);
 
-  const showToast = (msg: string) => {
+  const showToast = useCallback((msg: string) => {
     setToast(msg);
     window.setTimeout(() => {
       setToast((current) => (current === msg ? null : current));
     }, 2600);
-  };
+  }, []);
 
-  const handleSelectStyle = useCallback((nextId: string) => {
-    const next = getStyleById(nextId);
-    const nextOpts = getDefaultOptions(next);
-    const nextPal = next.lockedPalettes?.[0] ?? next.presets[0];
-    setStyleId(next.id);
-    setOptions(nextOpts);
-    setPalette(nextPal);
-    setRenderOptions(nextOpts);
-    setRenderPalette(nextPal);
-    if (!next.supportsClothPreview && previewMode === 'cloth') {
-      setPreviewMode('tile');
-    }
-  }, [previewMode]);
+  const handleSelectStyle = useCallback(
+    (nextId: string) => {
+      const next = getStyleById(nextId);
+      const nextOpts = getDefaultOptions(next);
+      const nextPal = next.lockedPalettes?.[0] ?? next.presets[0];
+      setStyleId(next.id);
+      setOptions(nextOpts);
+      setPalette(nextPal);
+      setRenderOptions(nextOpts);
+      setRenderPalette(nextPal);
+      if (!next.supportsClothPreview && previewMode === 'cloth') {
+        setPreviewMode('tile');
+      }
+    },
+    [previewMode],
+  );
 
-  const handleSurpriseMe = () => {
+  const handleSurpriseMe = useCallback(() => {
     const randomStyle =
       PATTERN_STYLES[Math.floor(Math.random() * PATTERN_STYLES.length)];
     const nextOpts: StyleOptions = {};
     for (const ctrl of randomStyle.controls) {
       if (ctrl.type === 'select') {
-        const pick =
-          ctrl.options[Math.floor(Math.random() * ctrl.options.length)];
+        const pick = ctrl.options[Math.floor(Math.random() * ctrl.options.length)];
         nextOpts[ctrl.key] = pick.value;
       } else if (ctrl.type === 'range') {
         const steps = Math.floor((ctrl.max - ctrl.min) / ctrl.step);
@@ -142,13 +176,15 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     setStyleId(randomStyle.id);
     setOptions(nextOpts);
     setPalette(randomPalette);
+    setRenderOptions(nextOpts);
+    setRenderPalette(randomPalette);
     if (!randomStyle.supportsClothPreview && previewMode === 'cloth') {
       setPreviewMode('tile');
     }
     showToast(`Surprised with ${randomStyle.name}`);
-  };
+  }, [previewMode, showToast]);
 
-  const handleSavePalette = () => {
+  const handleSavePalette = useCallback(() => {
     const exists = savedPalettes.some(
       (p) =>
         p.ground === palette.ground &&
@@ -164,18 +200,18 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
       { ...palette, name: `Saved ${savedPalettes.length + 1}` },
     ];
     setSavedPalettes(next);
-    if (persistSavedPalettes(next)) {
-      showToast('Palette saved to browser');
-    } else {
-      showToast('Could not access localStorage');
-    }
-  };
+    if (persistSavedPalettes(next)) showToast('Palette saved to browser');
+    else showToast('Could not access localStorage');
+  }, [palette, savedPalettes, showToast]);
 
-  const handleRemoveSavedPalette = (index: number) => {
-    const next = savedPalettes.filter((_, i) => i !== index);
-    setSavedPalettes(next);
-    persistSavedPalettes(next);
-  };
+  const handleRemoveSavedPalette = useCallback(
+    (index: number) => {
+      const next = savedPalettes.filter((_, i) => i !== index);
+      setSavedPalettes(next);
+      persistSavedPalettes(next);
+    },
+    [savedPalettes],
+  );
 
   const { tile, size } = useMemo(
     () => style.render(renderOptions, renderPalette),
@@ -184,7 +220,6 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
   const dataUri = useMemo(() => tileToDataUri(tile, size), [tile, size]);
 
-  /** Raw code that gets copied to clipboard — always the full URI. */
   const activeCode = useMemo(() => {
     switch (codeTab) {
       case 'css':
@@ -198,14 +233,11 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     }
   }, [codeTab, tile, size, style.id, renderOptions, renderPalette]);
 
-  /** Display code — CSS tab shows a human-readable truncated URI so the box
-   *  isn't a wall of percent-encoded text. Other tabs show the full snippet. */
   const displayCode = useMemo(() => {
     if (codeTab !== 'css') return activeCode;
-    // Replace the data URI value with a short ellipsis placeholder
     return activeCode.replace(
       /url\("data:image\/svg\+xml,[^"]+"\)/,
-      `url("data:image/svg+xml,…")  /* copy → gets full URI */`,
+      `url("data:image/svg+xml,…")  /* copy → full URI */`,
     );
   }, [codeTab, activeCode]);
 
@@ -214,24 +246,24 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   const availablePalettes = style.lockedPalettes ?? style.presets;
   const palettesLocked = Boolean(style.lockedPalettes);
 
-  const handleCopyCode = async () => {
+  const handleCopyCode = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(activeCode);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
-      showToast(`${codeTab.toUpperCase()} snippet copied to clipboard!`);
+      showToast(`${codeTab.toUpperCase()} snippet copied`);
     } catch {
-      showToast('Copy failed — select the code and copy manually');
+      showToast('Copy failed — select code manually');
     }
-  };
+  }, [activeCode, codeTab, showToast]);
 
-  const handleDownloadSvg = () => {
+  const handleDownloadSvg = useCallback(() => {
     const fullSvg = tileToPatternSvg(tile, size, size * 4, size * 4);
     downloadSvg(`taana-baana-${style.id}.svg`, fullSvg);
     showToast('Downloaded SVG pattern');
-  };
+  }, [tile, size, style.id, showToast]);
 
-  const handleDownloadPng = async () => {
+  const handleDownloadPng = useCallback(async () => {
     const preset = PNG_PRESETS[pngPreset];
     try {
       await downloadPng(
@@ -245,32 +277,51 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     } catch {
       showToast('PNG export failed in this browser');
     }
-  };
+  }, [pngPreset, style.id, tile, size, showToast]);
 
+  const dragFactor = isDragging ? 0.65 : 1;
   const previewBgSize =
     previewMode === 'wallpaper'
-      ? `${Math.round(size * 0.65 * zoomScale)}px ${Math.round(size * 0.65 * zoomScale)}px`
-      : `${Math.round(size * zoomScale)}px ${Math.round(size * zoomScale)}px`;
+      ? `${Math.round(size * 0.65 * zoomScale * dragFactor)}px ${Math.round(size * 0.65 * zoomScale * dragFactor)}px`
+      : `${Math.round(size * zoomScale * dragFactor)}px ${Math.round(size * zoomScale * dragFactor)}px`;
 
   return (
     <div className="studio-grid page-enter">
-      <aside className="panel" aria-label="Pattern controls">
-        <MotifCorner />
+      {/* Left 320px Sticky Control Panel */}
+      <aside className="studio-panel" aria-label="Pattern controls">
         <div className="control-group">
           <div className="control-label">
             <span>Craft</span>
           </div>
-          <div className="pill-group" role="group" aria-label="Craft style">
-            {PATTERN_STYLES.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                className={`btn btn--sm ${s.id === style.id ? 'btn--active' : ''}`}
-                onClick={() => handleSelectStyle(s.id)}
-                aria-pressed={s.id === style.id}
-              >
-                {s.name}
-              </button>
+          <div className="craft-groups">
+            {groupedStyles.map(([regionName, items]) => (
+              <div key={regionName} className="craft-group">
+                <span className="craft-group__title">{regionName}</span>
+                <div className="craft-tiles-grid" role="group" aria-label={`${regionName} crafts`}>
+                  {items.map((item) => {
+                    const active = item.id === style.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={`craft-mini-tile ${active ? 'craft-mini-tile--active' : ''}`}
+                        onClick={() => handleSelectStyle(item.id)}
+                        aria-pressed={active}
+                      >
+                        <span
+                          className="craft-mini-tile__swatch"
+                          style={{
+                            backgroundImage: item.bg,
+                            backgroundSize: `${item.size}px ${item.size}px`,
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span className="craft-mini-tile__name">{item.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -282,17 +333,19 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                 <div className="control-label">
                   <span>{ctrl.label}</span>
                 </div>
-                <div className="pill-group" role="group" aria-label={ctrl.label}>
+                <div className="segmented-control" role="group" aria-label={ctrl.label}>
                   {ctrl.options.map((opt) => {
                     const active = options[ctrl.key] === opt.value;
                     return (
                       <button
                         key={opt.value}
                         type="button"
-                        className={`btn btn--sm ${active ? 'btn--active' : ''}`}
-                        onClick={() =>
-                          setOptions((prev) => ({ ...prev, [ctrl.key]: opt.value }))
-                        }
+                        className={`segmented-control__btn ${active ? 'segmented-control__btn--active' : ''}`}
+                        onClick={() => {
+                          const next = { ...options, [ctrl.key]: opt.value };
+                          setOptions(next);
+                          setRenderOptions(next);
+                        }}
                         aria-pressed={active}
                       >
                         {opt.label}
@@ -325,6 +378,9 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                   step={ctrl.step}
                   value={val}
                   aria-valuetext={`${val}${ctrl.unit ?? ''}`}
+                  onPointerDown={() => setIsDragging(true)}
+                  onPointerUp={() => setIsDragging(false)}
+                  onPointerCancel={() => setIsDragging(false)}
                   onChange={(e) =>
                     setOptions((prev) => ({
                       ...prev,
@@ -346,12 +402,11 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                     id={toggleId}
                     type="checkbox"
                     checked={checked}
-                    onChange={(e) =>
-                      setOptions((prev) => ({
-                        ...prev,
-                        [ctrl.key]: e.target.checked,
-                      }))
-                    }
+                    onChange={(e) => {
+                      const next = { ...options, [ctrl.key]: e.target.checked };
+                      setOptions(next);
+                      setRenderOptions(next);
+                    }}
                   />
                   <span>{ctrl.label}</span>
                 </label>
@@ -378,7 +433,10 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                   key={preset.name ?? preset.ground}
                   type="button"
                   className={`swatch-btn ${isSelected ? 'swatch-btn--active' : ''}`}
-                  onClick={() => setPalette(preset)}
+                  onClick={() => {
+                    setPalette(preset);
+                    setRenderPalette(preset);
+                  }}
                   aria-label={`Select palette ${preset.name ?? preset.ground}`}
                   aria-pressed={isSelected}
                   title={preset.name}
@@ -391,67 +449,61 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
           </div>
 
           {palettesLocked ? (
-            <p
-              style={{
-                fontSize: '0.78rem',
-                color: 'var(--ink-secondary)',
-                marginTop: '0.5rem',
-                marginBottom: 0,
-              }}
-            >
-              Palette is limited to indigo, madder red, black, and cream variants
-              for {style.name}.
+            <p className="palette-lock-note">
+              Natural dye palette locked to {style.name} variants.
             </p>
           ) : (
             <>
-              <div className="color-pickers">
-                <label className="color-field">
-                  <span>Ground</span>
-                  <input
-                    type="color"
-                    value={palette.ground}
-                    onChange={(e) =>
-                      setPalette((p) => ({ ...p, name: 'Custom', ground: e.target.value }))
-                    }
-                  />
-                </label>
-                <label className="color-field">
-                  <span>Main</span>
-                  <input
-                    type="color"
-                    value={palette.main}
-                    onChange={(e) =>
-                      setPalette((p) => ({ ...p, name: 'Custom', main: e.target.value }))
-                    }
-                  />
-                </label>
-                <label className="color-field">
-                  <span>Accent</span>
-                  <input
-                    type="color"
-                    value={palette.accent}
-                    onChange={(e) =>
-                      setPalette((p) => ({ ...p, name: 'Custom', accent: e.target.value }))
-                    }
-                  />
-                </label>
+              <div className="color-hex-list">
+                {(
+                  [
+                    ['ground', 'Ground'],
+                    ['main', 'Main'],
+                    ['accent', 'Accent'],
+                  ] as const
+                ).map(([field, label]) => (
+                  <label key={field} className="color-hex-row">
+                    <span className="color-hex-row__dot-wrap">
+                      <input
+                        type="color"
+                        value={palette[field]}
+                        onChange={(e) =>
+                          setPalette((p) => ({ ...p, name: 'Custom', [field]: e.target.value }))
+                        }
+                        aria-label={`${label} color picker`}
+                      />
+                    </span>
+                    <span className="color-hex-row__label">{label}</span>
+                    <input
+                      type="text"
+                      className="color-hex-row__input"
+                      value={palette[field]}
+                      maxLength={7}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        if (/^#[0-9a-fA-F]{0,6}$/.test(v)) {
+                          setPalette((p) => ({ ...p, name: 'Custom', [field]: v }));
+                        }
+                      }}
+                      aria-label={`${label} hex value`}
+                    />
+                  </label>
+                ))}
               </div>
 
-              <div style={{ marginTop: '0.65rem', display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
-                <button
-                  type="button"
-                  className="btn btn--sm"
-                  onClick={handleSavePalette}
-                >
+              <div className="saved-palettes-row">
+                <button type="button" className="btn btn--sm" onClick={handleSavePalette}>
                   Save palette
                 </button>
                 {savedPalettes.map((sp, idx) => (
                   <span key={`${sp.ground}-${sp.main}-${idx}`} className="saved-swatch-chip">
                     <button
                       type="button"
-                      className="swatch-btn"
-                      style={{ width: '22px', height: '22px' }}
-                      onClick={() => setPalette(sp)}
+                      className="swatch-btn swatch-btn--sm"
+                      onClick={() => {
+                        setPalette(sp);
+                        setRenderPalette(sp);
+                      }}
                       aria-label={`Apply saved palette ${sp.name ?? idx + 1}`}
                     >
                       <span style={{ backgroundColor: sp.ground }} />
@@ -474,23 +526,22 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
         <button
           type="button"
-          className="btn btn--primary"
-          style={{ width: '100%' }}
+          className="btn btn--outline-full"
           onClick={handleSurpriseMe}
         >
           Surprise me
         </button>
       </aside>
 
+      {/* Right Column: Sticky 16/10 Preview + 2-col Usage & About */}
       <section className="preview-column" aria-label="Pattern preview and export">
         <div className="preview-frame">
-          <MotifCorner />
           {previewMode === 'cloth' && style.supportsClothPreview ? (
             <div
               className="cloth-preview"
               style={{
                 backgroundColor: palette.ground,
-                borderColor: palette.extra || '#151515',
+                borderColor: palette.extra || 'var(--text)',
               }}
               role="img"
               aria-label="Ajrakh cloth preview with end panels, border band, and central body"
@@ -506,7 +557,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                 <div
                   className="cloth-preview__band"
                   style={{
-                    backgroundColor: palette.extra || '#151515',
+                    backgroundColor: palette.extra || 'var(--text)',
                     borderBottom: `2px solid ${palette.main}`,
                   }}
                 />
@@ -521,7 +572,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                 <div
                   className="cloth-preview__band"
                   style={{
-                    backgroundColor: palette.extra || '#151515',
+                    backgroundColor: palette.extra || 'var(--text)',
                     borderTop: `2px solid ${palette.main}`,
                   }}
                 />
@@ -547,10 +598,9 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
             >
               {previewMode === 'hero' && (
                 <div className="hero-sample-card">
-                  <h3 style={{ marginBottom: '0.4rem' }}>Website hero preview</h3>
-                  <p style={{ fontSize: '0.88rem', marginBottom: 0 }}>
-                    Your seamless tile sits behind content cards, headers, or
-                    posters without visible seams.
+                  <h3>Website hero preview</h3>
+                  <p>
+                    Your seamless tile sits behind content cards without visible seams.
                   </p>
                 </div>
               )}
@@ -559,17 +609,15 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
           <div className="preview-meta">
             <p className="craft-disclaimer">
-              A simple geometric pattern inspired by {style.name}. Not a handmade
-              textile.
+              Geometric pattern inspired by {style.name}. Not a handmade textile.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem' }}>
+            <div className="preview-controls-row">
               <div className="pill-group" role="group" aria-label="Preview zoom scale">
                 {[0.75, 1, 1.5].map((s) => (
                   <button
                     key={s}
                     type="button"
                     className={`btn btn--sm ${zoomScale === s ? 'btn--active' : ''}`}
-                    style={{ padding: '0.22rem 0.55rem', fontSize: '0.74rem' }}
                     onClick={() => setZoomScale(s)}
                     aria-label={`Scale ${s}x`}
                   >
@@ -578,30 +626,17 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                 ))}
               </div>
               <div className="pill-group" role="group" aria-label="Preview mode">
-                <button
-                  type="button"
-                  className={`btn btn--sm ${previewMode === 'tile' ? 'btn--active' : ''}`}
-                  onClick={() => setPreviewMode('tile')}
-                  aria-pressed={previewMode === 'tile'}
-                >
-                  Tile
-                </button>
-                <button
-                  type="button"
-                  className={`btn btn--sm ${previewMode === 'wallpaper' ? 'btn--active' : ''}`}
-                  onClick={() => setPreviewMode('wallpaper')}
-                  aria-pressed={previewMode === 'wallpaper'}
-                >
-                  Wallpaper
-                </button>
-                <button
-                  type="button"
-                  className={`btn btn--sm ${previewMode === 'hero' ? 'btn--active' : ''}`}
-                  onClick={() => setPreviewMode('hero')}
-                  aria-pressed={previewMode === 'hero'}
-                >
-                  Website hero
-                </button>
+                {(['tile', 'wallpaper', 'hero'] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    className={`btn btn--sm ${previewMode === m ? 'btn--active' : ''}`}
+                    onClick={() => setPreviewMode(m)}
+                    aria-pressed={previewMode === m}
+                  >
+                    {m === 'hero' ? 'Hero' : m.charAt(0).toUpperCase() + m.slice(1)}
+                  </button>
+                ))}
                 {style.supportsClothPreview && (
                   <button
                     type="button"
@@ -617,143 +652,120 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
           </div>
         </div>
 
-        <section className="usage-card" aria-label="Usage and exports">
-          <div className="usage-header">
-            <h2 className="usage-title">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={{ verticalAlign: '-1px', marginRight: '0.3em' }}>
-                <path d="M5 4L2 8l3 4M11 4l3 4-3 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              Usage
-            </h2>
-            <div className="usage-downloads">
+        {/* 2-Col Below Preview: Usage (Collapsed by default) + About */}
+        <div className="studio-lower-grid">
+          <section className="usage-card" aria-label="Usage and exports">
+            <div className="usage-header">
               <button
                 type="button"
-                className="btn btn--sm"
-                onClick={handleDownloadSvg}
-                title="Download repeating SVG"
+                className="usage-toggle-btn"
+                onClick={() => setUsageOpen((o) => !o)}
+                aria-expanded={usageOpen}
               >
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M8 2v9M5 8l3 3 3-3M2 13h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-                SVG
+                <span className="usage-title">Usage &amp; Export</span>
+                <span className="usage-toggle-hint">{usageOpen ? 'Hide code' : 'Show code'}</span>
               </button>
-              <button
-                type="button"
-                className="btn btn--sm"
-                onClick={handleDownloadPng}
-                title="Download PNG at selected size"
-              >
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M8 2v9M5 8l3 3 3-3M2 13h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-                PNG
-              </button>
-              <div className="custom-select" ref={pngMenuRef}>
-                <button
-                  type="button"
-                  id="png-size-select"
-                  className={`custom-select__trigger ${pngMenuOpen ? 'custom-select__trigger--open' : ''}`}
-                  aria-haspopup="listbox"
-                  aria-expanded={pngMenuOpen}
-                  aria-label="PNG export size"
-                  onClick={() => setPngMenuOpen((prev) => !prev)}
-                >
-                  <span>{PNG_PRESETS[pngPreset].label}</span>
-                  <svg
-                    className={`custom-select__chevron ${pngMenuOpen ? 'custom-select__chevron--open' : ''}`}
-                    width="12"
-                    height="12"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+
+              <div className="usage-downloads">
+                <button type="button" className="btn btn--sm" onClick={handleDownloadSvg}>
+                  SVG
                 </button>
-                {pngMenuOpen && (
-                  <ul className="custom-select__menu" role="listbox" aria-label="PNG export size options">
-                    {Object.entries(PNG_PRESETS).map(([key, val]) => {
-                      const selected = pngPreset === key;
-                      return (
-                        <li key={key} role="option" aria-selected={selected}>
-                          <button
-                            type="button"
-                            className={`custom-select__option ${selected ? 'custom-select__option--active' : ''}`}
-                            onClick={() => {
-                              setPngPreset(key as PngSizePreset);
-                              setPngMenuOpen(false);
-                            }}
-                          >
-                            <span>{val.label}</span>
-                            {selected && (
-                              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                <path d="M3 8.5l3.5 3.5 6.5-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                            )}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="usage-code-shell">
-            <div className="usage-tabs-bar">
-              <div className="pill-group" role="tablist" aria-label="Code framework">
-                {(
-                  [
-                    ['css', 'CSS'],
-                    ['react', 'React'],
-                    ['vue', 'Vue'],
-                    ['js', 'JavaScript'],
-                  ] as [CodeTab, string][]
-                ).map(([id, label]) => (
+                <button type="button" className="btn btn--sm" onClick={handleDownloadPng}>
+                  PNG
+                </button>
+                <div className="custom-select" ref={pngMenuRef}>
                   <button
-                    key={id}
                     type="button"
-                    role="tab"
-                    aria-selected={codeTab === id}
-                    className={`usage-tab ${codeTab === id ? 'usage-tab--active' : ''}`}
-                    onClick={() => setCodeTab(id)}
+                    id="png-size-select"
+                    className={`custom-select__trigger ${pngMenuOpen ? 'custom-select__trigger--open' : ''}`}
+                    aria-haspopup="listbox"
+                    aria-expanded={pngMenuOpen}
+                    aria-label="PNG export size"
+                    onClick={() => setPngMenuOpen((prev) => !prev)}
                   >
-                    {label}
+                    <span>{PNG_PRESETS[pngPreset].label}</span>
+                    <svg
+                      className={`custom-select__chevron ${pngMenuOpen ? 'custom-select__chevron--open' : ''}`}
+                      width="12"
+                      height="12"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </button>
-                ))}
+                  {pngMenuOpen && (
+                    <ul className="custom-select__menu" role="listbox" aria-label="PNG export size options">
+                      {Object.entries(PNG_PRESETS).map(([key, val]) => {
+                        const selected = pngPreset === key;
+                        return (
+                          <li key={key} role="option" aria-selected={selected}>
+                            <button
+                              type="button"
+                              className={`custom-select__option ${selected ? 'custom-select__option--active' : ''}`}
+                              onClick={() => {
+                                setPngPreset(key as PngSizePreset);
+                                setPngMenuOpen(false);
+                              }}
+                            >
+                              <span>{val.label}</span>
+                              {selected && (
+                                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                  <path d="M3 8.5l3.5 3.5 6.5-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                              )}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
               </div>
-              <button
-                type="button"
-                className={`btn btn--copy btn--sm ${copied ? 'btn--copied' : ''}`}
-                onClick={handleCopyCode}
-                title="Copy code to clipboard"
-              >
-                {copied ? (
-                  <>
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path d="M3 8.5l3.5 3.5 6.5-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                    Copied!
-                  </>
-                ) : (
-                  <>
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-                      <path d="M11 5V3a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="currentColor" strokeWidth="1.5"/>
-                    </svg>
-                    Copy
-                  </>
-                )}
-              </button>
             </div>
-            <pre className="code-preview">
-              <code>{deferredCode}</code>
-            </pre>
-          </div>
-        </section>
 
-        <CraftCard craft={style.craft} />
+            {usageOpen && (
+              <div className="usage-code-shell">
+                <div className="usage-tabs-bar">
+                  <div className="pill-group" role="tablist" aria-label="Code framework">
+                    {(
+                      [
+                        ['css', 'CSS'],
+                        ['react', 'React'],
+                        ['vue', 'Vue'],
+                        ['js', 'JS'],
+                      ] as [CodeTab, string][]
+                    ).map(([id, label]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={codeTab === id}
+                        className={`usage-tab ${codeTab === id ? 'usage-tab--active' : ''}`}
+                        onClick={() => setCodeTab(id)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    className={`btn btn--copy btn--sm ${copied ? 'btn--copied' : ''}`}
+                    onClick={handleCopyCode}
+                  >
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+                <pre className="code-preview">
+                  <code>{deferredCode}</code>
+                </pre>
+              </div>
+            )}
+          </section>
+
+          <CraftCard craft={style.craft} />
+        </div>
       </section>
 
       {toast && (
