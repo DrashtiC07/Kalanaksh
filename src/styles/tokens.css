@@ -1,52 +1,98 @@
-/* Design Tokens — Editorial Heritage Luxury */
+/* Theme tokens — Soft Cool Indian Heritage (Udaipur Marble, Midnight Indigo, Lotus Rose, Peacock Teal) */
 
 :root {
-  --bg:        #F4EDE0;
-  --surface:   #FBF6EC;
-  --surface-2: #EFE6D5;
-  --text:      #1C1612;
-  --muted:     #6E6354;
-  --line:      rgba(90, 60, 20, 0.16);
-  --line-hi:   rgba(90, 60, 20, 0.34);
-  --gold:      #8A6420;
-  --gold-hi:   #B8893B;
-  --maroon:    #6B1F1A;
-  --footer-bg: #0A0705;
-  --on-gold:   #1C1612;
-  --on-maroon: #EDE4D3;
+  --bg-page:     #f7f7fa; /* Cool Udaipur white marble */
+  --bg-surface:  #eeeef4; /* Soft misty stone */
+  --bg-elevated: #ffffff; /* Pure crisp paper */
+  --bg-code:     #f2f2f7;
+  --bg-espresso: #172136; /* Royal Midnight Indigo (Neel) */
 
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans:  'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ink-primary:       #161b26;
+  --ink-secondary:     #515868;
+  --ink-tertiary:      #838a9b;
+  --ink-on-accent:     #ffffff;
+  --ink-on-dark:       #f5f7fb;
+  --ink-on-dark-muted: #b8c1d4;
 
-  --text-xs:   11px;
-  --text-sm:   clamp(0.84rem, 0.82rem + 0.12vw, 0.9rem);
-  --text-base: clamp(0.95rem, 0.93rem + 0.15vw, 1.02rem);
-  --text-lg:   clamp(1.15rem, 1.08rem + 0.3vw, 1.35rem);
-  --text-xl:   clamp(1.65rem, 1.4rem + 1.1vw, 2.35rem);
+  /* Sun-Kissed Rajasthan & Gujarat Heritage Accents */
+  --accent:        #b8293d; /* Rich Gulab Crimson */
+  --accent-hover:  #991f30;
+  --accent-subtle: rgba(184, 41, 61, 0.08);
 
-  --header-h: 64px;
-  --section-pad: clamp(72px, 10vw, 140px);
-  --shadow-sm: 0 2px 12px rgba(28, 22, 18, 0.05);
-  --shadow-md: 0 12px 32px rgba(28, 22, 18, 0.08);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gold-accent:   #1b7a5e; /* Rich Mint-Emerald */
+  --gold-subtle:   rgba(79, 179, 150, 0.12);
+  --gold-border:   rgba(79, 179, 150, 0.28);
+  --tape-gold:     rgba(244, 151, 173, 0.65); /* Soft sun-kissed pink washi tape */
+
+  --sky-accent:    #59b5e6;
+  --sun-accent:    #f4b942;
+  --mint-accent:   #4fb396;
+  --pink-accent:   #f497ad;
+  --indigo-accent: #1d2d44;
+
+  --border:        rgba(22, 27, 38, 0.08);
+  --border-strong: rgba(22, 27, 38, 0.16);
+  --dot-grid:      #e2e0e8;
+  --focus-ring:    #a8334c;
+
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans:  -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:  ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   18px;
+  --radius-xl:   24px;
+  --radius-pill: 999px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.25rem;
+
+  --shadow-sm: 0 1px 2px rgba(22, 27, 38, 0.04), 0 4px 12px rgba(22, 27, 38, 0.03);
+  --shadow-md: 0 6px 18px -4px rgba(22, 27, 38, 0.08), 0 2px 6px rgba(22, 27, 38, 0.04);
+  --shadow-hover: 0 18px 38px -10px rgba(22, 27, 38, 0.13), 0 4px 12px rgba(22, 27, 38, 0.05);
+  --shadow-lg: 0 12px 32px rgba(22, 27, 38, 0.12), 0 28px 64px rgba(22, 27, 38, 0.14);
+
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme='dark'] {
-  --bg:        #0E0B09;
-  --surface:   #17130F;
-  --surface-2: #1F1913;
-  --text:      #EDE4D3;
-  --muted:     #A59A86;
-  --line:      rgba(201, 164, 92, 0.16);
-  --line-hi:   rgba(201, 164, 92, 0.38);
-  --gold:      #C9A45C;
-  --gold-hi:   #E4C98A;
-  --maroon:    #6B1F1A;
-  --footer-bg: #0A0705;
-  --on-gold:   #0E0B09;
-  --on-maroon: #EDE4D3;
+  --bg-page:     #0e1118; /* Cool Midnight Indigo */
+  --bg-surface:  #151a24;
+  --bg-elevated: #1c2230;
+  --bg-code:     #141822;
+  --bg-espresso: #090c12;
 
-  --shadow-sm: 0 2px 14px rgba(10, 7, 5, 0.45);
-  --shadow-md: 0 14px 36px rgba(10, 7, 5, 0.65);
+  --ink-primary:       #f2f4f9;
+  --ink-secondary:     #b6bece;
+  --ink-tertiary:      #7f889b;
+  --ink-on-accent:     #0e1118;
+  --ink-on-dark:       #f2f4f9;
+  --ink-on-dark-muted: #b6bece;
+
+  --accent:        #e46d84; /* Soft Lotus Rose */
+  --accent-hover:  #ef869a;
+  --accent-subtle: rgba(228, 109, 132, 0.14);
+
+  --gold-accent:   #58b4b8; /* Soft Peacock Turquoise */
+  --gold-subtle:   rgba(88, 180, 184, 0.14);
+  --gold-border:   rgba(88, 180, 184, 0.28);
+  --tape-gold:     rgba(228, 109, 132, 0.45);
+
+  --indigo-accent: #2c405e;
+
+  --border:        rgba(242, 244, 249, 0.09);
+  --border-strong: rgba(242, 244, 249, 0.18);
+  --dot-grid:      #242936;
+  --focus-ring:    #e46d84;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 20px 44px -8px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.75);
 }
