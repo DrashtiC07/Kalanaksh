@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   PATTERN_STYLES,
   PNG_PRESETS,
@@ -17,6 +17,7 @@ import {
   type StyleOptions,
 } from '../engine';
 import { CraftCard } from './CraftCard';
+import { MotifCorner } from './motifs';
 
 type PreviewMode = 'tile' | 'wallpaper' | 'hero' | 'cloth';
 type CodeTab = 'css' | 'react' | 'vue' | 'js';
@@ -57,6 +58,16 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   const [palette, setPalette] = useState<Palette>(
     () => style.lockedPalettes?.[0] ?? style.presets[0],
   );
+  // Debounced render inputs (~120ms) so slider/color drags stay at 60fps
+  const [renderOptions, setRenderOptions] = useState<StyleOptions>(options);
+  const [renderPalette, setRenderPalette] = useState<Palette>(palette);
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      setRenderOptions(options);
+      setRenderPalette(palette);
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [options, palette]);
   const [savedPalettes, setSavedPalettes] = useState<Palette[]>(() =>
     loadSavedPalettes(),
   );
@@ -94,15 +105,19 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     }, 2600);
   };
 
-  const handleSelectStyle = (nextId: string) => {
+  const handleSelectStyle = useCallback((nextId: string) => {
     const next = getStyleById(nextId);
+    const nextOpts = getDefaultOptions(next);
+    const nextPal = next.lockedPalettes?.[0] ?? next.presets[0];
     setStyleId(next.id);
-    setOptions(getDefaultOptions(next));
-    setPalette(next.lockedPalettes?.[0] ?? next.presets[0]);
+    setOptions(nextOpts);
+    setPalette(nextPal);
+    setRenderOptions(nextOpts);
+    setRenderPalette(nextPal);
     if (!next.supportsClothPreview && previewMode === 'cloth') {
       setPreviewMode('tile');
     }
-  };
+  }, [previewMode]);
 
   const handleSurpriseMe = () => {
     const randomStyle =
@@ -163,8 +178,8 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   };
 
   const { tile, size } = useMemo(
-    () => style.render(options, palette),
-    [style, options, palette],
+    () => style.render(renderOptions, renderPalette),
+    [style, renderOptions, renderPalette],
   );
 
   const dataUri = useMemo(() => tileToDataUri(tile, size), [tile, size]);
@@ -175,13 +190,13 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
       case 'css':
         return tileToCss(tile, size);
       case 'react':
-        return tileToReactSnippet(style.id, options, palette);
+        return tileToReactSnippet(style.id, renderOptions, renderPalette);
       case 'vue':
-        return tileToVueSnippet(style.id, options, palette);
+        return tileToVueSnippet(style.id, renderOptions, renderPalette);
       case 'js':
-        return tileToJsSnippet(style.id, options, palette);
+        return tileToJsSnippet(style.id, renderOptions, renderPalette);
     }
-  }, [codeTab, tile, size, style.id, options, palette]);
+  }, [codeTab, tile, size, style.id, renderOptions, renderPalette]);
 
   /** Display code — CSS tab shows a human-readable truncated URI so the box
    *  isn't a wall of percent-encoded text. Other tabs show the full snippet. */
@@ -238,8 +253,9 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
       : `${Math.round(size * zoomScale)}px ${Math.round(size * zoomScale)}px`;
 
   return (
-    <div className="studio-grid">
+    <div className="studio-grid page-enter">
       <aside className="panel" aria-label="Pattern controls">
+        <MotifCorner />
         <div className="control-group">
           <div className="control-label">
             <span>Craft</span>
@@ -468,6 +484,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
       <section className="preview-column" aria-label="Pattern preview and export">
         <div className="preview-frame">
+          <MotifCorner />
           {previewMode === 'cloth' && style.supportsClothPreview ? (
             <div
               className="cloth-preview"

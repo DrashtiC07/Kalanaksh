@@ -1,10 +1,12 @@
+import { memo } from 'react';
 import type { CraftInfo } from '../engine/types';
+import { MotifCorner } from './motifs';
 
 interface CraftCardProps {
   craft: CraftInfo;
 }
 
-export function CraftCard({ craft }: CraftCardProps) {
+export const CraftCard = memo(function CraftCard({ craft }: CraftCardProps) {
   const giLabel =
     craft.giStatus === 'yes'
       ? `GI-tagged${craft.giNote ? ` · ${craft.giNote}` : ''}`
@@ -18,15 +20,14 @@ export function CraftCard({ craft }: CraftCardProps) {
       style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}
       aria-label={`About ${craft.craftName}`}
     >
-      {/* Header row */}
+      <MotifCorner />
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--space-2)' }}>
-        <h2 style={{ fontSize: '0.95rem', fontFamily: 'var(--font-sans)', fontWeight: 700, margin: 0 }}>
+        <h2 style={{ fontSize: 'var(--text-lg)', fontFamily: 'var(--font-serif)', fontWeight: 500, margin: 0 }}>
           About this craft
         </h2>
         <span className="gi-badge">{giLabel}</span>
       </div>
 
-      {/* Key facts */}
       <dl className="craft-dl">
         {[
           ['Craft',     craft.craftName],
@@ -40,14 +41,12 @@ export function CraftCard({ craft }: CraftCardProps) {
         ))}
       </dl>
 
-      {/* How-made blurb */}
-      <p style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.55 }}>
+      <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.6, maxWidth: '60ch' }}>
         {craft.howMade}
       </p>
 
-      {/* Sources */}
       {craft.sources.length > 0 && (
-        <p style={{ fontSize: '0.78rem', color: 'var(--ink-tertiary)', margin: 0 }}>
+        <p style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-tertiary)', margin: 0 }}>
           Sources:{' '}
           {craft.sources.map((src, i) => (
             <span key={src.url}>
@@ -61,4 +60,4 @@ export function CraftCard({ craft }: CraftCardProps) {
       )}
     </section>
   );
-}
+});

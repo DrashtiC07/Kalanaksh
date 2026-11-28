@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { CreditsView } from './components/CreditsView';
 import { Footer } from './components/Footer';
 import { Header, type Theme, type View } from './components/Header';
@@ -15,20 +15,20 @@ export function App() {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
+  }, []);
 
-  const openStudio = (styleId = 'bandhani') => {
+  const openStudio = useCallback((styleId = 'bandhani') => {
     setSelectedStyleId(styleId);
     setActiveView('studio');
     window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  }, []);
 
-  const handleSelectView = (view: View) => {
+  const handleSelectView = useCallback((view: View) => {
     setActiveView(view);
     window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  }, []);
 
   return (
     <>
@@ -51,7 +51,8 @@ export function App() {
           <Suspense
             fallback={
               <div className="studio-skeleton" role="status" aria-label="Loading studio">
-                <div className="panel" style={{ minHeight: '420px' }}>Loading studio…</div>
+                <div className="studio-skeleton__panel" />
+                <div className="studio-skeleton__canvas" />
               </div>
             }
           >
@@ -64,7 +65,7 @@ export function App() {
         {activeView === 'credits' && <CreditsView />}
       </main>
 
-      <Footer />
+      <Footer onOpenStudio={openStudio} onNavigate={handleSelectView} />
     </>
   );
 }
