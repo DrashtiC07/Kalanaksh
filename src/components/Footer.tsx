@@ -62,33 +62,31 @@ export function Footer() {
   return (
     <footer className="heritage-footer" aria-label="Footer">
       <div className="heritage-footer__scene" ref={sceneRef}>
-        {/* Seamless horizontal parallax drift background */}
         <div className="heritage-footer__bg-parallax" ref={bgParallaxRef} aria-hidden="true">
           <div className="heritage-footer__bg-track">
-          <img
-            src={`${BASE}assets/footer-bg.webp`}
-            alt=""
-            width={2172}
-            height={724}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="heritage-footer__bg-img"
-          />
-          <img
-            src={`${BASE}assets/footer-bg.webp`}
-            alt=""
-            width={2172}
-            height={724}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="heritage-footer__bg-img"
-          />
+            <img
+              src={`${BASE}assets/footer-bg.webp`}
+              alt=""
+              width={2172}
+              height={724}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className="heritage-footer__bg-img"
+            />
+            <img
+              src={`${BASE}assets/footer-bg.webp`}
+              alt=""
+              width={2172}
+              height={724}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className="heritage-footer__bg-img"
+            />
           </div>
         </div>
 
-        {/* Top edge: gently swaying marigold toran */}
         <svg
           className="heritage-footer__toran"
           viewBox="0 0 1200 44"
@@ -111,7 +109,6 @@ export function Footer() {
           ))}
         </svg>
 
-        {/* Foreground: Garba / Dandiya couple with articulated upper/lower body motion */}
         <div className="heritage-footer__stage">
           <div className="heritage-footer__lean" ref={womanLeanRef}>
             <div className="heritage-footer__dancer-wrap heritage-footer__dancer-wrap--woman">
@@ -143,8 +140,8 @@ export function Footer() {
               <img
                 src={`${BASE}assets/garba-man.webp`}
                 alt="Gujarati Garba dancer in kediyu and paghdi"
-                width={334}
-                height={504}
+                width={342}
+                height={542}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -154,8 +151,8 @@ export function Footer() {
                 src={`${BASE}assets/garba-man.webp`}
                 alt=""
                 aria-hidden="true"
-                width={334}
-                height={504}
+                width={342}
+                height={542}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -164,10 +161,8 @@ export function Footer() {
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="heritage-footer__bar">
-        <span>© 2026 Taana Baana · MIT License</span>
+        <span className="heritage-footer__copyright">© 2026 Taana Baana · MIT License</span>
       </div>
     </footer>
   );

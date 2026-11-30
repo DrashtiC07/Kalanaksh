@@ -65,19 +65,27 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   const [codeTab, setCodeTab] = useState<CodeTab>('css');
   const [pngPreset, setPngPreset] = useState<PngSizePreset>('square');
   const [pngMenuOpen, setPngMenuOpen] = useState(false);
+  const [craftMenuOpen, setCraftMenuOpen] = useState(false);
   const pngMenuRef = useRef<HTMLDivElement>(null);
+  const craftMenuRef = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (!pngMenuOpen) return;
+    if (!pngMenuOpen && !craftMenuOpen) return;
     const handleOutside = (e: MouseEvent) => {
       if (pngMenuRef.current && !pngMenuRef.current.contains(e.target as Node)) {
         setPngMenuOpen(false);
       }
+      if (craftMenuRef.current && !craftMenuRef.current.contains(e.target as Node)) {
+        setCraftMenuOpen(false);
+      }
     };
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPngMenuOpen(false);
+      if (e.key === 'Escape') {
+        setPngMenuOpen(false);
+        setCraftMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('keydown', handleEsc);
@@ -85,7 +93,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('keydown', handleEsc);
     };
-  }, [pngMenuOpen]);
+  }, [pngMenuOpen, craftMenuOpen]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -243,19 +251,82 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
         <div className="control-group">
           <div className="control-label">
             <span>Craft</span>
+            <span className="control-value">
+              {PATTERN_STYLES.findIndex((s) => s.id === style.id) + 1} / {PATTERN_STYLES.length}
+            </span>
           </div>
-          <div className="pill-group" role="group" aria-label="Craft style">
-            {PATTERN_STYLES.map((s) => (
+          <div className="studio-craft-bar">
+            <div className="custom-select custom-select--full" ref={craftMenuRef}>
               <button
-                key={s.id}
                 type="button"
-                className={`btn btn--sm ${s.id === style.id ? 'btn--active' : ''}`}
-                onClick={() => handleSelectStyle(s.id)}
-                aria-pressed={s.id === style.id}
+                className={`custom-select__trigger custom-select__trigger--craft ${craftMenuOpen ? 'custom-select__trigger--open' : ''}`}
+                aria-haspopup="listbox"
+                aria-expanded={craftMenuOpen}
+                onClick={() => setCraftMenuOpen((prev) => !prev)}
               >
-                {s.name}
+                <span className="studio-craft-bar__name">{style.name}</span>
+                <svg
+                  className={`custom-select__chevron ${craftMenuOpen ? 'custom-select__chevron--open' : ''}`}
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </button>
-            ))}
+              {craftMenuOpen && (
+                <ul className="custom-select__menu custom-select__menu--left custom-select__menu--scroll" role="listbox" aria-label="Select craft style">
+                  {PATTERN_STYLES.map((s) => {
+                    const active = s.id === style.id;
+                    return (
+                      <li key={s.id} role="option" aria-selected={active}>
+                        <button
+                          type="button"
+                          className={`custom-select__option ${active ? 'custom-select__option--active' : ''}`}
+                          onClick={() => {
+                            handleSelectStyle(s.id);
+                            setCraftMenuOpen(false);
+                          }}
+                        >
+                          <span>{s.name}</span>
+                          {active && (
+                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <path d="M3 8.5l3.5 3.5 6.5-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+            <button
+              type="button"
+              className="btn btn--sm studio-nav-arrow"
+              aria-label="Previous craft"
+              onClick={() => {
+                const idx = PATTERN_STYLES.findIndex((s) => s.id === style.id);
+                const prev = PATTERN_STYLES[(idx - 1 + PATTERN_STYLES.length) % PATTERN_STYLES.length];
+                handleSelectStyle(prev.id);
+              }}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="btn btn--sm studio-nav-arrow"
+              aria-label="Next craft"
+              onClick={() => {
+                const idx = PATTERN_STYLES.findIndex((s) => s.id === style.id);
+                const next = PATTERN_STYLES[(idx + 1) % PATTERN_STYLES.length];
+                handleSelectStyle(next.id);
+              }}
+            >
+              ›
+            </button>
           </div>
         </div>
 
