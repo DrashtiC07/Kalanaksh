@@ -5,9 +5,11 @@ export function CreditsView() {
         <div className="section-eyebrow">ETHICAL ATTRIBUTION</div>
         <h1>Credits &amp; Living Heritage</h1>
         <p style={{ color: 'var(--ink-secondary)', maxWidth: '65ch', lineHeight: 1.65 }}>
-          Taana Baana (તાણા બાણા) is a tribute to the living textile geometries of Gujarat.
-          Every pattern generated here is a clean mathematical model—never an imitation of handmade textiles,
-          and never a replacement for genuine artisan craftwork.
+          Original generative interpretations of living crafts, not reproductions.
+          GI-registered crafts belong to their communities.
+        </p>
+        <p style={{ color: 'var(--ink-tertiary)', fontSize: '0.84rem' }}>
+          Research: Dastkari Haat Samiti, Gujarat Tourism, Development Commissioner (Handicrafts).
         </p>
 
         <h2 style={{ fontSize: '1.2rem', marginTop: '1.5rem', marginBottom: '0.75rem' }}>

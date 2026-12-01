@@ -59,7 +59,7 @@ function renderZardozi(opts: Record<string, number | string | boolean>, palette:
 export const zardoziStyle: PatternStyle = {
   id: 'zardozi',
   name: 'Zardozi',
-  shortDesc: 'Raised metallic coil and sequin embroidery.',
+  shortDesc: 'Metal thread embroidery, Surat.',
   craft,
   presets,
   supportsClothPreview: false,

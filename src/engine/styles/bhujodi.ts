@@ -78,7 +78,7 @@ function renderBhujodi(opts: Record<string, number | string | boolean>, palette:
 export const bhujodiStyle: PatternStyle = {
   id: 'bhujodi',
   name: 'Bhujodi',
-  shortDesc: 'Extra-weft Kutch handloom weaving.',
+  shortDesc: 'Extra-weft weaving, Kutch.',
   craft,
   presets,
   supportsClothPreview: false,

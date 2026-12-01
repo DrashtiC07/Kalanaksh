@@ -87,7 +87,7 @@ function renderMoti(
 export const motiStyle: PatternStyle = {
   id: 'moti',
   name: 'Moti Bharat',
-  shortDesc: 'Glossy geometric glass beadwork from Khambhat and Saurashtra.',
+  shortDesc: 'Glass beadwork, Kutch and Saurashtra.',
   craft,
   presets,
   supportsClothPreview: false,
