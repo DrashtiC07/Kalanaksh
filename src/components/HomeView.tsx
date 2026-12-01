@@ -207,6 +207,9 @@ export function HomeView({ onOpenStudio, onNavigate }: HomeViewProps) {
               key={style.id}
               type="button"
               className="craft-tile-card craft-tile-card--interactive"
+              onMouseEnter={() => { void import('./StudioLayout'); }}
+              onFocus={() => { void import('./StudioLayout'); }}
+              onTouchStart={() => { void import('./StudioLayout'); }}
               onClick={() => onOpenStudio(style.id)}
             >
               <div className="craft-tile-card__swatch-wrap">

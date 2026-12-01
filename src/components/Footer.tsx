@@ -87,36 +87,56 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Denser 2-string swaying marigold toran using <defs> + <use> */}
         <svg
           className="heritage-footer__toran"
-          viewBox="0 0 1200 44"
+          viewBox="0 0 1200 48"
           preserveAspectRatio="none"
           fill="none"
           aria-hidden="true"
         >
-          <path
-            d="M0 4 Q75 34 150 4 Q225 34 300 4 Q375 34 450 4 Q525 34 600 4 Q675 34 750 4 Q825 34 900 4 Q975 34 1050 4 Q1125 34 1200 4"
-            stroke="#1b5e63"
-            strokeWidth="2"
-            opacity="0.75"
-          />
-          {[75, 225, 375, 525, 675, 825, 975, 1125].map((cx) => (
-            <g key={cx}>
-              <circle cx={cx} cy="21" r="5.5" fill="#f59e0b" />
-              <circle cx={cx - 32} cy="15" r="4" fill="#d97724" />
-              <circle cx={cx + 32} cy="15" r="4" fill="#8c241b" />
+          <defs>
+            <g id="marigold-unit">
+              <circle cx="0" cy="0" r="5" fill="#f59e0b" />
+              <circle cx="-14" cy="-2" r="3.8" fill="#ea580c" />
+              <circle cx="14" cy="-2" r="3.8" fill="#d97706" />
+              <circle cx="-7" cy="2" r="2.2" fill="#15803d" />
+              <circle cx="7" cy="2" r="2.2" fill="#15803d" />
             </g>
-          ))}
+          </defs>
+          <g className="hf-toran-s1">
+            <path
+              d="M0 4 Q75 32 150 4 Q225 32 300 4 Q375 32 450 4 Q525 32 600 4 Q675 32 750 4 Q825 32 900 4 Q975 32 1050 4 Q1125 32 1200 4"
+              stroke="#15803d"
+              strokeWidth="1.6"
+              opacity="0.75"
+            />
+            {[75, 225, 375, 525, 675, 825, 975, 1125].map((cx) => (
+              <use key={cx} href="#marigold-unit" x={cx} y="19" />
+            ))}
+          </g>
+          <g className="hf-toran-s2">
+            <path
+              d="M0 10 Q75 40 150 10 Q225 40 300 10 Q375 40 450 10 Q525 40 600 10 Q675 40 750 10 Q825 40 900 10 Q975 40 1050 10 Q1125 40 1200 10"
+              stroke="#166534"
+              strokeWidth="1.2"
+              opacity="0.65"
+            />
+            {[150, 300, 450, 600, 750, 900, 1050].map((cx) => (
+              <use key={cx} href="#marigold-unit" x={cx} y="16" />
+            ))}
+          </g>
         </svg>
 
         <div className="heritage-footer__stage">
           <div className="heritage-footer__lean" ref={womanLeanRef}>
+            <div className="heritage-footer__shadow" aria-hidden="true" />
             <div className="heritage-footer__dancer-wrap heritage-footer__dancer-wrap--woman">
               <img
                 src={`${BASE}assets/garba-woman.webp`}
                 alt="Gujarati Garba dancer in chaniya choli"
-                width={423}
-                height={522}
+                width={846}
+                height={1044}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -126,8 +146,8 @@ export function Footer() {
                 src={`${BASE}assets/garba-woman.webp`}
                 alt=""
                 aria-hidden="true"
-                width={423}
-                height={522}
+                width={846}
+                height={1044}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -136,12 +156,13 @@ export function Footer() {
             </div>
           </div>
           <div className="heritage-footer__lean" ref={manLeanRef}>
+            <div className="heritage-footer__shadow" aria-hidden="true" />
             <div className="heritage-footer__dancer-wrap heritage-footer__dancer-wrap--man">
               <img
                 src={`${BASE}assets/garba-man.webp`}
                 alt="Gujarati Garba dancer in kediyu and paghdi"
-                width={342}
-                height={542}
+                width={684}
+                height={1084}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -151,8 +172,8 @@ export function Footer() {
                 src={`${BASE}assets/garba-man.webp`}
                 alt=""
                 aria-hidden="true"
-                width={342}
-                height={542}
+                width={684}
+                height={1084}
                 loading="lazy"
                 decoding="async"
                 draggable={false}

@@ -195,10 +195,10 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
     try {
       await navigator.clipboard.writeText(activeCode);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-      showToast(`${codeTab.toUpperCase()} snippet copied to clipboard!`);
+      window.setTimeout(() => setCopied(false), 1500);
+      showToast(`${codeTab.toUpperCase()} copied`);
     } catch {
-      showToast('Copy failed — select the code and copy manually');
+      showToast('Copy failed');
     }
   };
 
