@@ -1698,3 +1698,119 @@ footer {
     min-height: 480px;
   }
 }
+
+/* ─── Trazo-Style Centered Studio Card ─── */
+.studio-card {
+  max-width: 880px;
+  margin: 0 auto;
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 28px;
+  padding: var(--space-5);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+[data-theme='dark'] .studio-card {
+  border-color: var(--border);
+}
+.studio-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.studio-card__title-group,
+.studio-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.studio-card__title {
+  font-size: 1.35rem;
+  margin: 0 0.25rem;
+}
+.studio-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.studio-icon-btn--active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.studio-card__preview {
+  position: relative;
+  height: 40vh;
+  min-height: 260px;
+  border-radius: 20px;
+  background-color: #161513;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: background-image 200ms ease;
+}
+.studio-card__zoom {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  gap: 0.35rem;
+}
+.studio-card__controls {
+  display: grid;
+  gap: 0.85rem;
+}
+.studio-ctrl-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+.studio-ctrl-row__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.heritage-footer__shadow {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72%;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(22, 27, 38, 0.32) 0%, transparent 72%);
+  pointer-events: none;
+}
+.hf-toran-s1 {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: hf-toran-sway 4s ease-in-out infinite alternate;
+}
+.hf-toran-s2 {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: hf-toran-sway 5s ease-in-out infinite alternate-reverse;
+}
+@media (max-width: 720px) {
+  .studio-card {
+    border-radius: 0;
+    padding: var(--space-3);
+  }
+  .studio-card__preview {
+    height: 36vh;
+  }
+  .studio-ctrl-row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}
