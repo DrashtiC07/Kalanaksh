@@ -1,31 +1,78 @@
-export type PngSizePreset = 'square' | 'hd' | 'a4';
+import { optimizeSvg } from './utils';
+
+export type PngSizePreset = '1x' | '2x' | '4k';
+export type SnippetTab = 'css' | 'react' | 'vue' | 'svelte' | 'js';
 
 export const PNG_PRESETS: Record<
   PngSizePreset,
   { label: string; width: number; height: number }
 > = {
-  square: { label: '1080 × 1080 (Social)', width: 1080, height: 1080 },
-  hd: { label: '1920 × 1080 (Wallpaper)', width: 1920, height: 1080 },
-  a4: { label: 'A4 at 300 dpi (2480 × 3508)', width: 2480, height: 3508 },
+  '1x': { label: '1x (1080 × 1080)', width: 1080, height: 1080 },
+  '2x': { label: '2x (2160 × 2160)', width: 2160, height: 2160 },
+  '4k': { label: '4K (3840 × 2160)', width: 3840, height: 2160 },
 };
+
+const uriCache = new Map<string, string>();
 
 /** Wrap inner SVG tile markup in a standalone, valid SVG document. */
 export function tileToSvg(tile: string, size: number): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${tile}</svg>`;
 }
 
-/** Encode an SVG tile as a compact data URI safe for CSS background-image. */
+/** Encode an SVG tile as a minimal, unescaped-bracket data URI cached in memory. */
 export function tileToDataUri(tile: string, size: number): string {
-  const svg = tileToSvg(tile, size)
-    .replace(/\s+/g, ' ')
-    .replace(/>\s+</g, '><')
-    .replace(/"/g, "'")
-    .trim();
-  const compact = svg
+  const key = `${size}:${tile}`;
+  const hit = uriCache.get(key);
+  if (hit) return hit;
+
+  const compact = optimizeSvg(tileToSvg(tile, size))
+    .replace(/%/g, '%25')
     .replace(/#/g, '%23')
-    .replace(/</g, '%3C')
-    .replace(/>/g, '%3E');
-  return `data:image/svg+xml,${compact}`;
+    .replace(/\r?\n/g, ' ');
+  const uri = `data:image/svg+xml,${compact}`;
+  if (uriCache.size > 200) uriCache.clear();
+  uriCache.set(key, uri);
+  return uri;
+}
+
+/** Generate framework or CSS snippet for any style, omitting default params. */
+export function genSnippet(
+  tab: SnippetTab,
+  styleId: string,
+  tile: string,
+  size: number,
+  params: Record<string, number | string | boolean>,
+  palette: { name?: string; ground: string; main: string; accent: string; extra?: string },
+  defaults?: Record<string, number | string | boolean>,
+): string {
+  if (tab === 'css') return tileToCss(tile, size);
+
+  const props: string[] = [`style="${styleId}"`];
+  const palId = palette.name && palette.name !== 'Custom'
+    ? palette.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+    : null;
+  if (palId) {
+    props.push(`palette="${palId}"`);
+  } else {
+    props.push(`palette={${JSON.stringify({ ground: palette.ground, main: palette.main, accent: palette.accent })}}`);
+  }
+
+  for (const [k, v] of Object.entries(params)) {
+    if (defaults && defaults[k] === v) continue;
+    props.push(typeof v === 'string' ? `${k}="${v}"` : `${k}={${v}}`);
+  }
+
+  const propStr = props.join(' ');
+  if (tab === 'react') {
+    return `import { Pattern } from "taana-baana/react";\n\n<Pattern ${propStr} />`;
+  }
+  if (tab === 'vue') {
+    return `<script setup>\nimport { Pattern } from "taana-baana/vue";\n</script>\n\n<template>\n  <Pattern ${propStr} />\n</template>`;
+  }
+  if (tab === 'svelte') {
+    return `<script>\n  import { Pattern } from "taana-baana/svelte";\n</script>\n\n<Pattern ${propStr} />`;
+  }
+  return `import { patternCss } from "taana-baana/css";\n\nconst css = patternCss("${styleId}", ${JSON.stringify(params)});`;
 }
 
 /** Build a ready-to-paste CSS snippet for repeating the tile as a background. */

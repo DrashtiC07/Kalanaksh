@@ -4,22 +4,20 @@ import {
   PNG_PRESETS,
   downloadPng,
   downloadSvg,
+  genSnippet,
   getDefaultOptions,
   getStyleById,
-  tileToCss,
   tileToDataUri,
-  tileToJsSnippet,
   tileToPatternSvg,
-  tileToReactSnippet,
-  tileToVueSnippet,
   type Palette,
   type PngSizePreset,
+  type SnippetTab,
   type StyleOptions,
 } from '../engine';
 import { CraftCard } from './CraftCard';
 
 type PreviewMode = 'tile' | 'wallpaper' | 'hero' | 'cloth';
-type CodeTab = 'css' | 'react' | 'vue' | 'js';
+type CodeTab = SnippetTab;
 
 const SAVED_PALETTES_KEY = 'taana-baana-saved-palettes';
 
@@ -63,7 +61,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   const [previewMode, setPreviewMode] = useState<PreviewMode>('tile');
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [codeTab, setCodeTab] = useState<CodeTab>('css');
-  const [pngPreset, setPngPreset] = useState<PngSizePreset>('square');
+  const [pngPreset, setPngPreset] = useState<PngSizePreset>('1x');
   const [pngMenuOpen, setPngMenuOpen] = useState(false);
   const pngMenuRef = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -169,19 +167,13 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
 
   const dataUri = useMemo(() => tileToDataUri(tile, size), [tile, size]);
 
+  const defaults = useMemo(() => getDefaultOptions(style), [style]);
+
   /** Raw code that gets copied to clipboard — always the full URI. */
-  const activeCode = useMemo(() => {
-    switch (codeTab) {
-      case 'css':
-        return tileToCss(tile, size);
-      case 'react':
-        return tileToReactSnippet(style.id, options, palette);
-      case 'vue':
-        return tileToVueSnippet(style.id, options, palette);
-      case 'js':
-        return tileToJsSnippet(style.id, options, palette);
-    }
-  }, [codeTab, tile, size, style.id, options, palette]);
+  const activeCode = useMemo(
+    () => genSnippet(codeTab, style.id, tile, size, options, palette, defaults),
+    [codeTab, style.id, tile, size, options, palette, defaults],
+  );
 
   /** Display code — CSS tab shows a human-readable truncated URI so the box
    *  isn't a wall of percent-encoded text. Other tabs show the full snippet. */
@@ -691,7 +683,8 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
                     ['css', 'CSS'],
                     ['react', 'React'],
                     ['vue', 'Vue'],
-                    ['js', 'JavaScript'],
+                    ['svelte', 'Svelte'],
+                    ['js', 'JS'],
                   ] as [CodeTab, string][]
                 ).map(([id, label]) => (
                   <button
@@ -737,6 +730,48 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
         </section>
 
         <CraftCard craft={style.craft} />
+
+        <section className="panel" aria-label="Related styles">
+          <div className="control-label" style={{ marginBottom: '0.6rem' }}>
+            <span>Related</span>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: '0.5rem' }}>
+            {PATTERN_STYLES.filter((s) => s.id !== style.id).slice(0, 5).map((rel) => {
+              const rTile = rel.render(getDefaultOptions(rel), rel.presets[0]);
+              return (
+                <button
+                  key={rel.id}
+                  type="button"
+                  onClick={() => handleSelectStyle(rel.id)}
+                  title={rel.name}
+                  style={{
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius-sm)',
+                    padding: 0,
+                    overflow: 'hidden',
+                    cursor: 'pointer',
+                    background: 'var(--bg-surface)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                  }}
+                >
+                  <span
+                    style={{
+                      display: 'block',
+                      width: '100%',
+                      height: '44px',
+                      backgroundImage: `url("${tileToDataUri(rTile.tile, rTile.size)}")`,
+                      backgroundSize: `${Math.round(rTile.size * 0.5)}px`,
+                    }}
+                  />
+                  <span style={{ fontSize: '0.68rem', padding: '0.2rem 0.25rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', width: '100%', textAlign: 'center' }}>
+                    {rel.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
       </section>
 
       {toast && (

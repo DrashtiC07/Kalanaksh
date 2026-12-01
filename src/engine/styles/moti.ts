@@ -21,9 +21,9 @@ const craft: CraftInfo = {
 };
 
 const presets: Palette[] = [
+  { name: 'Original',       ground: '#141A29', main: '#F7F3EA', accent: '#D64933', extra: '#E9B949' },
   { name: 'Khambhat Chalk', ground: '#F7F3EA', main: '#B92B27', accent: '#1D3557', extra: '#E09F3E' },
   { name: 'Kathiawar Sky',  ground: '#1D3557', main: '#F7F3EA', accent: '#E09F3E', extra: '#C83E37' },
-  { name: 'Festival Coral', ground: '#FAF6EE', main: '#D64933', accent: '#2A6F68', extra: '#E9B949' },
   { name: 'Obsidian Bead',  ground: '#171513', main: '#FAF6EE', accent: '#D64933', extra: '#457B9D' },
 ];
 

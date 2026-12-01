@@ -1,7 +1,9 @@
 import { ajrakhStyle } from './styles/ajrakh';
 import { bandhaniStyle } from './styles/bandhani';
 import { batikStyle } from './styles/batik';
+import { bhujodiStyle } from './styles/bhujodi';
 import { jatStyle } from './styles/jat';
+import { katabStyle } from './styles/katab';
 import { kathiStyle } from './styles/kathi';
 import { khadiStyle } from './styles/khadi';
 import { lippanStyle } from './styles/lippan';
@@ -11,10 +13,14 @@ import { pachediStyle } from './styles/pachedi';
 import { patolaStyle } from './styles/patola';
 import { rabariStyle } from './styles/rabari';
 import { roganStyle } from './styles/rogan';
+import { sadeliStyle } from './styles/sadeli';
+import { sankhedaStyle } from './styles/sankheda';
 import { sodagariStyle } from './styles/sodagari';
 import { soofStyle } from './styles/soof';
 import { sujaniStyle } from './styles/sujani';
 import { tangaliyaStyle } from './styles/tangaliya';
+import { warliStyle } from './styles/warli';
+import { zardoziStyle } from './styles/zardozi';
 import { zariStyle } from './styles/zari';
 import type { PatternStyle, StyleOptions } from './types';
 
@@ -24,6 +30,7 @@ export {
   bandhaniStyle,
   patolaStyle,
   ajrakhStyle,
+  bhujodiStyle,
   sodagariStyle,
   sujaniStyle,
   lippanStyle,
@@ -39,12 +46,24 @@ export {
   jatStyle,
   khadiStyle,
   batikStyle,
+  sadeliStyle,
+  katabStyle,
+  zardoziStyle,
+  sankhedaStyle,
+  warliStyle,
 };
 
 export const PATTERN_STYLES: PatternStyle[] = [
   bandhaniStyle,
   patolaStyle,
   ajrakhStyle,
+  bhujodiStyle,
+  motiStyle,
+  katabStyle,
+  zardoziStyle,
+  warliStyle,
+  sankhedaStyle,
+  sadeliStyle,
   sodagariStyle,
   sujaniStyle,
   lippanStyle,
@@ -56,7 +75,6 @@ export const PATTERN_STYLES: PatternStyle[] = [
   pachediStyle,
   soofStyle,
   zariStyle,
-  motiStyle,
   jatStyle,
   khadiStyle,
   batikStyle,
