@@ -2,6 +2,7 @@
   "name": "Kalanaksh Studio",
   "short_name": "Kalanaksh",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f3f1ec",
   "theme_color": "#f3f1ec",

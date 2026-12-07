@@ -1,6 +1,6 @@
 # Kalanaksh Studio
 
-[GitHub](https://github.com/DrashtiC07/Kalanaksh) | [![npm version](https://img.shields.io/npm/v/kalanaksh)](https://www.npmjs.com/package/kalanaksh) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![ESM entry: 0.72 kB gzip](https://img.shields.io/badge/ESM%20entry-0.72%20kB%20gzip-blue)
+[Live demo](https://kalanaksh.vercel.app) | [GitHub](https://github.com/DrashtiC07/Kalanaksh) | [![npm version](https://img.shields.io/npm/v/kalanaksh)](https://www.npmjs.com/package/kalanaksh) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![ESM entry: 0.72 kB gzip](https://img.shields.io/badge/ESM%20entry-0.72%20kB%20gzip-blue)
 
 ```sh
 npm i kalanaksh
@@ -16,7 +16,7 @@ document.querySelector('.hero').style.cssText = css;
 
 > Unpublished: install from a local package build until the package is available on npm. ESM only; Node 22.12+.
 
-Deployment metadata uses the placeholder URL in `site.config.json`; set `VITE_SITE_URL` to the final public base URL when building.
+Deployment metadata uses the URL in `site.config.json`; set `VITE_SITE_URL` to override it when building.
 
 ## Recipes
 

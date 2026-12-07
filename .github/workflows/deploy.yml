@@ -32,6 +32,8 @@ jobs:
         run: npm test
 
       - name: Build site
+        env:
+          VITE_BASE: /Kalanaksh/
         run: npm run build
 
       - name: Upload Pages artifact
