@@ -1,10 +1,12 @@
+import type { CSSProperties } from 'react';
 import type { CraftInfo } from '../engine/types';
 
 interface CraftCardProps {
   craft: CraftInfo;
+  detail: CSSProperties;
 }
 
-export function CraftCard({ craft }: CraftCardProps) {
+export function CraftCard({ craft, detail }: CraftCardProps) {
   const giLabel =
     craft.giStatus === 'yes'
       ? `GI-tagged${craft.giNote ? ` · ${craft.giNote}` : ''}`
@@ -14,51 +16,48 @@ export function CraftCard({ craft }: CraftCardProps) {
 
   return (
     <section
-      className="panel"
-      style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}
+      className="panel studio-craft-story"
       aria-label={`About ${craft.craftName}`}
     >
-      {/* Header row */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--space-2)' }}>
-        <h2 style={{ fontSize: '0.95rem', fontFamily: 'var(--font-sans)', fontWeight: 700, margin: 0 }}>
-          About this craft
-        </h2>
-        <span className="gi-badge">{giLabel}</span>
-      </div>
+      <figure className="studio-craft-story__figure">
+        <div style={detail} aria-hidden="true" />
+        <figcaption>Pattern detail · 1.5× scale</figcaption>
+      </figure>
+      <div className="studio-craft-story__body">
+        <div className="studio-craft-story__heading">
+          <h2>
+            How {craft.craftName} is made
+          </h2>
+          <span className="gi-badge">{giLabel}</span>
+        </div>
 
-      {/* Key facts */}
-      <dl className="craft-dl">
-        {[
-          ['Craft',     craft.craftName],
-          ['Region',    craft.region],
-          ['Community', craft.community],
-        ].map(([k, v]) => (
-          <div key={k} className="craft-dl__row">
-            <dt>{k}</dt>
-            <dd>{v}</dd>
+        <dl className="craft-dl">
+          <div className="craft-dl__row">
+            <dt>Community</dt>
+            <dd>{craft.community}</dd>
           </div>
-        ))}
-      </dl>
+        </dl>
 
-      {/* How-made blurb */}
-      <p style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.55 }}>
-        {craft.howMade}
-      </p>
-
-      {/* Sources */}
-      {craft.sources.length > 0 && (
-        <p style={{ fontSize: '0.78rem', color: 'var(--ink-tertiary)', margin: 0 }}>
-          Sources:{' '}
-          {craft.sources.map((src, i) => (
-            <span key={src.url}>
-              {i > 0 && ' · '}
-              <a href={src.url} target="_blank" rel="noreferrer">
-                {src.label}
-              </a>
-            </span>
-          ))}
+        {/* How-made blurb */}
+        <p style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.55 }}>
+          {craft.howMade}
         </p>
-      )}
+
+        {/* Sources */}
+        {craft.sources.length > 0 && (
+          <p style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)', margin: 0 }}>
+            Sources:{' '}
+            {craft.sources.map((src, i) => (
+              <span key={src.url}>
+                {i > 0 && ' · '}
+                <a href={src.url} target="_blank" rel="noopener noreferrer">
+                  {src.label}
+                </a>
+              </span>
+            ))}
+          </p>
+        )}
+      </div>
     </section>
   );
 }

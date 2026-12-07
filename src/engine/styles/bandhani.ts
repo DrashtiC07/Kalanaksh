@@ -123,13 +123,13 @@ function renderWrappedBandhaniDot(
 export const bandhaniStyle: PatternStyle = {
   id: 'bandhani',
   name: 'Bandhani',
-  shortDesc: 'Dot clusters: Ekdali, Trikunti, Chaubundi, Satbundi.',
+  shortDesc: 'Inspired by Dot clusters: Ekdali, Trikunti, Chaubundi, Satbundi.',
   craft: {
     craftName: 'Bandhani (Tie-and-Dye)',
     region: 'Jamnagar & Kutch, Gujarat',
     community: 'Khatri community',
-    giStatus: 'yes',
-    giNote: 'Jamnagari Bandhani (2016) & Kutch Bandhani (2024)',
+    giStatus: 'unknown',
+
     howMade:
       'Cloth is pinched and tied tightly into tiny knots before dyeing, so the bound spots resist the dye and reveal dot clusters when untied.',
     sources: [

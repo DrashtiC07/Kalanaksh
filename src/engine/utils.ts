@@ -1,3 +1,5 @@
+import type { PatternStyle, StyleOptions } from './types';
+
 /** Seeded PRNG (mulberry32) & compact SVG helpers for procedural craft tiles */
 export function createRng(seed: number): () => number {
   let a = seed >>> 0;
@@ -32,4 +34,12 @@ export function optimizeSvg(svg: string): string {
     .replace(/#[0-9a-fA-F]{6}\b/g, (h) => shortHex(h))
     .replace(/(\d+\.\d{2,})/g, (m) => r1(Number(m)))
     .trim();
+}
+
+export function getDefaultOptions(style: PatternStyle): StyleOptions {
+  const opts: StyleOptions = {};
+  for (const ctrl of style.controls) {
+    opts[ctrl.key] = ctrl.defaultValue;
+  }
+  return opts;
 }

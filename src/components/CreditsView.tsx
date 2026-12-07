@@ -1,88 +1,46 @@
+import { useRef, useState } from 'react';
+import type { PatternStyle } from '../engine/types';
+import { craftCollection, loadCraft } from './craftCatalog';
+import { PatternThumbnail } from './PatternThumbnail';
+import { closeDialog, openDialog } from './dialogMotion';
+
 export function CreditsView() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const request = useRef(0);
+  const [style, setStyle] = useState<PatternStyle>();
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [status, setStatus] = useState<'loading' | 'error'>();
+  const openCraft = (id: string, trigger: HTMLElement) => {
+    const current = ++request.current; setOpenId(id); setStyle(undefined); setStatus('loading'); openDialog(dialog.current, trigger);
+    void loadCraft(id).then((next) => { if (current === request.current) { setStyle(next); setStatus(undefined); } }, () => { if (current === request.current) setStatus('error'); });
+  };
   return (
-    <div style={{ display: 'grid', gap: '1.5rem', maxWidth: '860px', margin: '0 auto' }}>
-      <section className="panel" aria-label="Acknowledgements">
-        <div className="section-eyebrow">ETHICAL ATTRIBUTION</div>
-        <h1>Credits &amp; Living Heritage</h1>
-        <p style={{ color: 'var(--ink-secondary)', maxWidth: '65ch', lineHeight: 1.65 }}>
-          Original generative interpretations of living crafts, not reproductions.
-          GI-registered crafts belong to their communities.
-        </p>
-        <p style={{ color: 'var(--ink-tertiary)', fontSize: '0.84rem' }}>
-          Research: Dastkari Haat Samiti, Gujarat Tourism, Development Commissioner (Handicrafts).
-        </p>
-
-        <h2 style={{ fontSize: '1.2rem', marginTop: '1.5rem', marginBottom: '0.75rem' }}>
-          Living artisan communities we honour
-        </h2>
-        <ul style={{ color: 'var(--ink-secondary)', paddingLeft: '1.25rem', lineHeight: 1.8 }}>
-          <li>
-            <strong>Bandhani (Jamnagar &amp; Kutch):</strong> Khatri master dyers and bandhani makers of Kutch and Saurashtra (GI Tagged).
-          </li>
-          <li>
-            <strong>Patola (Patan):</strong> Salvi weaving families of Patan, practicing double-ikat silk weaving for over 800 years (GI Tagged).
-          </li>
-          <li>
-            <strong>Ajrakh (Ajrakhpur &amp; Dhamadka, Kutch):</strong> Khatri natural dyers and 16-stage resist block printers (GI Tagged).
-          </li>
-          <li>
-            <strong>Rogan Painting (Nirona, Kutch):</strong> Khatri artisan families practicing castor-oil stylus painting (GI Tagged).
-          </li>
-          <li>
-            <strong>Mata ni Pachedi (Ahmedabad):</strong> Vaghari community artists painting sacred narrative canopies on the Sabarmati banks (GI Tagged).
-          </li>
-          <li>
-            <strong>Tangaliya (Surendranagar):</strong> Dangasia weavers crafting dana dots into geometric motifs on pit looms (GI Tagged).
-          </li>
-          <li>
-            <strong>Sujani (Bharuch):</strong> Women weavers and quilters of Bharuch creating padded double-cloth weaves.
-          </li>
-          <li>
-            <strong>Lippan Kaam (Banni, Kutch):</strong> Mutwa, Rabari and Meghwal women shaping mud-and-mirror wall murals.
-          </li>
-          <li>
-            <strong>Rabari Embroidery (Kutch &amp; Saurashtra):</strong> Nomadic Rabari pastoralist needleworkers using mirrors and triangle chevrons.
-          </li>
-          <li>
-            <strong>Kathi Embroidery (Saurashtra):</strong> Kathi Darbar needleworkers crafting bold satin-stitch geometric squares.
-          </li>
-          <li>
-            <strong>Mashru Weave (Patan &amp; Ahmedabad):</strong> Khatri and Momna weavers producing silk-cotton striped satin cloth.
-          </li>
-          <li>
-            <strong>Sodagari Block Print (Pethapur):</strong> Pethapur woodblock carvers and block printers of North Gujarat.
-          </li>
-        </ul>
+    <div className="credits-page">
+      <header className="credits-masthead"><div className="credits-content credits-masthead__inner">
+        <p className="credits-masthead__eyebrow">THE PEOPLE BEHIND THE PATTERNS</p>
+        <h1>Craft has a story.</h1>
+        <p>These digital patterns draw inspiration from the knowledge, creativity, and living traditions of artisan communities.</p>
+      </div></header>
+      <section className="credits-content credits-communities" aria-labelledby="communities-title">
+        <div className="credits-section-heading"><h2 id="communities-title">Crafts & communities</h2></div>
+        <div className="credits-grid">{craftCollection.map((craft) => (
+          <button type="button" className="credits-craft" key={craft.id} aria-haspopup="dialog" aria-expanded={openId === craft.id} aria-controls="craft-story-dialog" onClick={(event) => openCraft(craft.id, event.currentTarget)}>
+            <PatternThumbnail id={craft.id} className="credits-craft__swatch" eager />
+            <span><strong>{craft.name}</strong><small>{craft.technique}</small></span><span aria-hidden="true">+</span>
+          </button>
+        ))}</div>
       </section>
-
-      <section className="panel" aria-label="Geographical Indication and artisan links">
-        <h2 style={{ fontSize: '1.15rem' }}>
-          Geographical Indications &amp; Supporting Authentic Craft
-        </h2>
-        <p style={{ color: 'var(--ink-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-          When buying physical textiles, always seek genuine GI certification marks and purchase directly
-          from certified cooperatives and artisan families.
-        </p>
-        <ul style={{ color: 'var(--ink-secondary)', paddingLeft: '1.25rem', lineHeight: 1.8 }}>
-          <li>
-            <a href="https://ipindia.gov.in/" target="_blank" rel="noreferrer">
-              Intellectual Property India — Geographical Indications Registry
-            </a>
-          </li>
-          <li>
-            {/* TODO(verify): Replace with verified Kutch & Saurashtra artisan cooperative URLs */}
-            <strong>TODO(verify):</strong> Add verified link for Jamnagar Bandhani, Ajrakhpur Vikas Sangathan, and Nirona Rogan collectives.
-          </li>
-          <li>
-            {/* TODO(verify): Replace with verified Patan Patola Salvi museum/cooperative URL */}
-            <strong>TODO(verify):</strong> Add verified links for Patan Patola National Awardee Salvi family museum.
-          </li>
-          <li>
-            {/* TODO(verify): Replace with verified Tangaliya and Sujani weaver cooperative links */}
-            <strong>TODO(verify):</strong> Add verified links for Surendranagar Tangaliya and Bharuch Sujani societies.
-          </li>
-        </ul>
-      </section>
+      <section className="credits-content credits-note"><h2>A note on attribution</h2><p>Kalanaksh creates digital interpretations, not handmade textiles or replicas. GI details and sources are provided for research; unverified status is identified in each craft story.</p><p>Footer artwork is AI-generated illustration.</p></section>
+      <dialog id="craft-story-dialog" ref={dialog} className="craft-dialog" aria-label="Craft story" onCancel={(event) => { event.preventDefault(); closeDialog(dialog.current); }} onClose={() => setOpenId(null)}>
+        <div className="craft-dialog__header"><p className="textile-eyebrow">CRAFT NOTES</p><button type="button" className="btn" onClick={() => closeDialog(dialog.current)}>Close</button></div>
+        {status && <p role="status">{status === 'loading' ? 'Loading craft story...' : 'Could not load this craft. Please try again.'}</p>}
+        {style && <><PatternThumbnail id={style.id} className="craft-dialog__swatch" eager />
+          <p className="craft-dialog__region">{style.craft.region}</p><h2 id="craft-dialog-title">{style.craft.craftName}</h2>
+          <p className="craft-dialog__gi">{style.craft.giStatus === 'yes' ? `GI-tagged${style.craft.giNote ? ` - ${style.craft.giNote}` : ''}` : style.craft.giStatus === 'no' ? 'Not GI-tagged' : 'GI status unverified'}</p>
+          <h3>Community</h3><p>{style.craft.community}</p><h3>How it is made</h3><p>{style.craft.howMade}</p>
+          {style.craft.sources.length > 0 && <><h3>Sources</h3><ul>{style.craft.sources.map(src => <li key={src.url}><a href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a></li>)}</ul></>}
+        </>}
+      </dialog>
     </div>
   );
 }

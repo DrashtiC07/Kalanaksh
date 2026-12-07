@@ -92,7 +92,7 @@ function renderBatik(
 export const batikStyle: PatternStyle = {
   id: 'batik',
   name: 'Batik',
-  shortDesc: 'Wax-resist rings, crackle veins, and fluid wave motifs.',
+  shortDesc: 'Inspired by Wax-resist rings, crackle veins, and fluid wave motifs.',
   craft,
   presets,
   supportsClothPreview: false,

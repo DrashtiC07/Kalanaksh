@@ -81,7 +81,7 @@ function renderWarli(opts: Record<string, number | string | boolean>, palette: P
 export const warliStyle: PatternStyle = {
   id: 'warli',
   name: 'Warli',
-  shortDesc: 'Geometry inspired by Warli painting, a living tradition.',
+  shortDesc: 'Inspired by Warli painting, a living tradition.',
   craft,
   presets,
   supportsClothPreview: false,

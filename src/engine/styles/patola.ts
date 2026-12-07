@@ -161,13 +161,13 @@ function renderFamilyCell(
 export const patolaStyle: PatternStyle = {
   id: 'patola',
   name: 'Patola',
-  shortDesc: 'Diamond lattices: Chhabdi, Paan, Phulwadi, Ratan Chowk, Navratna.',
+  shortDesc: 'Inspired by Diamond lattices: Chhabdi, Paan, Phulwadi, Ratan Chowk, Navratna.',
   craft: {
     craftName: 'Patan Patola (Double-Ikat)',
     region: 'Patan, Gujarat',
     community: 'Salvi weaving families',
-    giStatus: 'yes',
-    giNote: 'Patan Patola (GI Certificate No. 195, 2013)',
+    giStatus: 'unknown',
+
     howMade:
       'Both warp and weft silk threads are tie-dyed in precise colour sections before weaving, so the geometric pattern emerges on both faces of the cloth.',
     sources: [

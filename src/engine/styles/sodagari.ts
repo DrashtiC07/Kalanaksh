@@ -38,13 +38,13 @@ function n(val: number): string {
 export const sodagariStyle: PatternStyle = {
   id: 'sodagari',
   name: 'Sodagari',
-  shortDesc: 'Floral jaal built in layers, one block per colour.',
+  shortDesc: 'Inspired by Floral jaal built in layers, one block per colour.',
   craft: {
     craftName: 'Ahmedabad Sodagari Block Print',
     region: 'Ahmedabad, Gujarat',
     community: 'Ahmedabad block-printing artisans (TODO: verify community name)',
-    giStatus: 'yes',
-    giNote: 'Ahmedabad Sodagari Block Print (GI Journal 2023–24)',
+    giStatus: 'unknown',
+
     howMade:
       'Intricately carved teakwood blocks print cotton cloth in sequential layers—outline block, filler block, and background shade.',
     sources: [

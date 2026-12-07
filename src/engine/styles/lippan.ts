@@ -40,7 +40,7 @@ function n(val: number): string {
 export const lippanStyle: PatternStyle = {
   id: 'lippan',
   name: 'Lippan',
-  shortDesc: 'Kutch mud-relief geometry with sparkling mirror accents.',
+  shortDesc: 'Inspired by Kutch mud-relief geometry with sparkling mirror accents.',
   craft: {
     craftName: 'Lippan Kaam (Mud & Mirror Work)',
     region: 'Kutch, Gujarat',

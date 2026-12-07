@@ -38,13 +38,13 @@ function n(val: number): string {
 export const tangaliyaStyle: PatternStyle = {
   id: 'tangaliya',
   name: 'Tangaliya',
-  shortDesc: 'Surendranagar woven dana dot-and-chevron geometry.',
+  shortDesc: 'Inspired by Surendranagar woven dana dot-and-chevron geometry.',
   craft: {
     craftName: 'Tangaliya Shawl Weaving',
     region: 'Surendranagar, Gujarat',
     community: 'Dangasia weaving community',
-    giStatus: 'yes',
-    giNote: 'Tangaliya Shawl (GI registered)',
+    giStatus: 'unknown',
+
     howMade:
       'Extra coloured weft threads are twisted by hand around warp yarns during weaving to create raised bead-like dots (dana) on both sides.',
     sources: [

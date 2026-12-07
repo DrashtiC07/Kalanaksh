@@ -45,7 +45,7 @@ function renderSankheda(opts: Record<string, number | string | boolean>, palette
 export const sankhedaStyle: PatternStyle = {
   id: 'sankheda',
   name: 'Sankheda',
-  shortDesc: 'Lacquered wood, Sankheda.',
+  shortDesc: 'Inspired by Lacquered wood, Sankheda.',
   craft,
   presets,
   supportsClothPreview: false,

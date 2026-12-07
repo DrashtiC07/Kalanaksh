@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 dist-lib
+
+# Local environment configuration
+.env*
+!.env.example

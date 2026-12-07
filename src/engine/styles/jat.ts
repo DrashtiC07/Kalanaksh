@@ -13,8 +13,8 @@ const craft: CraftInfo = {
   howMade:
     'Dense geometric cross-stitches and tiny chain stitches worked tightly across cotton yokes, ' +
     'punctuated with small round or pear-shaped mirrors (abhla) framed in bright silk thread.',
-  giStatus: 'yes',
-  giNote: 'Kutch Embroidery GI',
+  giStatus: 'unknown',
+
   sources: [
     { label: 'Ghagra & Kutch Traditions', url: 'https://en.wikipedia.org/wiki/Ghagra_choli' },
   ],
@@ -95,7 +95,7 @@ function renderJat(
 export const jatStyle: PatternStyle = {
   id: 'jat',
   name: 'Jat Yoke',
-  shortDesc: 'Dense Banni cross-stitch yokes and pear-shaped mirror inlays.',
+  shortDesc: 'Inspired by Dense Banni cross-stitch yokes and pear-shaped mirror inlays.',
   craft,
   presets,
   supportsClothPreview: false,

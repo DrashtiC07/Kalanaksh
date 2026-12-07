@@ -1,59 +1,113 @@
 {
-  "name": "taana-baana",
+  "name": "kalanaksh",
   "version": "0.1.0",
   "description": "Zero-dependency seamless SVG/CSS pattern engine inspired by Gujarat's textile crafts",
   "type": "module",
   "sideEffects": false,
-  "main": "./dist-lib/taana-baana.cjs",
-  "module": "./dist-lib/taana-baana.js",
+  "module": "./dist-lib/index.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "keywords": [
+    "gujarat",
+    "textile",
+    "pattern",
+    "bandhani",
+    "patola",
+    "svg",
+    "tailwind",
+    "css"
+  ],
   "exports": {
     ".": {
-      "import": "./dist-lib/taana-baana.js",
-      "require": "./dist-lib/taana-baana.cjs"
+      "types": "./dist-lib/types/index.d.ts",
+      "import": "./dist-lib/index.js",
+      "default": "./dist-lib/index.js"
     },
     "./css": {
-      "import": "./dist-lib/taana-baana.js",
-      "require": "./dist-lib/taana-baana.cjs"
+      "types": "./dist-lib/types/css.d.ts",
+      "import": "./dist-lib/css.js",
+      "default": "./dist-lib/css.js"
     },
     "./svg": {
-      "import": "./dist-lib/taana-baana.js",
-      "require": "./dist-lib/taana-baana.cjs"
+      "types": "./dist-lib/types/svg.d.ts",
+      "import": "./dist-lib/svg.js",
+      "default": "./dist-lib/svg.js"
     },
     "./react": {
-      "import": "./dist-lib/taana-baana.js",
-      "require": "./dist-lib/taana-baana.cjs"
+      "types": "./dist-lib/types/react.d.ts",
+      "import": "./dist-lib/react.js",
+      "default": "./dist-lib/react.js"
     },
     "./vue": {
-      "import": "./dist-lib/taana-baana.js",
-      "require": "./dist-lib/taana-baana.cjs"
+      "types": "./dist-lib/types/vue.d.ts",
+      "import": "./dist-lib/vue.js",
+      "default": "./dist-lib/vue.js"
     },
     "./svelte": {
-      "import": "./dist-lib/taana-baana.js",
-      "require": "./dist-lib/taana-baana.cjs"
+      "types": "./dist-lib/types/svelte.d.ts",
+      "svelte": "./dist-lib/Pattern.svelte",
+      "default": "./dist-lib/Pattern.svelte"
+    },
+    "./styles/*": {
+      "types": "./dist-lib/types/styles/*.d.ts",
+      "import": "./dist-lib/styles/*.js",
+      "default": "./dist-lib/styles/*.js"
+    },
+    "./tailwind": {
+      "types": "./dist-lib/types/tailwind.d.ts",
+      "import": "./dist-lib/tailwind.js",
+      "default": "./dist-lib/tailwind.js"
     }
   },
   "files": [
     "dist-lib",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc --ignoreConfig --declaration --emitDeclarationOnly --outDir dist-lib/types --rootDir src/engine --target es2022 --module esnext --moduleResolution bundler --jsx react-jsx --skipLibCheck src/engine/index.ts src/engine/react.tsx src/engine/vue.ts src/engine/css.ts src/engine/svg.ts src/engine/tailwind.ts && node scripts/fix-declaration-imports.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build:lib"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "svelte": "^5.60.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
-    "vitest": "^5.1.2"
-  },
-  "dependencies": {
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": ">=3",
+    "svelte": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DrashtiC07/Kalanaksh.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DrashtiC07/Kalanaksh/issues"
   }
 }

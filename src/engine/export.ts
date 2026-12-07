@@ -47,32 +47,26 @@ export function genSnippet(
 ): string {
   if (tab === 'css') return tileToCss(tile, size);
 
-  const props: string[] = [`style="${styleId}"`];
-  const palId = palette.name && palette.name !== 'Custom'
-    ? palette.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-    : null;
-  if (palId) {
-    props.push(`palette="${palId}"`);
-  } else {
-    props.push(`palette={${JSON.stringify({ ground: palette.ground, main: palette.main, accent: palette.accent })}}`);
-  }
-
-  for (const [k, v] of Object.entries(params)) {
-    if (defaults && defaults[k] === v) continue;
-    props.push(typeof v === 'string' ? `${k}="${v}"` : `${k}={${v}}`);
-  }
-
-  const propStr = props.join(' ');
+  const changed = Object.fromEntries(Object.entries(params).filter(([key, value]) => !defaults || defaults[key] !== value));
+  const colors = { ground: palette.ground, main: palette.main, accent: palette.accent, ...(palette.extra ? { extra: palette.extra } : {}) };
+  const preset = palette.name && palette.name !== 'Custom' && !/^Saved \d+$/.test(palette.name)
+    ? palette.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    : undefined;
+  const selection = preset ?? colors;
+  const json = JSON.stringify(selection);
+  const parameters = Object.keys(changed).length ? JSON.stringify(changed) : undefined;
+  const reactProps = `craft="${styleId}" palette={${json}}${parameters ? ` params={${parameters}}` : ''}`;
+  const vueProps = `craft="${styleId}" :palette='${json}'${parameters ? ` :params='${parameters}'` : ''}`;
   if (tab === 'react') {
-    return `import { Pattern } from "taana-baana/react";\n\n<Pattern ${propStr} />`;
+    return `import { Pattern } from "kalanaksh/react";\n\nexport default function Example() {\n  return <Pattern ${reactProps} />;\n}`;
   }
   if (tab === 'vue') {
-    return `<script setup>\nimport { Pattern } from "taana-baana/vue";\n</script>\n\n<template>\n  <Pattern ${propStr} />\n</template>`;
+    return `<script setup>\nimport { Pattern } from "kalanaksh/vue";\n</script>\n\n<template>\n  <Pattern ${vueProps} />\n</template>`;
   }
   if (tab === 'svelte') {
-    return `<script>\n  import { Pattern } from "taana-baana/svelte";\n</script>\n\n<Pattern ${propStr} />`;
+    return `<script>\n  import Pattern from "kalanaksh/svelte";\n</script>\n\n<Pattern ${reactProps} />`;
   }
-  return `import { patternCss } from "taana-baana/css";\n\nconst css = patternCss("${styleId}", ${JSON.stringify(params)});`;
+  return `import { patternCss } from "kalanaksh/css";\n\nconst css = patternCss("${styleId}", { palette: ${json}${parameters ? `, params: ${parameters}` : ''} });\ndocument.body.style.cssText = css;`;
 }
 
 /** Build a ready-to-paste CSS snippet for repeating the tile as a background. */
@@ -85,7 +79,7 @@ export function tileToCss(tile: string, size: number): string {
   ].join('\n');
 }
 
-/** Build a ready-to-paste React component snippet using the taana-baana package. */
+/** Build a ready-to-paste React component snippet using the kalanaksh package. */
 export function tileToReactSnippet(
   styleId: string,
   options: Record<string, number | string | boolean>,
@@ -94,7 +88,7 @@ export function tileToReactSnippet(
   const optsJson = JSON.stringify(options);
   const palJson = JSON.stringify(palette);
   return [
-    `import { getStyleById, tileToDataUri } from "taana-baana";`,
+    `import { getStyleById, tileToDataUri } from "kalanaksh";`,
     ``,
     `export function PatternBox() {`,
     `  const style = getStyleById("${styleId}");`,
@@ -112,7 +106,7 @@ export function tileToReactSnippet(
   ].join('\n');
 }
 
-/** Build a ready-to-paste Vue 3 SFC snippet using the taana-baana package. */
+/** Build a ready-to-paste Vue 3 SFC snippet using the kalanaksh package. */
 export function tileToVueSnippet(
   styleId: string,
   options: Record<string, number | string | boolean>,
@@ -123,7 +117,7 @@ export function tileToVueSnippet(
   return [
     `<script setup>`,
     `import { computed } from "vue";`,
-    `import { getStyleById, tileToDataUri } from "taana-baana";`,
+    `import { getStyleById, tileToDataUri } from "kalanaksh";`,
     ``,
     `const patternStyle = computed(() => {`,
     `  const { tile, size } = getStyleById("${styleId}").render(${optsJson}, ${palJson});`,
@@ -141,7 +135,7 @@ export function tileToVueSnippet(
   ].join('\n');
 }
 
-/** Build a ready-to-paste Vanilla JavaScript snippet using the taana-baana package. */
+/** Build a ready-to-paste Vanilla JavaScript snippet using the kalanaksh package. */
 export function tileToJsSnippet(
   styleId: string,
   options: Record<string, number | string | boolean>,
@@ -150,7 +144,7 @@ export function tileToJsSnippet(
   const optsJson = JSON.stringify(options);
   const palJson = JSON.stringify(palette);
   return [
-    `import { getStyleById, tileToDataUri } from "taana-baana";`,
+    `import { getStyleById, tileToDataUri } from "kalanaksh";`,
     ``,
     `const { tile, size } = getStyleById("${styleId}").render(${optsJson}, ${palJson});`,
     ``,
@@ -171,11 +165,11 @@ export function tileToPatternSvg(
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
     `  <defs>`,
-    `    <pattern id="taana-baana-tile" width="${size}" height="${size}" patternUnits="userSpaceOnUse">`,
+    `    <pattern id="kalanaksh-tile" width="${size}" height="${size}" patternUnits="userSpaceOnUse">`,
     `      ${tile}`,
     `    </pattern>`,
     `  </defs>`,
-    `  <rect width="${width}" height="${height}" fill="url(#taana-baana-tile)" />`,
+    `  <rect width="${width}" height="${height}" fill="url(#kalanaksh-tile)" />`,
     `</svg>`,
   ].join('\n');
 }
@@ -201,46 +195,38 @@ export async function downloadPng(
   targetWidth: number,
   targetHeight: number,
 ): Promise<void> {
-  const svg = tileToSvg(tile, size);
-  const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-  const svgUrl = URL.createObjectURL(svgBlob);
-
-  try {
-    const img = await loadImage(svgUrl);
-    const canvas = document.createElement('canvas');
-    canvas.width = targetWidth;
-    canvas.height = targetHeight;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      throw new Error('Could not acquire 2D canvas context');
-    }
-
-    const pattern = ctx.createPattern(img, 'repeat');
-    if (!pattern) {
-      throw new Error('Could not create canvas pattern');
-    }
-
-    ctx.fillStyle = pattern;
-    ctx.fillRect(0, 0, targetWidth, targetHeight);
-
-    const pngBlob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((blob) => {
-        if (blob) resolve(blob);
-        else reject(new Error('PNG encoding failed'));
-      }, 'image/png');
-    });
-
-    const pngUrl = URL.createObjectURL(pngBlob);
-    const link = document.createElement('a');
-    link.href = pngUrl;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(pngUrl);
-  } finally {
-    URL.revokeObjectURL(svgUrl);
+  const img = await loadImage(tileToDataUri(tile, size));
+  const canvas = document.createElement('canvas');
+  canvas.width = targetWidth;
+  canvas.height = targetHeight;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Could not acquire 2D canvas context');
   }
+
+  const pattern = ctx.createPattern(img, 'repeat');
+  if (!pattern) {
+    throw new Error('Could not create canvas pattern');
+  }
+
+  ctx.fillStyle = pattern;
+  ctx.fillRect(0, 0, targetWidth, targetHeight);
+
+  const pngBlob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error('PNG encoding failed'));
+    }, 'image/png');
+  });
+
+  const pngUrl = URL.createObjectURL(pngBlob);
+  const link = document.createElement('a');
+  link.href = pngUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(pngUrl);
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {

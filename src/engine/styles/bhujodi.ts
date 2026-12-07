@@ -9,8 +9,8 @@ const craft: CraftInfo = {
   region: 'Bhujodi (Kutch), Gujarat',
   community: 'Vankar weavers',
   howMade: 'Extra-weft geometric motifs inlaid by hand on pit looms.',
-  giStatus: 'yes',
-  giNote: 'Kutch Shawl GI',
+  giStatus: 'unknown',
+
   sources: [{ label: 'Dastkari Haat Samiti', url: 'https://dastkarihaat.org/' }],
 };
 
@@ -78,7 +78,7 @@ function renderBhujodi(opts: Record<string, number | string | boolean>, palette:
 export const bhujodiStyle: PatternStyle = {
   id: 'bhujodi',
   name: 'Bhujodi',
-  shortDesc: 'Extra-weft weaving, Kutch.',
+  shortDesc: 'Inspired by Extra-weft weaving, Kutch.',
   craft,
   presets,
   supportsClothPreview: false,

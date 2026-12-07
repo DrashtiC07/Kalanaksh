@@ -18,7 +18,7 @@ const craft: CraftInfo = {
     'The silk surface shows rich colour stripes while the cotton weft lies against the skin. ' +
     'Patan centres are known for the finest examples; Ahmedabad for wider panels.',
   giStatus: 'unknown',
-  giNote: 'Patan Patola GI covers adjacent craft; Mashru status TODO(verify)',
+
   sources: [],
 };
 
@@ -135,7 +135,7 @@ function renderMashru(opts: Record<string, number | string | boolean>, palette: 
 export const mashruStyle: PatternStyle = {
   id: 'mashru',
   name: 'Mashru',
-  shortDesc: 'Warp-stripe silk-cotton weave from Patan & Ahmedabad.',
+  shortDesc: 'Inspired by Warp-stripe silk-cotton weave from Patan & Ahmedabad.',
   craft,
   presets,
   supportsClothPreview: false,

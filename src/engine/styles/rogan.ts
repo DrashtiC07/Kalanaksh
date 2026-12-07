@@ -17,8 +17,8 @@ const craft: CraftInfo = {
     'Boiled castor oil residue (rogan) is mixed with mineral pigments. ' +
     'Artisans trail thread-like paste onto dark cotton using a 6-inch metal rod, ' +
     'then fold the fabric in half to mirror the design symmetrically.',
-  giStatus: 'yes',
-  giNote: 'Rogan Art of Kutch GI Registered',
+  giStatus: 'unknown',
+
   sources: [],
 };
 
@@ -172,7 +172,7 @@ function renderRogan(
 export const roganStyle: PatternStyle = {
   id: 'rogan',
   name: 'Rogan Art',
-  shortDesc: 'Castor-oil stylus painted floral rosettes & trellises from Nirona.',
+  shortDesc: 'Inspired by Castor-oil stylus painted floral rosettes & trellises from Nirona.',
   craft,
   presets,
   supportsClothPreview: false,

@@ -106,14 +106,14 @@ function renderMotif(motif: AjrakhMotif, cx: number, cy: number, r: number, pale
 export const ajrakhStyle: PatternStyle = {
   id: 'ajrakh',
   name: 'Ajrakh',
-  shortDesc: 'Trefoil, star, jaal and borders in indigo, red and cream.',
+  shortDesc: 'Inspired by Trefoil, star, jaal and borders in indigo, red and cream.',
   supportsClothPreview: true,
   craft: {
     craftName: 'Kutch Ajrakh Block Print',
     region: 'Kutch, Gujarat',
     community: 'Khatri community',
-    giStatus: 'yes',
-    giNote: 'Kutch Ajrakh Print (GI registered 2024)',
+    giStatus: 'unknown',
+
     howMade:
       'Carved wooden blocks apply resist paste and natural dyes—indigo, madder red, and iron black—across multiple washing and dyeing stages.',
     sources: [

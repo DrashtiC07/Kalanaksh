@@ -96,7 +96,7 @@ function renderZari(
 export const zariStyle: PatternStyle = {
   id: 'zari',
   name: 'Zari Kinkhab',
-  shortDesc: 'Metallic gold threadwork, brocade medallions, and zari checks from Surat.',
+  shortDesc: 'Inspired by Metallic gold threadwork, brocade medallions, and zari checks from Surat.',
   craft,
   presets,
   supportsClothPreview: false,

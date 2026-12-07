@@ -16,7 +16,7 @@ const craft: CraftInfo = {
     'Large, graphic geometry distinguishes it from finer Kutch embroidery. ' +
     'Traditionally used on horse accessories and domestic textiles.',
   giStatus: 'unknown',
-  giNote: 'Saurashtra embroidery GI under review — TODO(verify)',
+
   sources: [],
 };
 
@@ -119,7 +119,7 @@ function renderKathi(
 export const kathiStyle: PatternStyle = {
   id: 'kathi',
   name: 'Kathi',
-  shortDesc: 'Bold satin-stitch geometry from Saurashtra.',
+  shortDesc: 'Inspired by Bold satin-stitch geometry from Saurashtra.',
   craft,
   presets,
   supportsClothPreview: false,

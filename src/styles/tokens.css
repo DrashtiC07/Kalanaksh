@@ -1,23 +1,24 @@
-/* Theme tokens — Soft Cool Indian Heritage (Udaipur Marble, Midnight Indigo, Lotus Rose, Peacock Teal) */
+/* Theme tokens */
 
 :root {
-  --bg-page:     #f7f7fa; /* Cool Udaipur white marble */
-  --bg-surface:  #eeeef4; /* Soft misty stone */
-  --bg-elevated: #ffffff; /* Pure crisp paper */
-  --bg-code:     #f2f2f7;
-  --bg-espresso: #172136; /* Royal Midnight Indigo (Neel) */
+  --motion-scale: 1;
+  --bg-page:     #f4ead7; /* Warm paper */
+  --bg-surface:  #eadcc3;
+  --bg-elevated: #fff9ed;
+  --bg-code:     #f4ebd9;
+  --bg-espresso: #1b263e; /* Indigo */
 
   --ink-primary:       #161b26;
   --ink-secondary:     #515868;
-  --ink-tertiary:      #838a9b;
+  --ink-tertiary:      #63616b;
   --ink-on-accent:     #ffffff;
   --ink-on-dark:       #f5f7fb;
   --ink-on-dark-muted: #b8c1d4;
 
   /* Sun-Kissed Rajasthan & Gujarat Heritage Accents */
-  --accent:        #b8293d; /* Rich Gulab Crimson */
-  --accent-hover:  #991f30;
-  --accent-subtle: rgba(184, 41, 61, 0.08);
+  --accent:        #8d293b; /* Madder */
+  --accent-hover:  #712030;
+  --accent-subtle: rgba(141, 41, 59, 0.10);
 
   --gold-accent:   #1b7a5e; /* Rich Mint-Emerald */
   --gold-subtle:   rgba(79, 179, 150, 0.12);
@@ -31,8 +32,8 @@
   --indigo-accent: #1d2d44;
 
   --border:        rgba(22, 27, 38, 0.08);
-  --border-strong: rgba(22, 27, 38, 0.16);
-  --dot-grid:      #e2e0e8;
+  --border-strong: #80674b;
+  --dot-grid:      #e2d2b7;
   --focus-ring:    #a8334c;
 
   --font-serif: Georgia, 'Times New Roman', serif;
@@ -70,7 +71,7 @@
 
   --ink-primary:       #f2f4f9;
   --ink-secondary:     #b6bece;
-  --ink-tertiary:      #7f889b;
+  --ink-tertiary:      #a6afc0;
   --ink-on-accent:     #0e1118;
   --ink-on-dark:       #f2f4f9;
   --ink-on-dark-muted: #b6bece;
@@ -87,7 +88,7 @@
   --indigo-accent: #2c405e;
 
   --border:        rgba(242, 244, 249, 0.09);
-  --border-strong: rgba(242, 244, 249, 0.18);
+  --border-strong: #a88f6d;
   --dot-grid:      #242936;
   --focus-ring:    #e46d84;
 
@@ -95,4 +96,8 @@
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
   --shadow-hover: 0 20px 44px -8px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-scale: 2; }
 }

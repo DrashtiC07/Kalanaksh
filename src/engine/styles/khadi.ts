@@ -79,7 +79,7 @@ function renderKhadi(
 export const khadiStyle: PatternStyle = {
   id: 'khadi',
   name: 'Khadi Loom',
-  shortDesc: 'Hand-spun basketweave, herringbone, and natural slub textures.',
+  shortDesc: 'Inspired by Hand-spun basketweave, herringbone, and natural slub textures.',
   craft,
   presets,
   supportsClothPreview: false,

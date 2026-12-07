@@ -22,10 +22,13 @@ import { tangaliyaStyle } from './styles/tangaliya';
 import { warliStyle } from './styles/warli';
 import { zardoziStyle } from './styles/zardozi';
 import { zariStyle } from './styles/zari';
-import type { PatternStyle, StyleOptions } from './types';
+import type { PatternStyle } from './types';
 
 export * from './types';
 export * from './export';
+export { paletteId, renderPattern, patternCss, patternSvg } from './pattern';
+export type { PatternOptions } from './pattern';
+export { getDefaultOptions } from './utils';
 export {
   bandhaniStyle,
   patolaStyle,
@@ -82,12 +85,4 @@ export const PATTERN_STYLES: PatternStyle[] = [
 
 export function getStyleById(id: string): PatternStyle {
   return PATTERN_STYLES.find((s) => s.id === id) ?? PATTERN_STYLES[0];
-}
-
-export function getDefaultOptions(style: PatternStyle): StyleOptions {
-  const opts: StyleOptions = {};
-  for (const ctrl of style.controls) {
-    opts[ctrl.key] = ctrl.defaultValue;
-  }
-  return opts;
 }

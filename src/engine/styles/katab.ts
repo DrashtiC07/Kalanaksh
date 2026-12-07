@@ -60,7 +60,7 @@ function renderKatab(opts: Record<string, number | string | boolean>, palette: P
 export const katabStyle: PatternStyle = {
   id: 'katab',
   name: 'Katab',
-  shortDesc: 'Applique, Kutch and Saurashtra.',
+  shortDesc: 'Inspired by Applique, Kutch and Saurashtra.',
   craft,
   presets,
   supportsClothPreview: false,

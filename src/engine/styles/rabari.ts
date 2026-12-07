@@ -17,7 +17,7 @@ const craft: CraftInfo = {
     'Mirror (abhla) discs are couched onto geometric clusters. ' +
     'Each clan uses distinct motif arrangements.',
   giStatus: 'unknown',
-  giNote: 'Kutch embroidery GI covers related styles',
+
   sources: [],
 };
 
@@ -141,7 +141,7 @@ function renderRabari(opts: Record<string, number | string | boolean>, palette: 
 export const rabariStyle: PatternStyle = {
   id: 'rabari',
   name: 'Rabari',
-  shortDesc: 'Pastoral embroidery with chevrons, mirrors, and triangle rows.',
+  shortDesc: 'Inspired by Pastoral embroidery with chevrons, mirrors, and triangle rows.',
   craft,
   presets,
   supportsClothPreview: false,

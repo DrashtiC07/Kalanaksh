@@ -1,21 +1,66 @@
-# Taana Baana
+# Kalanaksh Studio
+
+[GitHub](https://github.com/DrashtiC07/Kalanaksh) | [![npm version](https://img.shields.io/npm/v/kalanaksh)](https://www.npmjs.com/package/kalanaksh) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![ESM entry: 0.72 kB gzip](https://img.shields.io/badge/ESM%20entry-0.72%20kB%20gzip-blue)
+
+```sh
+npm i kalanaksh
+pnpm add kalanaksh
+yarn add kalanaksh
+bun add kalanaksh
+```
+```js
+import { patternCss } from 'kalanaksh/css';
+const css = patternCss('bandhani');
+document.querySelector('.hero').style.cssText = css;
+```
+
+> Unpublished: install from a local package build until the package is available on npm. ESM only; Node 22.12+.
+
+Deployment metadata uses the placeholder URL in `site.config.json`; set `VITE_SITE_URL` to the final public base URL when building.
+
+## Recipes
+
+Use `patternCss('ajrakh', { palette: 'kutch-indigo-madder', variables: true })` on a hero, or apply the result to a card element. Increase `scale` for a wallpaper repeat; swap palette IDs for dark mode. Palette variables include `--kalanaksh-ground`, `--kalanaksh-main`, and `--kalanaksh-accent`.
+
+For Tailwind CSS v3, add the plugin to `tailwind.config.js`:
+
+```js
+import kalanaksh from 'kalanaksh/tailwind';
+export default { content: ['./src/**/*.{html,js,jsx,ts,tsx}'], plugins: [kalanaksh] };
+```
+
+Use `class="bg-kalanaksh-bandhani"` on an element with dimensions. Generated utility classes use each pattern's default palette.
+
+## Attribution
+
+Patterns are digital interpretations inspired by Gujarat's living craft traditions; see the Credits page for communities and sources.
+
+<!-- Demo GIF placeholder -->
 
 Seamless geometric SVG & CSS patterns inspired by Gujarat's textile crafts. Pick a craft style, tune its geometry and colours, preview it as a tile, wallpaper, website hero, or cloth layout, and copy CSS / React / Vue / JS snippets or download SVG & PNG files.
 
-> **Important:** Taana Baana creates simple geometric patterns *inspired by* Gujarat's crafts. It is not a handmade textile and never claims to produce authentic or traditional craftwork.
+> **Important:** Kalanaksh Studio creates simple geometric patterns *inspired by* Gujarat's crafts. It is not a handmade textile and never claims to produce authentic or traditional craftwork.
 
 ---
 
-## Install the engine (`npm i taana-baana`)
+## Install the engine
 
-The pattern engine (`src/engine/`) is zero-dependency pure TypeScript:
+The package is not published yet; use a local build until it is available on npm.
 
-```bash
-npm i taana-baana
+The pattern engine (`src/engine/`) is zero-dependency pure TypeScript.
+
+ESM only, Node 22.12+.
+
+For React, import the adapter as an ES module:
+
+```tsx
+import { Pattern } from 'kalanaksh/react';
+
+<Pattern craft="ajrakh" style={{ height: 120 }} />
 ```
 
 ```ts
-import { bandhaniStyle, tileToCss, tileToSvg } from "taana-baana";
+import { bandhaniStyle, tileToCss, tileToSvg } from "kalanaksh";
 
 const { tile, size } = bandhaniStyle.render(
   { clusterType: "chaubundi", layout: "half-drop", dotSize: 3.5, spacing: 56 },
@@ -28,7 +73,9 @@ const svg = tileToSvg(tile, size);
 
 ---
 
-## Five included styles
+## Included styles
+
+The studio includes 24 styles. The examples below show five of the available generators.
 
 1. **Bandhani** (`bandhaniStyle`) — Dot clusters (`Ekdali`, `Trikunti`, `Chaubundi`, `Satbundi`) with `Grid`, `Half-drop`, and `Gharchola grid` layouts.
 2. **Patola** (`patolaStyle`) — Double-ikat inspired diamond lattice (`Chhabdi`, `Paan`, `Phulwadi`, `Ratan Chowk`, `Navratna`) with alternating geometric motif slots.
@@ -55,7 +102,7 @@ const svg = tileToSvg(tile, size);
 | `src/engine/` | Pure TypeScript pattern styles, export helpers, and Vitest seamless-tiling tests |
 | `src/components/` | React UI (`HomeView`, `StudioLayout`, `CraftCard`, `CreditsView`, `Header`) |
 | `src/styles/` | Light & dark theme CSS tokens and responsive layout |
-| `vite.lib.config.ts` | Library build config (`dist-lib/`) for `npm i taana-baana` |
+| `vite.lib.config.ts` | Library build config (`dist-lib/`) for the npm package |
 | `.github/workflows/deploy.yml` | GitHub Actions workflow for GitHub Pages |
 
 ---
@@ -72,7 +119,7 @@ npm run dev
 | `npm run dev` | Start local Vite dev server |
 | `npm test` | Run Vitest seamless-tiling tests |
 | `npm run build` | Type-check (`tsc`) and build the web app into `dist/` |
-| `npm run build:lib` | Build the zero-dependency `taana-baana` npm library into `dist-lib/` |
+| `npm run build:lib` | Build the zero-dependency `kalanaksh` npm library into `dist-lib/` |
 
 ---
 

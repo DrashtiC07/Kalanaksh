@@ -40,13 +40,13 @@ function n(val: number): string {
 export const sujaniStyle: PatternStyle = {
   id: 'sujani',
   name: 'Sujani',
-  shortDesc: 'Interlocking geometry with a stitched-line texture.',
+  shortDesc: 'Inspired by Interlocking geometry with a stitched-line texture.',
   craft: {
     craftName: 'Bharuch Sujani Weaving',
     region: 'Bharuch, Gujarat',
     community: 'Local women weavers (TODO: verify guild/community details)',
-    giStatus: 'yes',
-    giNote: 'Bharuch Sujani Weaving (GI registered 2024)',
+    giStatus: 'unknown',
+
     howMade:
       'Two layers of cotton cloth are woven together with spacers to form cotton-stuffed pockets, finished with geometric hand-stitched threads.',
     sources: [

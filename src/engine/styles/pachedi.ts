@@ -16,8 +16,8 @@ const craft: CraftInfo = {
     'Cotton is treated with harda (myrobalan) and drawn with bamboo kalam or carved blocks. ' +
     'Lines are mordanted with iron rust and tamarind seed paste, boiled in madder root (majith) ' +
     'in large copper cauldrons on the riverbanks to reveal deep sacred reds and blacks.',
-  giStatus: 'yes',
-  giNote: 'Mata ni Pachedi GI Registered',
+  giStatus: 'unknown',
+
   sources: [],
 };
 
@@ -143,7 +143,7 @@ function renderPachedi(
 export const pachediStyle: PatternStyle = {
   id: 'pachedi',
   name: 'Mata ni Pachedi',
-  shortDesc: 'Sacred shrine narrative art with madder red & iron black from Ahmedabad.',
+  shortDesc: 'Inspired by Sacred shrine narrative art with madder red & iron black from Ahmedabad.',
   craft,
   presets,
   supportsClothPreview: false,

@@ -7,7 +7,7 @@ const craft: CraftInfo = {
   region: 'Surat, Gujarat',
   community: 'Surat inlay artisans',
   howMade: 'Bundled rods of ebony, rosewood, bone, and tin sliced into geometric tiles.',
-  giStatus: 'unknown',
+  giStatus: 'yes',
   sources: [{ label: 'Gujarat Tourism', url: 'https://www.gujarattourism.com/' }],
 };
 
@@ -51,7 +51,7 @@ function renderSadeli(opts: Record<string, number | string | boolean>, palette: 
 export const sadeliStyle: PatternStyle = {
   id: 'sadeli',
   name: 'Sadeli',
-  shortDesc: 'Surat marquetry.',
+  shortDesc: 'Inspired by Surat marquetry.',
   craft,
   presets,
   supportsClothPreview: false,

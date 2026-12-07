@@ -1,8 +1,79 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import site from './site.config.json' with { type: 'json' };
 import react from '@vitejs/plugin-react';
+import pkg from './package.json' with { type: 'json' };
 
-// Set `base` to match your GitHub repository name when deploying to GitHub Pages.
-export default defineConfig({
-  plugins: [react()],
-  base: '/taana-baana/',
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_');
+  const siteUrl = (env.VITE_SITE_URL || site.baseUrl).replace(/\/?$/, '/');
+  const archiveData = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Kalanaksh Studio', description: site.descriptions.home, url: siteUrl, license: 'https://spdx.org/licenses/MIT.html', ...('repository' in pkg && pkg.repository ? { codeRepository: typeof pkg.repository === 'string' ? pkg.repository : (pkg.repository as { url: string }).url } : {}) };
+  const jsonLd = JSON.stringify(archiveData).replace(/</g, '\u003c');
+  const hash = `'sha256-${createHash('sha256').update(jsonLd).digest('base64')}'`;
+  const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const meta = (page: 'home' | 'studio' | 'credits') => {
+    const title = `${page === 'home' ? 'Archive' : page === 'studio' ? 'Studio' : 'Credits'} \u00b7 Kalanaksh Studio`;
+    const description = site.descriptions[page];
+    const url = new URL(page === 'home' ? '' : `${page}/`, siteUrl).href;
+    const image = new URL('og.png', siteUrl).href;
+    return `<title>${escape(title)}</title>
+    <meta name="description" content="${escape(description)}" />
+    <link rel="canonical" href="${escape(url)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kalanaksh Studio" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="${escape(title)}" />
+    <meta property="og:description" content="${escape(description)}" />
+    <meta property="og:url" content="${escape(url)}" />
+    <meta property="og:image" content="${escape(image)}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kalanaksh Studio wordmark alongside a Patola-inspired pattern" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escape(title)}" />
+    <meta name="twitter:description" content="${escape(description)}" />
+    <meta name="twitter:image" content="${escape(image)}" />
+    <script id="site-structured-data" type="application/ld+json">${page === 'home' ? jsonLd : ''}</script>`;
+  };
+  const replaceMeta = (html: string, page: 'home' | 'studio' | 'credits') => html.replace(/<!-- SEO-START -->[\s\S]*?<!-- SEO-END -->/, `<!-- SEO-START -->\n    ${meta(page)}\n    <!-- SEO-END -->`).replace('%JSON_LD_HASH%', hash);
+  let building = false;
+  return {
+  plugins: [react(), {
+    name: 'site-metadata',
+    configResolved(config) { building = config.command === 'build'; },
+    transformIndexHtml(html, ctx) {
+      const part = ctx.path.split('/').filter(Boolean).at(-1);
+      return replaceMeta(html, part === 'studio' || part === 'credits' ? part : 'home');
+    },
+    enforce: 'post',
+    closeBundle() {
+      if (!building) return;
+      const out = resolve(process.cwd(), 'dist');
+      const home = readFileSync(resolve(out, 'index.html'), 'utf8');
+      for (const page of ['studio', 'credits'] as const) {
+        mkdirSync(resolve(out, page), { recursive: true });
+        writeFileSync(resolve(out, page, 'index.html'), replaceMeta(home, page));
+      }
+      writeFileSync(resolve(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', siteUrl).href}\n`);
+      writeFileSync(resolve(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'studio/', 'credits/'].map((path) => `<url><loc>${escape(new URL(path, siteUrl).href)}</loc></url>`).join('')}</urlset>\n`);
+    },
+  }],
+  base: `/${pkg.name}/`,
+  server: { hmr: false },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{
+            debugName: 'craft styles',
+            name: (id) => id.match(/\/src\/engine\/styles\/([^/]+)\.ts$/)?.[1] ?? null,
+            includeDependenciesRecursively: false,
+          }],
+        },
+      },
+    },
+  },
+};
 });

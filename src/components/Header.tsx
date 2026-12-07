@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
 
 export type Theme = 'light' | 'dark';
@@ -16,6 +17,18 @@ export function Header({
   activeView,
   onSelectView,
 }: HeaderProps) {
+  const [themeHidden, setThemeHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const next = window.scrollY;
+      if (window.matchMedia('(max-width: 640px)').matches && Math.abs(next - last) > 4) setThemeHidden(next > last && next > 80);
+      else if (next < 80) setThemeHidden(false);
+      last = next;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -23,41 +36,38 @@ export function Header({
           type="button"
           className="site-brand"
           onClick={() => onSelectView('home')}
-          aria-label="Taana Baana home"
+          aria-label="Kalanaksh Studio"
         >
           <Logo size={30} />
           <div className="site-brand__text">
-            <span className="site-brand__title">Taana Baana</span>
+            <span className="site-brand__title">Kalanaksh Studio</span>
             <span className="site-brand__sub">Gujarat Textile Studio</span>
           </div>
         </button>
 
         <nav className="site-nav" aria-label="Primary navigation">
-          <div className="nav-segmented" role="tablist">
+          <div className={`nav-segmented nav-segmented--${activeView}`}>
             <button
               type="button"
-              role="tab"
               className={`nav-tab ${activeView === 'home' ? 'nav-tab--active' : ''}`}
               onClick={() => onSelectView('home')}
-              aria-selected={activeView === 'home'}
+              aria-current={activeView === 'home' ? 'page' : undefined}
             >
               Archive
             </button>
             <button
               type="button"
-              role="tab"
               className={`nav-tab ${activeView === 'studio' ? 'nav-tab--active' : ''}`}
               onClick={() => onSelectView('studio')}
-              aria-selected={activeView === 'studio'}
+              aria-current={activeView === 'studio' ? 'page' : undefined}
             >
               Studio
             </button>
             <button
               type="button"
-              role="tab"
               className={`nav-tab ${activeView === 'credits' ? 'nav-tab--active' : ''}`}
               onClick={() => onSelectView('credits')}
-              aria-selected={activeView === 'credits'}
+              aria-current={activeView === 'credits' ? 'page' : undefined}
             >
               Credits
             </button>
@@ -65,9 +75,10 @@ export function Header({
 
           <button
             type="button"
-            className="theme-btn"
+            className={`theme-btn${themeHidden ? ' theme-btn--hidden' : ''}`}
             onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            aria-label="Toggle theme"
+            aria-pressed={theme === 'dark'}
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
           >
             {theme === 'light' ? (

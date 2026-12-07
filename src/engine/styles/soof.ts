@@ -14,8 +14,8 @@ const craft: CraftInfo = {
   howMade:
     'Artisans count warp and weft threads from the back of fine cotton cloth using a surface satin stitch, ' +
     'building symmetrical triangles and diamonds purely by geometry without any drawn pattern.',
-  giStatus: 'yes',
-  giNote: 'Kutch Embroidery GI',
+  giStatus: 'unknown',
+
   sources: [
     { label: 'Gujarat Handicrafts', url: 'https://gujaratindia.gov.in/Home/Handicrafts' },
   ],
@@ -104,7 +104,7 @@ function renderSoof(
 export const soofStyle: PatternStyle = {
   id: 'soof',
   name: 'Soof',
-  shortDesc: 'Counted-thread geometric triangles and stars from Kutch.',
+  shortDesc: 'Inspired by Counted-thread geometric triangles and stars from Kutch.',
   craft,
   presets,
   supportsClothPreview: false,
