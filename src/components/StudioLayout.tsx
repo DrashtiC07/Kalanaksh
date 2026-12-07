@@ -34,15 +34,26 @@ export function sizeMenuNextIndex(key: string, current: number, count: number): 
 const SAVED_PALETTES_KEY = 'kalanaksh-saved-palettes';
 const LEGACY_PALETTES_KEY = 'taana-baana-saved-palettes';
 
-function NumberControl({ id, value, min, max, step, unit, onChange }: {
-  id: string; value: number; min: number; max: number; step: number; unit?: string;
+function NumberControl({ id, label, value, min, max, step, unit, onChange }: {
+  id: string; label: string; value: number; min: number; max: number; step: number; unit?: string;
   onChange: (value: number) => void;
 }) {
   const [draft, setDraft] = useState(String(value));
+  const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => setDraft(String(value)), [value, id]);
+  const changeStep = (direction: 'up' | 'down') => {
+    const input = inputRef.current;
+    if (!input) return;
+    input.value = String(value);
+    if (direction === 'up') input.stepUp(); else input.stepDown();
+    const next = input.valueAsNumber;
+    setDraft(String(next));
+    onChange(next);
+    input.focus();
+  };
   return (
     <div className="number-control">
-      <input id={id} type="number" className="number-control__input" min={min} max={max} step={step}
+      <input ref={inputRef} id={id} type="number" className="number-control__input" min={min} max={max} step={step}
         value={draft} aria-valuetext={`${value}${unit ?? ''}`}
         onChange={(event) => {
           setDraft(event.target.value);
@@ -50,6 +61,8 @@ function NumberControl({ id, value, min, max, step, unit, onChange }: {
         }}
         onBlur={() => setDraft(String(value))} />
       {unit && <span className="number-control__unit" aria-hidden="true">{unit}</span>}
+      <button type="button" className="number-control__step" aria-label={`Decrease ${label}`} disabled={value <= min} onMouseDown={(event) => event.preventDefault()} onClick={() => changeStep('down')}>−</button>
+      <button type="button" className="number-control__step" aria-label={`Increase ${label}`} disabled={value >= max} onMouseDown={(event) => event.preventDefault()} onClick={() => changeStep('up')}>+</button>
     </div>
   );
 }
@@ -493,7 +506,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
                       if (pending) setOptions((prev) => ({ ...prev, [pending.key]: pending.value }));
                     });
                   }} />}
-                <NumberControl id={inputId} value={val} min={ctrl.min} max={ctrl.max} step={ctrl.step}
+                <NumberControl id={inputId} label={ctrl.label} value={val} min={ctrl.min} max={ctrl.max} step={ctrl.step}
                   unit={ctrl.unit} onChange={(value) => setOptions((prev) => ({ ...prev, [ctrl.key]: value }))} />
               </div>
             );

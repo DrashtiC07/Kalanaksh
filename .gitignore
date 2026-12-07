@@ -28,3 +28,4 @@ dist-lib
 # Local environment configuration
 .env*
 !.env.example
+.kilo/
