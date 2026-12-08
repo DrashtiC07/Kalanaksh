@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 import type { Palette, PatternRenderResult, PatternStyle, StyleOptions } from '../types';
 
 export type BandhaniClusterType = 'ekdali' | 'trikunti' | 'chaubundi' | 'satbundi';
@@ -120,7 +121,7 @@ function renderWrappedBandhaniDot(
   return elements;
 }
 
-export const bandhaniStyle: PatternStyle = {
+export const bandhaniStyle: PatternStyle = secureStyle({
   id: 'bandhani',
   name: 'Bandhani',
   shortDesc: 'Inspired by Dot clusters: Ekdali, Trikunti, Chaubundi, Satbundi.',
@@ -301,4 +302,4 @@ export const bandhaniStyle: PatternStyle = {
       size,
     };
   },
-};
+});

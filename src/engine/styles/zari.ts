@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Surat Zari & Kinkhab — metallic gold/silver brocade and threadwork of Surat, Gujarat.
  * Features royal kinkhab floral medallions, scalloped buta lattices, and zari checks.
@@ -93,7 +94,7 @@ function renderZari(
   return { tile: parts.join(''), size };
 }
 
-export const zariStyle: PatternStyle = {
+export const zariStyle: PatternStyle = secureStyle({
   id: 'zari',
   name: 'Zari Kinkhab',
   shortDesc: 'Inspired by Metallic gold threadwork, brocade medallions, and zari checks from Surat.',
@@ -124,4 +125,4 @@ export const zariStyle: PatternStyle = {
     },
   ],
   render: renderZari,
-};
+});

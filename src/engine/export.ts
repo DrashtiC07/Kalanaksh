@@ -14,8 +14,18 @@ export const PNG_PRESETS: Record<
 
 const uriCache = new Map<string, string>();
 
+function validateSize(size: number): void {
+  if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0 || size > 16384) throw new Error('Invalid SVG dimension');
+}
+
+function validateTile(tile: string): void {
+  if (typeof tile !== 'string' || tile.length > 1_000_000 || /<!|<\?|<\s*\/?\s*(?:script|foreignObject|iframe|object|embed|image|a|use|style|animate|set)\b|\bon\w+\s*=|(?:href|src|style)\s*=|javascript\s*:|url\s*\(/i.test(tile)) throw new Error('Unsafe SVG tile');
+}
+
 /** Wrap inner SVG tile markup in a standalone, valid SVG document. */
 export function tileToSvg(tile: string, size: number): string {
+  validateTile(tile);
+  validateSize(size);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${tile}</svg>`;
 }
 
@@ -162,6 +172,10 @@ export function tileToPatternSvg(
   width = size * 4,
   height = size * 4,
 ): string {
+  validateTile(tile);
+  validateSize(size);
+  validateSize(width);
+  validateSize(height);
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
     `  <defs>`,
@@ -195,6 +209,8 @@ export async function downloadPng(
   targetWidth: number,
   targetHeight: number,
 ): Promise<void> {
+  validateSize(targetWidth);
+  validateSize(targetHeight);
   const img = await loadImage(tileToDataUri(tile, size));
   const canvas = document.createElement('canvas');
   canvas.width = targetWidth;

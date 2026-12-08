@@ -1,4 +1,22 @@
-import type { PatternStyle, StyleOptions } from './types';
+import type { Palette, PatternStyle, StyleOptions } from './types';
+
+/** Guard direct style imports as well as the framework adapters. */
+export function secureStyle(style: PatternStyle): PatternStyle {
+  const render = style.render;
+  return { ...style, render(options: StyleOptions, palette: Palette) {
+    if (!palette || [palette.ground, palette.main, palette.accent, ...(palette.extra === undefined ? [] : [palette.extra])].some((color) => typeof color !== 'string' || !/^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color))) throw new Error('Invalid palette color');
+    if (!options || typeof options !== 'object' || Array.isArray(options)) throw new Error('Invalid pattern options');
+    for (const control of style.controls) {
+      const value = options[control.key];
+      if (value === undefined) continue;
+      if (control.type === 'range' && typeof value === 'number' && Number.isFinite(value) && value >= control.min && value <= control.max) continue;
+      if (control.type === 'select' && control.options.some((option) => option.value === value)) continue;
+      if (control.type === 'toggle' && typeof value === 'boolean') continue;
+      throw new Error('Invalid pattern parameter');
+    }
+    return render.call(style, options, palette);
+  } };
+}
 
 /** Seeded PRNG (mulberry32) & compact SVG helpers for procedural craft tiles */
 export function createRng(seed: number): () => number {

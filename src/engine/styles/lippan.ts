@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 import type { Palette, PatternRenderResult, PatternStyle, StyleOptions } from '../types';
 
 export type LippanMotif = 'abhla-diamond' | 'kutch-arch';
@@ -37,7 +38,7 @@ function n(val: number): string {
   return Number(val.toFixed(2)).toString();
 }
 
-export const lippanStyle: PatternStyle = {
+export const lippanStyle: PatternStyle = secureStyle({
   id: 'lippan',
   name: 'Lippan',
   shortDesc: 'Inspired by Kutch mud-relief geometry with sparkling mirror accents.',
@@ -138,4 +139,4 @@ export const lippanStyle: PatternStyle = {
       size,
     };
   },
-};
+});

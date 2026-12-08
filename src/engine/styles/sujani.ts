@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 import type { Palette, PatternRenderResult, PatternStyle, StyleOptions } from '../types';
 
 export type SujaniTilePattern = 'square' | 'diamond-cross';
@@ -37,7 +38,7 @@ function n(val: number): string {
   return Number(val.toFixed(2)).toString();
 }
 
-export const sujaniStyle: PatternStyle = {
+export const sujaniStyle: PatternStyle = secureStyle({
   id: 'sujani',
   name: 'Sujani',
   shortDesc: 'Inspired by Interlocking geometry with a stitched-line texture.',
@@ -161,4 +162,4 @@ export const sujaniStyle: PatternStyle = {
       size,
     };
   },
-};
+});

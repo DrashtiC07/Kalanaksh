@@ -44,7 +44,7 @@ export function App() {
   const navigate = (view: View) => {
     const url = new URL(window.location.href);
     url.pathname = `${import.meta.env.BASE_URL}${view === 'home' ? '' : `${view}/`}`;
-    if (view !== 'studio') { url.searchParams.delete('craft'); url.searchParams.delete('params'); url.searchParams.delete('palette'); }
+    if (view !== 'studio') { for (const key of ['craft', 'params', 'palette', 'v', 'p', 'c']) url.searchParams.delete(key); }
     window.history.pushState(null, '', url);
     setActiveView(view);
   };

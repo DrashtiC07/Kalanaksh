@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Rogan Painting — rare castor-oil art from Nirona, Kutch (Gujarat).
  * A 400-year-old craft where thickened castor oil and natural pigments
@@ -169,7 +170,7 @@ function renderRogan(
   return { tile: parts.join(''), size };
 }
 
-export const roganStyle: PatternStyle = {
+export const roganStyle: PatternStyle = secureStyle({
   id: 'rogan',
   name: 'Rogan Art',
   shortDesc: 'Inspired by Castor-oil stylus painted floral rosettes & trellises from Nirona.',
@@ -201,4 +202,4 @@ export const roganStyle: PatternStyle = {
     },
   ],
   render: renderRogan,
-};
+});

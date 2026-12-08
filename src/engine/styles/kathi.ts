@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Kathi — geometric embroidery from Saurashtra (Bhavnagar / Junagadh districts).
  * Worked in bold satin-stitch squares and stepped zigzags on a plain-weave ground.
@@ -116,7 +117,7 @@ function renderKathi(
   return { tile: parts.join(''), size };
 }
 
-export const kathiStyle: PatternStyle = {
+export const kathiStyle: PatternStyle = secureStyle({
   id: 'kathi',
   name: 'Kathi',
   shortDesc: 'Inspired by Bold satin-stitch geometry from Saurashtra.',
@@ -147,4 +148,4 @@ export const kathiStyle: PatternStyle = {
     },
   ],
   render: renderKathi,
-};
+});

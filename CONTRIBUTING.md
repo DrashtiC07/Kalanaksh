@@ -1,12 +1,12 @@
-# Contributing to Taana Baana
+# Contributing to Kalanaksh Studio
 
-Thank you for helping improve Taana Baana!
+Thank you for helping improve Kalanaksh Studio!
 
 ## Getting started (Git Bash on Windows)
 
 ```bash
 git clone <your-fork-url>
-cd taana-baana
+cd Kalanaksh
 npm install
 npm test
 npm run dev

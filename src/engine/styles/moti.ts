@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Moti Bharat (Beadwork) — geometric beadwork of Khambhat and Saurashtra, Gujarat.
  * Glass beads are threaded in dense interlocking rows to form glossy diamond lattices,
@@ -84,7 +85,7 @@ function renderMoti(
   return { tile: parts.join(''), size };
 }
 
-export const motiStyle: PatternStyle = {
+export const motiStyle: PatternStyle = secureStyle({
   id: 'moti',
   name: 'Moti Bharat',
   shortDesc: 'Inspired by Glass beadwork, Kutch and Saurashtra.',
@@ -115,4 +116,4 @@ export const motiStyle: PatternStyle = {
     },
   ],
   render: renderMoti,
-};
+});

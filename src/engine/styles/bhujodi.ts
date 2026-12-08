@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /** Bhujodi — extra-weft handloom weaving of Kutch. */
 import type { CraftInfo, Palette, PatternStyle } from '../types';
 import { createRng, r1 } from '../utils';
@@ -75,7 +76,7 @@ function renderBhujodi(opts: Record<string, number | string | boolean>, palette:
   return { tile: parts.join(''), size };
 }
 
-export const bhujodiStyle: PatternStyle = {
+export const bhujodiStyle: PatternStyle = secureStyle({
   id: 'bhujodi',
   name: 'Bhujodi',
   shortDesc: 'Inspired by Extra-weft weaving, Kutch.',
@@ -97,4 +98,4 @@ export const bhujodiStyle: PatternStyle = {
     { key: 'scale', label: 'Scale', type: 'range', defaultValue: 80, min: 60, max: 130, step: 5, unit: 'px' },
   ],
   render: renderBhujodi,
-};
+});

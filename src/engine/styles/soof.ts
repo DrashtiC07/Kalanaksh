@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Soof Embroidery — counted-thread geometric embroidery of Kutch (Sodha, Meghwal & Jat).
  * Worked from the reverse side of the cloth by counting warp and weft threads,
@@ -101,7 +102,7 @@ function renderSoof(
   return { tile: parts.join(''), size };
 }
 
-export const soofStyle: PatternStyle = {
+export const soofStyle: PatternStyle = secureStyle({
   id: 'soof',
   name: 'Soof',
   shortDesc: 'Inspired by Counted-thread geometric triangles and stars from Kutch.',
@@ -132,4 +133,4 @@ export const soofStyle: PatternStyle = {
     },
   ],
   render: renderSoof,
-};
+});

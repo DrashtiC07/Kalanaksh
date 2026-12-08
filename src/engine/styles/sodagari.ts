@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 import type { Palette, PatternRenderResult, PatternStyle, StyleOptions } from '../types';
 
 const SODAGARI_PRESETS: Palette[] = [
@@ -35,7 +36,7 @@ function n(val: number): string {
   return Number(val.toFixed(2)).toString();
 }
 
-export const sodagariStyle: PatternStyle = {
+export const sodagariStyle: PatternStyle = secureStyle({
   id: 'sodagari',
   name: 'Sodagari',
   shortDesc: 'Inspired by Floral jaal built in layers, one block per colour.',
@@ -173,4 +174,4 @@ export const sodagariStyle: PatternStyle = {
       size,
     };
   },
-};
+});

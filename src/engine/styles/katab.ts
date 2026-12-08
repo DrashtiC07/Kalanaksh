@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /** Katab — Saurashtra & Kutch cloth appliqué & ralli patchwork. */
 import type { CraftInfo, Palette, PatternStyle } from '../types';
 import { r1 } from '../utils';
@@ -57,7 +58,7 @@ function renderKatab(opts: Record<string, number | string | boolean>, palette: P
   return { tile: parts.join(''), size };
 }
 
-export const katabStyle: PatternStyle = {
+export const katabStyle: PatternStyle = secureStyle({
   id: 'katab',
   name: 'Katab',
   shortDesc: 'Inspired by Applique, Kutch and Saurashtra.',
@@ -79,4 +80,4 @@ export const katabStyle: PatternStyle = {
     { key: 'reverse', label: 'Reverse', type: 'toggle', defaultValue: false },
   ],
   render: renderKatab,
-};
+});

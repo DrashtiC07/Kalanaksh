@@ -30,6 +30,7 @@ const CSS = `
 .hf-sky{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(255,236,190,0) 0%,rgba(250,200,120,.30) 70%,rgba(244,170,90,.42) 100%)}
 
 .hf-art{position:absolute;inset:0;z-index:1;will-change:transform}
+.hf-scene:not(.hf-scene--ready) .hf-art,.hf-scene:not(.hf-scene--ready) .hf-stage{opacity:0}
 .hf-track{position:absolute;bottom:0;left:50%;display:flex;transform:translateX(-50.98%)}
 .hf-img{display:block;flex:none;max-width:none;height:calc(var(--hf-h)*1.25);width:auto;user-select:none;-webkit-user-drag:none}
 .hf-img--flip{transform:scaleX(-1)}
@@ -93,6 +94,7 @@ export function Footer() {
   });
   const [playing, setPlaying] = useState(false);
   const [combo, setCombo] = useState(0);
+  const [assetsReady, setAssetsReady] = useState({ background: false, woman: false, man: false });
 
   useEffect(() => {
     const scene = sceneRef.current;
@@ -486,7 +488,7 @@ export function Footer() {
         </defs>
       </svg>
 
-      <div className="hf-scene" ref={sceneRef}>
+      <div className={`hf-scene${assetsReady.background && assetsReady.woman && assetsReady.man ? ' hf-scene--ready' : ''}`} ref={sceneRef}>
         <div className="hf-sky" />
 
         <div className="hf-art" ref={artRef} aria-hidden="true">
@@ -498,6 +500,8 @@ export function Footer() {
                 srcSet={`${BASE}assets/footer-bg-640.webp 640w, ${BASE}assets/footer-bg-1280.webp 1280w, ${BASE}assets/footer-bg-1920.webp 1920w, ${BASE}assets/footer-bg.webp 2172w`}
                 sizes="(max-width: 640px) 390px, 525px"
                 loading="lazy"
+                onLoad={(event) => { void event.currentTarget.decode().catch(() => {}).then(() => setAssetsReady((prev) => prev.background ? prev : { ...prev, background: true })); }}
+                onError={() => setAssetsReady((prev) => ({ ...prev, background: true }))}
                 alt=""
                 width={2172}
                 height={724}
@@ -519,6 +523,8 @@ export function Footer() {
                 <img
                 src={`${BASE}assets/garba-woman-clean.png`}
                 loading="lazy"
+                onLoad={(event) => { void event.currentTarget.decode().catch(() => {}).then(() => setAssetsReady((prev) => ({ ...prev, woman: true }))); }}
+                onError={() => setAssetsReady((prev) => ({ ...prev, woman: true }))}
                 alt=""
                 width={527}
                 height={648}
@@ -536,6 +542,8 @@ export function Footer() {
                 <img
                 src={`${BASE}assets/garba-man-clean.png`}
                 loading="lazy"
+                onLoad={(event) => { void event.currentTarget.decode().catch(() => {}).then(() => setAssetsReady((prev) => ({ ...prev, man: true }))); }}
+                onError={() => setAssetsReady((prev) => ({ ...prev, man: true }))}
                 alt=""
                 width={413}
                 height={648}

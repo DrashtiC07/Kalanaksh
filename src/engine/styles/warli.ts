@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Pure geometric patterns inspired by Warli mud-wall painting (rice-paste on geru ochre).
  * Strictly geometric: triangles, circles, dot chains, diamond borders, sun/moon, trees, creepers.
@@ -78,7 +79,7 @@ function renderWarli(opts: Record<string, number | string | boolean>, palette: P
   return { tile: parts.join(''), size };
 }
 
-export const warliStyle: PatternStyle = {
+export const warliStyle: PatternStyle = secureStyle({
   id: 'warli',
   name: 'Warli',
   shortDesc: 'Inspired by Warli painting, a living tradition.',
@@ -100,4 +101,4 @@ export const warliStyle: PatternStyle = {
     { key: 'scale', label: 'Scale', type: 'range', defaultValue: 85, min: 60, max: 130, step: 5, unit: 'px' },
   ],
   render: renderWarli,
-};
+});

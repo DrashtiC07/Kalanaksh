@@ -213,7 +213,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
   const [options, setOptions] = useState<StyleOptions>(initialState.options);
   const [palette, setPalette] = useState<Palette>(initialState.palette);
   useEffect(() => {
-    const url = writeStudioState(window.location.href, style.id, options, palette);
+    const url = writeStudioState(window.location.href, style.id, options, palette, style);
     window.history.replaceState(window.history.state, '', url);
   }, [style.id, options, palette]);
   const [savedPalettes, setSavedPalettes] = useState<Palette[]>(() =>
@@ -400,7 +400,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
 
   const handleCopyLink = async () => {
     try {
-      await navigator.clipboard.writeText(writeStudioState(window.location.href, style.id, options, palette));
+      await navigator.clipboard.writeText(writeStudioState(window.location.href, style.id, options, palette, style));
       showToast('Link copied');
     } catch { showToast('Copy failed'); }
   };

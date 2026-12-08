@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /** Zardozi — raised metallic coil & sequin embroidery on satin/velvet. */
 import type { CraftInfo, Palette, PatternStyle } from '../types';
 import { r1 } from '../utils';
@@ -56,7 +57,7 @@ function renderZardozi(opts: Record<string, number | string | boolean>, palette:
   return { tile: parts.join(''), size };
 }
 
-export const zardoziStyle: PatternStyle = {
+export const zardoziStyle: PatternStyle = secureStyle({
   id: 'zardozi',
   name: 'Zardozi',
   shortDesc: 'Inspired by Metal thread embroidery, Surat.',
@@ -78,4 +79,4 @@ export const zardoziStyle: PatternStyle = {
     { key: 'scale', label: 'Scale', type: 'range', defaultValue: 85, min: 60, max: 130, step: 5, unit: 'px' },
   ],
   render: renderZardozi,
-};
+});

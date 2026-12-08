@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Mashru — warp-stripe woven textile from Patan & Ahmedabad, Gujarat.
  * A silk-cotton weave with vertical stripes and supplementary weft ikat-like
@@ -132,7 +133,7 @@ function renderMashru(opts: Record<string, number | string | boolean>, palette: 
   return { tile: parts.join(''), size };
 }
 
-export const mashruStyle: PatternStyle = {
+export const mashruStyle: PatternStyle = secureStyle({
   id: 'mashru',
   name: 'Mashru',
   shortDesc: 'Inspired by Warp-stripe silk-cotton weave from Patan & Ahmedabad.',
@@ -163,4 +164,4 @@ export const mashruStyle: PatternStyle = {
     },
   ],
   render: renderMashru,
-};
+});

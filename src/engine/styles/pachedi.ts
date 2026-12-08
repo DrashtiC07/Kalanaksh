@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Mata ni Pachedi — sacred narrative textile art from the banks of Sabarmati, Ahmedabad.
  * A 300-year-old GI-tagged craft created by the Vaghari community using bamboo kalam
@@ -140,7 +141,7 @@ function renderPachedi(
   return { tile: parts.join(''), size };
 }
 
-export const pachediStyle: PatternStyle = {
+export const pachediStyle: PatternStyle = secureStyle({
   id: 'pachedi',
   name: 'Mata ni Pachedi',
   shortDesc: 'Inspired by Sacred shrine narrative art with madder red & iron black from Ahmedabad.',
@@ -171,4 +172,4 @@ export const pachediStyle: PatternStyle = {
     },
   ],
   render: renderPachedi,
-};
+});

@@ -1,9 +1,9 @@
-# Taana Baana
+# Kalanaksh Studio
 
 > Free seamless SVG & CSS pattern engine inspired by Gujarat's textile crafts.
 
 ## Install
-npm i taana-baana
+npm i kalanaksh
 
 ## Pure Engine API (src/engine/index.ts)
 - Styles: bandhaniStyle, patolaStyle, ajrakhStyle, sodagariStyle, sujaniStyle

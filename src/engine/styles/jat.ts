@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Jat & Garasia Tribal Embroidery — lesser-documented yoke embroidery of Banni, Kutch.
  * Features dense geometric cross-stitch grids, pear-shaped mirror inlays, and rich bands.
@@ -92,7 +93,7 @@ function renderJat(
   return { tile: parts.join(''), size };
 }
 
-export const jatStyle: PatternStyle = {
+export const jatStyle: PatternStyle = secureStyle({
   id: 'jat',
   name: 'Jat Yoke',
   shortDesc: 'Inspired by Dense Banni cross-stitch yokes and pear-shaped mirror inlays.',
@@ -123,4 +124,4 @@ export const jatStyle: PatternStyle = {
     },
   ],
   render: renderJat,
-};
+});

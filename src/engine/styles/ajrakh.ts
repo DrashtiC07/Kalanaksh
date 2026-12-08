@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 import type { Palette, PatternRenderResult, PatternStyle, StyleOptions } from '../types';
 
 export type AjrakhMotif = 'star' | 'trefoil' | 'jaal' | 'floral';
@@ -103,7 +104,7 @@ function renderMotif(motif: AjrakhMotif, cx: number, cy: number, r: number, pale
   }
 }
 
-export const ajrakhStyle: PatternStyle = {
+export const ajrakhStyle: PatternStyle = secureStyle({
   id: 'ajrakh',
   name: 'Ajrakh',
   shortDesc: 'Inspired by Trefoil, star, jaal and borders in indigo, red and cream.',
@@ -191,4 +192,4 @@ export const ajrakhStyle: PatternStyle = {
       size,
     };
   },
-};
+});

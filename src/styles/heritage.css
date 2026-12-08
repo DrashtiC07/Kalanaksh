@@ -2061,6 +2061,18 @@ body { font-size: 16px; line-height: 1.5; }
 @media (min-width: 360px) and (max-width: 400px) { .site-nav .nav-tab { padding-inline: 6px; } }
 @media (max-width: 359px) { .site-brand__text { display: none; } }
 
+/* Keep the compact navigation on the same row on narrow phones. */
+@media (max-width: 640px) {
+  .site-header__inner { flex-wrap: nowrap; }
+  .site-header__inner .site-brand { flex: 0 1 auto; min-width: 0; }
+  .site-header__inner .site-nav { width: auto; min-width: 0; flex: 0 0 auto; justify-content: flex-end; }
+  .site-header__inner .site-brand__title { font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
+  .site-header__inner .site-nav .nav-tab { padding-inline: 7px; font-size: 12px; }
+  .studio-grid .studio-preview { position: static; }
+  .studio-preview .preview-meta > div, .live-tray__chips { -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+  .studio-grid .code-preview { white-space: pre; overflow-x: auto; overflow-wrap: normal; word-break: normal; -webkit-overflow-scrolling: touch; }
+}
+
 
 /* Keyboard and motion accessibility */
 :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,

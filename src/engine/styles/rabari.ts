@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Rabari — geometric embroidery of the Rabari community (Kutch & Saurashtra).
  * Characterised by rows of triangles, chevrons, and mirrored diamond petal clusters
@@ -138,7 +139,7 @@ function renderRabari(opts: Record<string, number | string | boolean>, palette: 
   return { tile: parts.join(''), size };
 }
 
-export const rabariStyle: PatternStyle = {
+export const rabariStyle: PatternStyle = secureStyle({
   id: 'rabari',
   name: 'Rabari',
   shortDesc: 'Inspired by Pastoral embroidery with chevrons, mirrors, and triangle rows.',
@@ -170,4 +171,4 @@ export const rabariStyle: PatternStyle = {
     },
   ],
   render: renderRabari,
-};
+});

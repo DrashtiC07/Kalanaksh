@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 import type { Palette, PatternRenderResult, PatternStyle, StyleOptions } from '../types';
 
 export type PatolaMotifFamily =
@@ -158,7 +159,7 @@ function renderFamilyCell(
   return shapes.join('');
 }
 
-export const patolaStyle: PatternStyle = {
+export const patolaStyle: PatternStyle = secureStyle({
   id: 'patola',
   name: 'Patola',
   shortDesc: 'Inspired by Diamond lattices: Chhabdi, Paan, Phulwadi, Ratan Chowk, Navratna.',
@@ -285,4 +286,4 @@ export const patolaStyle: PatternStyle = {
       size,
     };
   },
-};
+});

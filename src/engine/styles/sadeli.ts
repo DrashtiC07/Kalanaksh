@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /** Sadeli — Surat geometric wood & bone marquetry. */
 import type { CraftInfo, Palette, PatternStyle } from '../types';
 import { r1 } from '../utils';
@@ -48,7 +49,7 @@ function renderSadeli(opts: Record<string, number | string | boolean>, palette: 
   return { tile: parts.join(''), size };
 }
 
-export const sadeliStyle: PatternStyle = {
+export const sadeliStyle: PatternStyle = secureStyle({
   id: 'sadeli',
   name: 'Sadeli',
   shortDesc: 'Inspired by Surat marquetry.',
@@ -70,4 +71,4 @@ export const sadeliStyle: PatternStyle = {
     { key: 'scale', label: 'Scale', type: 'range', defaultValue: 80, min: 55, max: 130, step: 5, unit: 'px' },
   ],
   render: renderSadeli,
-};
+});

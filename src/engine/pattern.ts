@@ -25,10 +25,21 @@ export function renderPattern(style: PatternName | (string & {}) | PatternStyle,
     ? palettes.find((item) => item.name && paletteId(item.name) === options.palette)
     : options.palette;
   if (typeof options.palette === 'string' && !palette) throw new Error(`Unknown palette: ${options.palette}`);
-  if (options.scale !== undefined && (!Number.isFinite(options.scale) || options.scale <= 0)) {
+  const resolved = palette ?? palettes[0];
+  if (!resolved || [resolved.ground, resolved.main, resolved.accent, ...(resolved.extra === undefined ? [] : [resolved.extra])].some(color => typeof color !== 'string' || !/^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color))) throw new Error('Invalid palette color');
+  if (options.scale !== undefined && (!Number.isFinite(options.scale) || options.scale <= 0 || options.scale > 100)) {
     throw new Error('Scale must be a positive finite number');
   }
-  return selected.render({ ...getDefaultOptions(selected), ...options.params }, palette ?? palettes[0]);
+  const params = getDefaultOptions(selected);
+  for (const control of selected.controls) {
+    const value = options.params?.[control.key];
+    if (value === undefined) continue;
+    if (control.type === 'range' && typeof value === 'number' && Number.isFinite(value) && value >= control.min && value <= control.max) params[control.key] = value;
+    else if (control.type === 'select' && control.options.some(option => option.value === value)) params[control.key] = value;
+    else if (control.type === 'toggle' && typeof value === 'boolean') params[control.key] = value;
+    else throw new Error('Invalid pattern parameter');
+  }
+  return selected.render(params, resolved);
 }
 
 /** Return repeating background declarations, optionally including palette variables. */

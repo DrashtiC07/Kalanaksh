@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 import type { Palette, PatternRenderResult, PatternStyle, StyleOptions } from '../types';
 
 const TANGALIYA_PRESETS: Palette[] = [
@@ -35,7 +36,7 @@ function n(val: number): string {
   return Number(val.toFixed(2)).toString();
 }
 
-export const tangaliyaStyle: PatternStyle = {
+export const tangaliyaStyle: PatternStyle = secureStyle({
   id: 'tangaliya',
   name: 'Tangaliya',
   shortDesc: 'Inspired by Surendranagar woven dana dot-and-chevron geometry.',
@@ -137,4 +138,4 @@ export const tangaliyaStyle: PatternStyle = {
       size,
     };
   },
-};
+});

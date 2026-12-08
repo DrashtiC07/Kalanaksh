@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /** Sankheda — lathe-turned lacquered wood with tin-foil floral bands. */
 import type { CraftInfo, Palette, PatternStyle } from '../types';
 import { r1 } from '../utils';
@@ -42,7 +43,7 @@ function renderSankheda(opts: Record<string, number | string | boolean>, palette
   return { tile: parts.join(''), size };
 }
 
-export const sankhedaStyle: PatternStyle = {
+export const sankhedaStyle: PatternStyle = secureStyle({
   id: 'sankheda',
   name: 'Sankheda',
   shortDesc: 'Inspired by Lacquered wood, Sankheda.',
@@ -64,4 +65,4 @@ export const sankhedaStyle: PatternStyle = {
     { key: 'scale', label: 'Scale', type: 'range', defaultValue: 80, min: 60, max: 130, step: 5, unit: 'px' },
   ],
   render: renderSankheda,
-};
+});

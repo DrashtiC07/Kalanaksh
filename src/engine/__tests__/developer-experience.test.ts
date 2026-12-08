@@ -40,4 +40,18 @@ describe('developer experience', () => {
     const result = readStudioState(`?craft=${style.id}&params=%7B`, style);
     expect(result.palette).toEqual((style.lockedPalettes ?? style.presets)[0]);
   });
+  it('creates short preset links and preserves legacy shared links', () => {
+    const style = PATTERN_STYLES.find((item) => item.id === 'bandhani')!;
+    const preset = style.presets[0];
+    const defaults = Object.fromEntries(style.controls.map((control) => [control.key, control.defaultValue]));
+    const short = writeStudioState('https://example.test/studio/', style.id, defaults, preset, style);
+    expect(new URL(short).search).toBe('?craft=bandhani');
+    const old = new URLSearchParams({ craft: style.id, params: JSON.stringify(defaults), palette: JSON.stringify(preset) });
+    expect(readStudioState(`?${old}`, style)).toEqual(readStudioState(new URL(short).search, style));
+    const changed = { ...defaults, dotSize: 4 };
+    const link = writeStudioState('https://example.test/studio/', style.id, changed, style.presets[1], style);
+    expect(link).not.toContain('params=');
+    expect(readStudioState(new URL(link).search, style).options.dotSize).toBe(4);
+    expect(readStudioState(new URL(link).search, style).palette).toEqual(style.presets[1]);
+  });
 });

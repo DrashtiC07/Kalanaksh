@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Gujarat Batik — wax-resist dyed textiles from Mundra, Bhuj, and Vadodara.
  * Characterised by organic wax-crackle veins, concentric resist rings, and wave bands.
@@ -89,7 +90,7 @@ function renderBatik(
   return { tile: parts.join(''), size };
 }
 
-export const batikStyle: PatternStyle = {
+export const batikStyle: PatternStyle = secureStyle({
   id: 'batik',
   name: 'Batik',
   shortDesc: 'Inspired by Wax-resist rings, crackle veins, and fluid wave motifs.',
@@ -120,4 +121,4 @@ export const batikStyle: PatternStyle = {
     },
   ],
   render: renderBatik,
-};
+});

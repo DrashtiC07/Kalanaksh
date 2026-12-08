@@ -1,3 +1,4 @@
+import { secureStyle } from '../utils';
 /**
  * Khadi Handloom — hand-spun and hand-woven cotton textures of Gujarat.
  * Features basketweave slubs, subtle herringbone twills, and natural undyed checks.
@@ -76,7 +77,7 @@ function renderKhadi(
   return { tile: parts.join(''), size };
 }
 
-export const khadiStyle: PatternStyle = {
+export const khadiStyle: PatternStyle = secureStyle({
   id: 'khadi',
   name: 'Khadi Loom',
   shortDesc: 'Inspired by Hand-spun basketweave, herringbone, and natural slub textures.',
@@ -107,4 +108,4 @@ export const khadiStyle: PatternStyle = {
     },
   ],
   render: renderKhadi,
-};
+});
