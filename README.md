@@ -136,3 +136,7 @@ npm run dev
 ## License
 
 MIT — see [LICENSE](./LICENSE).
+
+## Notes
+
+Code is MIT licensed. The footer illustrations on the demo site are not part of the library and are provided as-is.
