@@ -8,4 +8,4 @@
   $: css = patternCss(craft, { palette, scale, params });
 </script>
 
-<div {...$$restProps} style={`${css} ${$$restProps.style ?? ''}`}><slot /></div>
+<div aria-hidden="true" {...$$restProps} style={`${css} ${$$restProps.style ?? ''}`}><slot /></div>

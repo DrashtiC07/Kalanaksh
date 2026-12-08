@@ -40,7 +40,7 @@ export function Header({
         >
           <Logo size={30} />
           <div className="site-brand__text">
-            <span className="site-brand__title">Kalanaksh Studio</span>
+            <span className="site-brand__title">Kalanaksh<span className="site-brand__suffix"> Studio</span></span>
             <span className="site-brand__sub">Gujarat Textile Studio</span>
           </div>
         </button>

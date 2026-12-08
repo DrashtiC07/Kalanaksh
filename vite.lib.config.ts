@@ -22,7 +22,7 @@ export default defineConfig({
     lib: {
       entry: Object.fromEntries([
         ['index', 'index.ts'], ['react', 'react.tsx'], ['vue', 'vue.ts'],
-        ['css', 'css.ts'], ['svg', 'svg.ts'], ['pattern', 'pattern.ts'], ['tailwind', 'tailwind.ts'],
+        ['css', 'css.ts'], ['svg', 'svg.ts'], ['pattern', 'pattern.ts'], ['tailwind', 'tailwind.ts'], ['crafts', 'crafts.ts'],
         ...readdirSync(resolve(import.meta.dirname, 'src/engine/styles')).filter((name) => name.endsWith('.ts')).map((name) => [`styles/${name.slice(0, -3)}`, `styles/${name}`]),
       ].map(([name, file]) => [name, resolve(import.meta.dirname, 'src/engine', file)])),
       name: 'Kalanaksh',

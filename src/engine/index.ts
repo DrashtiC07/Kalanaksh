@@ -26,7 +26,7 @@ import type { PatternStyle } from './types';
 
 export * from './types';
 export * from './export';
-export { paletteId, renderPattern, patternCss, patternSvg } from './pattern';
+export { paletteId, renderPattern, patternCss, patternSvg, fromBrand } from './pattern';
 export type { PatternOptions } from './pattern';
 export { getDefaultOptions } from './utils';
 export {

@@ -59,6 +59,11 @@
       "types": "./dist-lib/types/tailwind.d.ts",
       "import": "./dist-lib/tailwind.js",
       "default": "./dist-lib/tailwind.js"
+    },
+    "./crafts": {
+      "types": "./dist-lib/types/crafts.d.ts",
+      "import": "./dist-lib/crafts.js",
+      "default": "./dist-lib/crafts.js"
     }
   },
   "files": [
@@ -69,7 +74,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "build:lib": "vite build --config vite.lib.config.ts && tsc --ignoreConfig --declaration --emitDeclarationOnly --outDir dist-lib/types --rootDir src/engine --target es2022 --module esnext --moduleResolution bundler --jsx react-jsx --skipLibCheck src/engine/index.ts src/engine/react.tsx src/engine/vue.ts src/engine/css.ts src/engine/svg.ts src/engine/tailwind.ts && node scripts/fix-declaration-imports.mjs",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc --ignoreConfig --declaration --emitDeclarationOnly --outDir dist-lib/types --rootDir src/engine --target es2022 --module esnext --moduleResolution bundler --jsx react-jsx --skipLibCheck src/engine/index.ts src/engine/react.tsx src/engine/vue.ts src/engine/css.ts src/engine/svg.ts src/engine/tailwind.ts src/engine/crafts.ts && node scripts/fix-declaration-imports.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

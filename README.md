@@ -18,6 +18,16 @@ document.querySelector('.hero').style.cssText = css;
 
 Deployment metadata uses the URL in `site.config.json`; set `VITE_SITE_URL` to override it when building.
 
+For theme colors, `patternSvg('bandhani', { palette: 'css-vars' })` returns SVG markup intended to be inserted inline. Set `--kalanaksh-ground`, `--kalanaksh-main`, and `--kalanaksh-accent` on its container; preset colors are the fallbacks. SVG inside a data URI cannot inherit page variables, so `patternCss` continues to use fixed colors.
+
+`fromBrand('#8d293b')` derives a high-contrast palette. `import { crafts } from 'kalanaksh/crafts'` loads craft metadata without generators.
+
+| Built file | gzip size | Note |
+| --- | ---: | --- |
+| Root entry | 0.73 kB | Entry file only; shared chunks excluded |
+| Individual styles | 1.10–2.23 kB | Per file; shared chunks excluded |
+| Craft metadata | 1.68 kB | No generators |
+
 ## Recipes
 
 Use `patternCss('ajrakh', { palette: 'kutch-indigo-madder', variables: true })` on a hero, or apply the result to a card element. Increase `scale` for a wallpaper repeat; swap palette IDs for dark mode. Palette variables include `--kalanaksh-ground`, `--kalanaksh-main`, and `--kalanaksh-accent`.
@@ -28,6 +38,10 @@ For Tailwind CSS v3, add the plugin to `tailwind.config.js`:
 import kalanaksh from 'kalanaksh/tailwind';
 export default { content: ['./src/**/*.{html,js,jsx,ts,tsx}'], plugins: [kalanaksh] };
 ```
+
+For Tailwind CSS v4, add `@plugin "kalanaksh/tailwind";` to your CSS. For a card or wallpaper, apply `patternCss('ajrakh')` to the element's inline style; use `scale` to adjust the repeat.
+
+Framework adapters: `import { Pattern } from 'kalanaksh/react'` or `'kalanaksh/vue'`; Svelte uses `import Pattern from 'kalanaksh/svelte'`. Render with `craft="bandhani"`.
 
 Use `class="bg-kalanaksh-bandhani"` on an element with dimensions. Generated utility classes use each pattern's default palette.
 

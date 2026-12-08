@@ -16,5 +16,5 @@ export function Pattern({ craft, style, palette, scale, params, ...attributes }:
       backgroundRepeat: 'repeat',
     };
   }, [craft, palette, scale, params]);
-  return <div {...attributes} style={{ ...background, ...style }} />;
+  return <div aria-hidden="true" {...attributes} style={{ ...background, ...style }} />;
 }

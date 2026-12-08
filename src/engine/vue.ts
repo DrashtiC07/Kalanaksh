@@ -11,6 +11,6 @@ export const Pattern = defineComponent({
     params: Object as PropType<StyleOptions>,
   },
   setup(props) {
-    return () => h('div', { style: patternCss(props.craft, { palette: props.palette, scale: props.scale, params: props.params } as PatternOptions) });
+    return () => h('div', { 'aria-hidden': 'true', style: patternCss(props.craft, { palette: props.palette, scale: props.scale, params: props.params } as PatternOptions) });
   },
 });
