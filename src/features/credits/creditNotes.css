@@ -1,0 +1,43 @@
+.credits-colophon {
+  display:grid; grid-template-columns:1.1fr 1fr; gap:8%;
+  border-top:1px solid var(--border-strong); padding-block:clamp(36px,5vw,72px);
+  color:var(--ink-secondary); font-size:15px; line-height:1.65;
+}
+.credits-colophon section { min-width:0; }
+.credits-colophon h2 { color:var(--ink-primary); margin:0 0 16px; font:400 clamp(30px,3vw,43px)/1.12 var(--font-serif); letter-spacing:-.04em; }
+.credits-colophon p { font:inherit; margin:0; color:inherit; }
+.credits-colophon dl { margin:24px 0 0; }
+.credits-colophon dt { margin-top:18px; color:var(--ink-primary); font-size:12px; text-transform:uppercase; letter-spacing:.11em; font-weight:600; }
+.credits-colophon dd { margin:4px 0 0; }
+.badge-sample { position:relative; isolation:isolate; display:grid; place-items:center; margin:22px 0 16px; min-height:104px; border-radius:10px; overflow:hidden; background:#f6f1e6; }
+.badge-sample[data-tone=dark] { background:#202420; }
+.badge-sample .badge-weave { position:absolute; inset:0; width:100%; height:100%; opacity:.13; z-index:-1; }
+.badge-sample[data-tone=dark] .badge-weave { opacity:.38; }
+.badge-sample img { width:min(220px,85%); height:auto; box-shadow:0 3px 10px #291d1426; border-radius:7px; }
+.badge-tools { float:right; margin:5px 0 5px 8px; }
+.badge-copy,.credits-colophon summary { font:600 13px var(--font-sans); cursor:pointer; }
+.badge-copy {
+  position:relative; display:flex; align-items:center; justify-content:center; gap:6px;
+  background:var(--ink-primary); color:var(--bg-elevated); border:0; border-radius:18px;
+  height:34px; width:112px; padding:0;
+}
+.badge-copy::after { content:''; position:absolute; inset:-5px 0; }
+.badge-copy:hover { background:var(--accent); }
+.credits-colophon summary { line-height:44px; width:fit-content; color:var(--ink-secondary); }
+.credits-colophon pre { margin:0; padding:14px; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg-page); }
+.credits-colophon code { display:block; font-size:13px; white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; }
+.credits-colophon :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:800px) {
+  .credits-colophon { grid-template-columns:1fr; gap:30px; }
+  .credits-colophon section+section { border-top:1px solid var(--border-strong); padding-top:30px; }
+}
+.badge-announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+.registry-note { margin-top:14px; padding:12px 16px; background:var(--bg-page); border-left:3px solid var(--accent); color:var(--ink-secondary); font-size:14px; line-height:1.55; }
+.registry-note strong, .registry-links strong { display:block; color:var(--ink-primary); font-weight:600; }
+.craft-dialog .registry-links { list-style:none; margin:10px 0 0; padding:0; border-top:1px solid var(--border-strong); }
+.registry-links li { margin:0; border-bottom:1px solid var(--border-strong); }
+.registry-links a { display:flex; align-items:center; gap:16px; justify-content:space-between; padding:13px 2px; font-size:14px; text-decoration:none; color:var(--ink-secondary); }
+.registry-links svg { flex:none; color:var(--accent); }
+.registry-links a:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:3px; }
+.registry-links a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }

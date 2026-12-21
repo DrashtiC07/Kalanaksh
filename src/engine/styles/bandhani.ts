@@ -129,16 +129,14 @@ export const bandhaniStyle: PatternStyle = secureStyle({
     craftName: 'Bandhani (Tie-and-Dye)',
     region: 'Jamnagar & Kutch, Gujarat',
     community: 'Khatri community',
-    giStatus: 'unknown',
+    giStatus: 'yes',
+    giNote: 'Jamnagari Bandhani and Kutch Bandhani of Gujarat',
 
     howMade:
       'Cloth is pinched and tied tightly into tiny knots before dyeing, so the bound spots resist the dye and reveal dot clusters when untied.',
     sources: [
-      {
-        label: 'GI Registry of India (TODO: verify exact certificate URL)',
-        url: 'https://ipindia.gov.in/',
-        todo: true,
-      },
+      { label: 'Jamnagari Bandhani · Application 221 · Certificate 273', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/221' },
+      { label: 'Kutch Bandhani of Gujarat · Application 756 · Certificate 576', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/756' },
     ],
   },
   controls: [

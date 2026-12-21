@@ -16,7 +16,7 @@ const craft: CraftInfo = {
     'giving every square inch a breathable, tactile warp-and-weft rhythm.',
   giStatus: 'unknown',
   sources: [
-    { label: 'Gujarat Textile Encyclopedia', url: 'https://www.perniaspopupshop.com/encyclopedia/gujarat' },
+    { label: 'Khadi Utsav at Sabarmati, Ahmedabad', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1854871' },
   ],
 };
 

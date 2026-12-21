@@ -15,10 +15,11 @@ const craft: CraftInfo = {
   howMade:
     'Artisans count warp and weft threads from the back of fine cotton cloth using a surface satin stitch, ' +
     'building symmetrical triangles and diamonds purely by geometry without any drawn pattern.',
-  giStatus: 'unknown',
+  giStatus: 'yes',
+  giNote: 'Gujarat Suf Embroidery',
 
   sources: [
-    { label: 'Gujarat Handicrafts', url: 'https://gujaratindia.gov.in/Home/Handicrafts' },
+    { label: 'Gujarat Suf Embroidery · Application 997 · Certificate 620', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/997' },
   ],
 };
 

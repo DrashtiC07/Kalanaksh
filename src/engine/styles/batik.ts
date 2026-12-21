@@ -15,8 +15,9 @@ const craft: CraftInfo = {
     'Molten beeswax and paraffin are applied by brush or block onto cotton; ' +
     'when dipped in cold dye baths, fine cracks in the wax allow dye to seep in as delicate veins.',
   giStatus: 'unknown',
+  giNote: 'Application stage · New Application',
   sources: [
-    { label: 'Gujarat Textile Encyclopedia', url: 'https://www.perniaspopupshop.com/encyclopedia/gujarat' },
+    { label: 'Kutch Batik · Application 2212', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/2212' },
   ],
 };
 

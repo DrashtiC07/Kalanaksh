@@ -15,9 +15,9 @@ const craft: CraftInfo = {
     'Fine silver or copper wires plated with gold are twisted around silk core threads (kasab) ' +
     'and woven or couched into brocade medallions, floral creepers, and bridal borders.',
   giStatus: 'yes',
-  giNote: 'Surat Zari Craft GI Registered',
+  giNote: 'Surat Zari Craft',
   sources: [
-    { label: 'Gujarat Textile Encyclopedia', url: 'https://www.perniaspopupshop.com/encyclopedia/gujarat' },
+    { label: 'Surat Zari Craft · Application 171 · Certificate 141', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/171' },
   ],
 };
 

@@ -9,7 +9,10 @@ const craft: CraftInfo = {
   community: 'Surat inlay artisans',
   howMade: 'Bundled rods of ebony, rosewood, bone, and tin sliced into geometric tiles.',
   giStatus: 'yes',
-  sources: [{ label: 'Gujarat Tourism', url: 'https://www.gujarattourism.com/' }],
+  giNote: 'Surat Sadeli Craft',
+  sources: [
+    { label: 'Surat Sadeli Craft · Application 1064 · Certificate 629', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1064' },
+  ],
 };
 
 const presets: Palette[] = [

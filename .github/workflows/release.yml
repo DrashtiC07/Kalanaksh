@@ -1,9 +1,8 @@
 name: Release draft
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
@@ -11,6 +10,7 @@ jobs:
   publish:
     if: ${{ false }} # Enable after configuring npm trusted publishing and reviewing this workflow.
     runs-on: ubuntu-latest
+    environment: npm-release
     permissions:
       contents: read
       id-token: write

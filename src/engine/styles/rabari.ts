@@ -12,14 +12,17 @@ export type RabariMotif = 'chevron' | 'diamond' | 'triangle-row' | 'petal';
 const craft: CraftInfo = {
   craftName: 'Rabari Embroidery',
   region: 'Kutch & Saurashtra, Gujarat',
-  community: 'Rabari (pastoral) community — TODO(verify)',
+  community: 'Rabari pastoral communities',
   howMade:
     'Chain stitch and satin stitch worked with wool or silk threads on cotton or camel-cloth. ' +
     'Mirror (abhla) discs are couched onto geometric clusters. ' +
     'Each clan uses distinct motif arrangements.',
   giStatus: 'unknown',
+  giNote: 'Application stage · Examination',
 
-  sources: [],
+  sources: [
+    { label: 'Rabari Embroidery of Kuchchh · Application 1231', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1231' },
+  ],
 };
 
 const presets: Palette[] = [

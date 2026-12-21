@@ -15,9 +15,10 @@ const craft: CraftInfo = {
   howMade:
     'Opaque white and coloured glass beads are strung on cotton thread using a single needle, ' +
     'locking each bead at an angle so geometric bands and diamonds hold crisp structural tension.',
-  giStatus: 'unknown',
+  giStatus: 'yes',
+  giNote: 'Saurashtra Moti Bharatkam (Bead Work) of Gujarat',
   sources: [
-    { label: 'Gujarat Handicrafts', url: 'https://gujaratindia.gov.in/Home/Handicrafts' },
+    { label: 'Saurashtra Moti Bharatkam (Bead Work) of Gujarat · Application 1280', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1280' },
   ],
 };
 

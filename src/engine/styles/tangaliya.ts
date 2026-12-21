@@ -44,16 +44,13 @@ export const tangaliyaStyle: PatternStyle = secureStyle({
     craftName: 'Tangaliya Shawl Weaving',
     region: 'Surendranagar, Gujarat',
     community: 'Dangasia weaving community',
-    giStatus: 'unknown',
+    giStatus: 'yes',
+    giNote: 'Tangaliya Shawl',
 
     howMade:
       'Extra coloured weft threads are twisted by hand around warp yarns during weaving to create raised bead-like dots (dana) on both sides.',
     sources: [
-      {
-        label: 'GI Registry of India (TODO: verify Tangaliya GI certificate URL)',
-        url: 'https://ipindia.gov.in/',
-        todo: true,
-      },
+      { label: 'Tangaliya Shawl · Application 127 · Certificate 111', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/127' },
     ],
   },
   controls: [

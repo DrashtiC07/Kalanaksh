@@ -13,14 +13,17 @@ export type RoganMotif = 'rosette' | 'trellis' | 'tree-petal' | 'border-arch';
 const craft: CraftInfo = {
   craftName: 'Rogan Painting',
   region: 'Nirona (Kutch), Gujarat',
-  community: 'Khatri artisan families — GI Tagged',
+  community: 'Khatri artisan families',
   howMade:
     'Boiled castor oil residue (rogan) is mixed with mineral pigments. ' +
     'Artisans trail thread-like paste onto dark cotton using a 6-inch metal rod, ' +
     'then fold the fabric in half to mirror the design symmetrically.',
-  giStatus: 'unknown',
+  giStatus: 'yes',
+  giNote: 'Kutch Rogan Craft',
 
-  sources: [],
+  sources: [
+    { label: 'Kutch Rogan Craft · Application 718 · Certificate 566', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/718' },
+  ],
 };
 
 const presets: Palette[] = [

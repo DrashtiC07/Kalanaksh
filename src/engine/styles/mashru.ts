@@ -13,14 +13,17 @@ export type MashruVariant = 'stripe' | 'ikat-stripe' | 'panel';
 const craft: CraftInfo = {
   craftName: 'Mashru Weave',
   region: 'Patan & Ahmedabad, Gujarat',
-  community: 'Muslim weaver communities (Momna, Khatri) — TODO(verify)',
+  community: 'Mashru weavers of Patan and Ahmedabad',
   howMade:
     'A warp-faced satin weave with silk warp and cotton weft. ' +
     'The silk surface shows rich colour stripes while the cotton weft lies against the skin. ' +
     'Patan centres are known for the finest examples; Ahmedabad for wider panels.',
-  giStatus: 'unknown',
+  giStatus: 'yes',
+  giNote: 'Patan Mashru Saree & Fabrics',
 
-  sources: [],
+  sources: [
+    { label: 'Patan Mashru Saree & Fabrics · Application 1266', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1266' },
+  ],
 };
 
 const presets: Palette[] = [

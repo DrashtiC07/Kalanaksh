@@ -1,0 +1,17 @@
+.stamp-tray {display:flex;gap:20px}
+.stamp-tray button {background:none;color:var(--ink-secondary);border:0;cursor:pointer;font:inherit;min-height:44px;padding:4px}
+.stamp-tray button[aria-pressed=true] {color:var(--ink-primary);font-weight:600}
+.stamp-tray {margin:20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px;width:min(100%,330px)}
+.stamp-tray button {font-size:13px}
+.stamp-tray img {display:block;width:60px;margin:0 auto 10px;filter:drop-shadow(1px 2px 3px #24191029)}
+.stamp-tray [aria-pressed=true] img {outline:1px solid var(--accent);outline-offset:4px}
+.stamp-album figure {margin:0;min-width:0;text-align:center}
+.stamp-plate {display:grid;place-items:center;position:relative;isolation:isolate;aspect-ratio:1.08;background:#e8dcc3;box-shadow:0 10px 24px #321c0c1a}
+.stamp-plate .stamp-lining {position:absolute;inset:0;z-index:-1;width:100%;height:100%;border-radius:0}
+.stamp-plate::before {content:"";position:absolute;inset:7%;background:linear-gradient(125deg,#fff9ea,#e9dabb);outline:1px solid #a48355;outline-offset:-8px;box-shadow:2px 4px 9px #24160844}
+.stamp-plate img {width:55%;transform:rotate(-5deg);filter:drop-shadow(3px 6px 4px #492a1855)}
+.stamp-album figcaption {margin-top:20px;color:var(--ink-secondary);font-size:14px}
+@media(max-width:820px){.stamp-tray {justify-content:center}.stamp-album figure{width:min(100%,390px);margin:auto}.stamp-album .letters-copy{display:contents}.stamp-album .stamp-plate{margin-top:20px}.stamp-album figure{order:1}.stamp-album .stamp-tray{order:2}.stamp-album .letters-start{order:3}}
+.stamp-album figcaption small{display:block;margin-top:6px;text-transform:capitalize;letter-spacing:.04em}.stamp-plate .stamp-lining{transform:none;rotate:none}.stamp-tray button{font-size:12px;padding-inline:0}
+
+.stamp-album .letters-start {width:fit-content;min-height:44px;height:44px;padding-inline:20px;font-size:14px;justify-self:center}

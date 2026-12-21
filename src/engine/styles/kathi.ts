@@ -11,14 +11,16 @@ export type KathiLayout = 'zigzag' | 'stepped-square' | 'pinwheel';
 const craft: CraftInfo = {
   craftName: 'Kathi Embroidery',
   region: 'Saurashtra (Bhavnagar & Junagadh), Gujarat',
-  community: 'Kathi Darbar community — TODO(verify)',
+  community: 'Embroidery artisans of Saurashtra',
   howMade:
     'Bold satin-stitch squares and stepped outlines stitched in silk on a cotton base. ' +
     'Large, graphic geometry distinguishes it from finer Kutch embroidery. ' +
     'Traditionally used on horse accessories and domestic textiles.',
   giStatus: 'unknown',
 
-  sources: [],
+  sources: [
+    { label: 'Related technique · Kathi appliqué · PDF, p. 253', url: 'https://ignca.gov.in/PDF_data/Report_Mapping_Indian_Textiles.pdf#page=253' },
+  ],
 };
 
 const presets: Palette[] = [

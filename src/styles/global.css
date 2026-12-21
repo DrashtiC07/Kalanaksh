@@ -206,6 +206,8 @@ a {
   transition: transform calc(0.2s * var(--motion-scale)) var(--ease-apple), background-color calc(0.15s * var(--motion-scale)) ease, box-shadow calc(0.2s * var(--motion-scale)) ease;
 }
 
+[data-theme='dark'] ::placeholder { color: var(--ink-secondary); opacity: 1; }
+
 .btn:hover:not(:disabled) {
   background-color: var(--bg-surface);
 }
@@ -266,7 +268,7 @@ a {
 }
 
 [data-theme='dark'] .btn--copy,
-[data-theme='dark'] .btn--copy:hover:not(:disabled) {
+[data-theme='dark'] .btn--copy:where(:hover:not(:disabled)) {
   background-color: var(--accent);
   border-color: var(--accent);
   color: var(--ink-on-accent);

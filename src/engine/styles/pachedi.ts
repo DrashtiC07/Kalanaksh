@@ -12,14 +12,17 @@ export type PachediMotif = 'shrine-canopy' | 'sacred-jaal' | 'border-frieze';
 const craft: CraftInfo = {
   craftName: 'Mata ni Pachedi',
   region: 'Ahmedabad (Sabarmati banks), Gujarat',
-  community: 'Vaghari community artisans — GI Tagged',
+  community: 'Vaghari community artisans',
   howMade:
     'Cotton is treated with harda (myrobalan) and drawn with bamboo kalam or carved blocks. ' +
     'Lines are mordanted with iron rust and tamarind seed paste, boiled in madder root (majith) ' +
     'in large copper cauldrons on the riverbanks to reveal deep sacred reds and blacks.',
-  giStatus: 'unknown',
+  giStatus: 'yes',
+  giNote: 'Mata ni Pachedi',
 
-  sources: [],
+  sources: [
+    { label: 'Mata ni Pachedi · Application 694 · Certificate 455', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/694' },
+  ],
 };
 
 const presets: Palette[] = [

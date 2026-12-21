@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { tileToDataUri } from '../engine/export';
 import { getDefaultOptions } from '../engine/utils';
-import { loadCraft } from './craftCatalog';
+import { loadCraft } from '../shared/craftCatalog';
 
 interface PatternThumbnailProps {
   id: string;

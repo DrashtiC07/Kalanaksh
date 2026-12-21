@@ -45,16 +45,13 @@ export const lippanStyle: PatternStyle = secureStyle({
   craft: {
     craftName: 'Lippan Kaam (Mud & Mirror Work)',
     region: 'Kutch, Gujarat',
-    community: 'Rabari & Mutva communities (TODO: verify exact artisan groups)',
+    community: 'Mud and mirror work artisans of Kutch',
     giStatus: 'unknown',
+    giNote: 'Application stage · Pre Examination',
     howMade:
       'Local clay and camel dung paste is sculpted into raised geometric ridges on walls and inlaid with small cut mirrors (abhla).',
     sources: [
-      {
-        label: 'Craft Archive (TODO: verify Kutch Lippan source URL)',
-        url: 'https://ipindia.gov.in/',
-        todo: true,
-      },
+      { label: 'Kutch Lippan (Mud Mirror) Craft of Gujarat · Application 1768', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1768' },
     ],
   },
   controls: [

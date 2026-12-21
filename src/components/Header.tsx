@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
 
 export type Theme = 'light' | 'dark';
-export type View = 'home' | 'studio' | 'credits';
+export type View = 'home' | 'studio' | 'letters' | 'credits';
 
 interface HeaderProps {
   theme: Theme;
   onToggleTheme: () => void;
   activeView: View;
   onSelectView: (view: View) => void;
+  onPrefetch?: (view: View) => void;
 }
 
 export function Header({
@@ -16,6 +17,7 @@ export function Header({
   onToggleTheme,
   activeView,
   onSelectView,
+  onPrefetch,
 }: HeaderProps) {
   const [themeHidden, setThemeHidden] = useState(false);
   useEffect(() => {
@@ -59,14 +61,23 @@ export function Header({
               type="button"
               className={`nav-tab ${activeView === 'studio' ? 'nav-tab--active' : ''}`}
               onClick={() => onSelectView('studio')}
+              onMouseEnter={() => onPrefetch?.('studio')} onFocus={() => onPrefetch?.('studio')} onTouchStart={() => onPrefetch?.('studio')}
               aria-current={activeView === 'studio' ? 'page' : undefined}
             >
               Studio
             </button>
             <button
               type="button"
-              className={`nav-tab ${activeView === 'credits' ? 'nav-tab--active' : ''}`}
+              className={`nav-tab ${activeView === 'letters' ? 'nav-tab--active' : ''}`}
+              onClick={() => onSelectView('letters')}
+              onMouseEnter={() => onPrefetch?.('letters')} onFocus={() => onPrefetch?.('letters')} onTouchStart={() => onPrefetch?.('letters')}
+              aria-current={activeView === 'letters' ? 'page' : undefined}
+            >
+              Post
+            </button>
+            <button type="button" className={`nav-tab ${activeView === 'credits' ? 'nav-tab--active' : ''}`}
               onClick={() => onSelectView('credits')}
+              onMouseEnter={() => onPrefetch?.('credits')} onFocus={() => onPrefetch?.('credits')} onTouchStart={() => onPrefetch?.('credits')}
               aria-current={activeView === 'credits' ? 'page' : undefined}
             >
               Credits

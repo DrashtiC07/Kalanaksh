@@ -11,7 +11,9 @@ const craft: CraftInfo = {
   community: 'Zardozi & Kasab artisans',
   howMade: 'Salma coils, badla ribbons, and sitara sequins couched onto rich velvet.',
   giStatus: 'unknown',
-  sources: [{ label: 'Development Commissioner (Handicrafts)', url: 'https://handicrafts.nic.in/' }],
+  sources: [
+    { label: 'Zardozi technique · PDF, p. 246', url: 'https://ignca.gov.in/PDF_data/Report_Mapping_Indian_Textiles.pdf#page=246' },
+  ],
 };
 
 const presets: Palette[] = [

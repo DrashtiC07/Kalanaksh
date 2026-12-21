@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="28" viewBox="0 0 176 28" role="img" aria-label="Patterns by Kalanaksh">
+  <rect x=".5" y=".5" width="175" height="27" rx="6" fill="#20221f" stroke="#ab9061"/>
+  <g transform="translate(15 14)">
+    <g id="petals">
+      <ellipse cy="-6.3" rx="1.85" ry="3.5" fill="#ec7281"/>
+      <ellipse cx="6.3" rx="3.5" ry="1.85" fill="#76b5ae"/>
+      <g transform="rotate(45)" fill="#edb44c">
+        <ellipse cy="-6.3" rx="1.65" ry="3"/>
+        <ellipse cx="6.3" rx="3" ry="1.65"/>
+      </g>
+    </g>
+    <use href="#petals" transform="rotate(180)"/>
+    <path d="M0-4.7 4.7 0 0 4.7-4.7 0Z" fill="#172136" stroke="#fff6df" stroke-width=".6"/>
+    <circle r="1.6" fill="#fff6df"/><circle r=".85" fill="#c9425b"/>
+  </g>
+  <path d="M30 6v16" stroke="#ab9061" stroke-width=".75"/>
+  <text x="37" y="18" textLength="52" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" font-size="10.5" fill="#e1d7c5">Patterns by</text>
+  <text x="94" y="18.5" textLength="69" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" font-size="13" font-weight="bold" letter-spacing="-.35" fill="#fff7e6">Kalanaksh</text>
+</svg>

@@ -1,9 +1,9 @@
 import site from '../site.config.json';
 
-export type PageName = 'home' | 'studio' | 'credits';
+export type PageName = 'home' | 'studio' | 'letters' | 'credits';
 export const siteUrl = (import.meta.env.VITE_SITE_URL || site.baseUrl).replace(/\/?$/, '/');
 export function pageMetadata(page: PageName) {
-  const title = `${page === 'home' ? 'Archive' : page === 'studio' ? 'Studio' : 'Credits'} \u00b7 Kalanaksh Studio`;
+  const title = site.titles[page];
   return { title, description: site.descriptions[page], url: new URL(page === 'home' ? '' : `${page}/`, siteUrl).href };
 }
 
@@ -20,5 +20,5 @@ export function updatePageMetadata(page: PageName) {
   set('meta[name="twitter:description"]', data.description);
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', data.url);
   const structured = document.querySelector<HTMLScriptElement>('#site-structured-data');
-  if (structured) structured.textContent = page === 'home' ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Kalanaksh Studio', description: data.description, url: data.url, license: 'https://spdx.org/licenses/MIT.html' }) : '';
+  if (structured) structured.textContent = page === 'home' ? JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', name: 'Kalanaksh Studio', description: data.description, url: data.url }, { '@type': 'SoftwareSourceCode', name: 'Kalanaksh', description: data.description, programmingLanguage: 'TypeScript', license: 'https://spdx.org/licenses/MIT.html', codeRepository: 'https://github.com/DrashtiC07/Kalanaksh' }] }) : page === 'credits' ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Archive', item: siteUrl }, { '@type': 'ListItem', position: 2, name: 'Credits', item: data.url }] }) : '';
 }

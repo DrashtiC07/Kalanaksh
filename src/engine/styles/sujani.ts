@@ -45,17 +45,14 @@ export const sujaniStyle: PatternStyle = secureStyle({
   craft: {
     craftName: 'Bharuch Sujani Weaving',
     region: 'Bharuch, Gujarat',
-    community: 'Local women weavers (TODO: verify guild/community details)',
-    giStatus: 'unknown',
+    community: 'Sujani weavers of Bharuch',
+    giStatus: 'yes',
+    giNote: 'Bharuch Sujani Weaving',
 
     howMade:
       'Two layers of cotton cloth are woven together with spacers to form cotton-stuffed pockets, finished with geometric hand-stitched threads.',
     sources: [
-      {
-        label: 'GI Registry of India (GI 2024 — TODO: verify exact certificate URL)',
-        url: 'https://ipindia.gov.in/',
-        todo: true,
-      },
+      { label: 'Bharuch Sujani Weaving · Application 1090 · Certificate 632', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1090' },
     ],
   },
   controls: [

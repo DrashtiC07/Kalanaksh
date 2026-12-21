@@ -11,8 +11,11 @@ const craft: CraftInfo = {
   community: 'Vankar weavers',
   howMade: 'Extra-weft geometric motifs inlaid by hand on pit looms.',
   giStatus: 'unknown',
+  giNote: 'The registration covers Kachchh Shawls. Broader Bhujodi weaving remains unverified.',
 
-  sources: [{ label: 'Dastkari Haat Samiti', url: 'https://dastkarihaat.org/' }],
+  sources: [
+    { label: 'Kachchh Shawls · Application 174 · Certificate 157', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/174' },
+  ],
 };
 
 const presets: Palette[] = [

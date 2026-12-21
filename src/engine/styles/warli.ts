@@ -15,8 +15,10 @@ const craft: CraftInfo = {
   community: 'Warli community',
   howMade: 'Geometry inspired by Warli painting, a living tradition.',
   giStatus: 'yes',
-  giNote: 'Warli Painting GI',
-  sources: [{ label: 'Dastkari Haat Samiti', url: 'https://dastkarihaat.org/' }],
+  giNote: 'Warli Painting',
+  sources: [
+    { label: 'Warli Painting · Application 239 · Certificate 208', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/239' },
+  ],
 };
 
 const presets: Palette[] = [

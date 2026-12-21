@@ -1,17 +1,21 @@
 import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Footer } from './components/Footer';
 import { Header, type Theme, type View } from './components/Header';
-import { HomeView } from './components/HomeView';
-import { craftCollection, loadCraft } from './components/craftCatalog';
+import { HomeView } from './features/archive/HomeView';
+import { craftCollection, loadCraft } from './shared/craftCatalog';
 import { updatePageMetadata } from './siteMetadata';
+import { LoadingIndicator } from './components/LoadingIndicator';
 
-const loadStudio = () => import('./components/StudioLayout');
+const loadStudio = () => import('./features/studio/StudioLayout');
 const StudioLayout = lazy(loadStudio);
 const preloadStudio = (styleId: string) => {
   void loadStudio().catch(() => {});
   void loadCraft(styleId).catch(() => {});
 };
-const CreditsView = lazy(() => import('./components/CreditsView').then((module) => ({ default: module.CreditsView }))); 
+const loadLetters = () => import('./features/letters/LettersPage');
+const LettersPage = lazy(loadLetters);
+const loadCredits = () => import('./features/credits/CreditsView');
+const CreditsView = lazy(() => loadCredits().then((module) => ({ default: module.CreditsView })));
 
 class StudioLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -31,13 +35,21 @@ class StudioLoadBoundary extends Component<{ children: ReactNode }, { failed: bo
   }
 }
 
+const Letter = lazy(() => import('./features/letters/Letter'));
 export function App() {
+  if (typeof location !== 'undefined' && location.hash.startsWith('#letter=')) {
+    return <Suspense fallback={<LoadingIndicator />}><Letter shared={location.hash.slice(8)} close={() => location.replace(location.pathname)} /></Suspense>;
+  }
+  return <Site />;
+}
+
+function Site() {
   const [theme, setTheme] = useState<Theme>('light');
   const initialCraft = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('craft');
   const sharedCraft = craftCollection.some((craft) => craft.id === initialCraft) ? initialCraft : null;
   const [activeView, setActiveView] = useState<View>(() => {
     const path = window.location.pathname.replace(/\/+$/, '').split('/').pop();
-    return path === 'credits' ? 'credits' : path === 'studio' || sharedCraft ? 'studio' : 'home';
+    return path === 'letters' ? 'letters' : path === 'credits' ? 'credits' : path === 'studio' || sharedCraft ? 'studio' : 'home';
   });
   const [selectedStyleId, setSelectedStyleId] = useState<string>(() => sharedCraft ?? 'bandhani');
 
@@ -54,7 +66,7 @@ export function App() {
       const part = window.location.pathname.replace(/\/+$/, '').split('/').pop();
       const craft = new URLSearchParams(window.location.search).get('craft');
       if (craft && craftCollection.some((item) => item.id === craft)) setSelectedStyleId(craft);
-      setActiveView(part === 'credits' ? 'credits' : part === 'studio' || craft ? 'studio' : 'home');
+      setActiveView(part === 'letters' ? 'letters' : part === 'credits' ? 'credits' : part === 'studio' || craft ? 'studio' : 'home');
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -76,10 +88,10 @@ export function App() {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (connection?.saveData) return;
     if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(() => preloadStudio('bandhani'), { timeout: 3000 });
+      const id = window.requestIdleCallback(() => { preloadStudio('bandhani'); void loadCredits().catch(() => {}); }, { timeout: 3000 });
       return () => window.cancelIdleCallback(id);
     }
-    const id = setTimeout(() => preloadStudio('bandhani'), 1500);
+    const id = setTimeout(() => { preloadStudio('bandhani'); void loadCredits().catch(() => {}); }, 1500);
     return () => clearTimeout(id);
   }, []);
 
@@ -111,6 +123,7 @@ export function App() {
         onToggleTheme={toggleTheme}
         activeView={activeView}
         onSelectView={handleSelectView}
+        onPrefetch={(view) => { if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return; if (view === 'studio') preloadStudio(selectedStyleId); if (view === 'letters') void loadLetters().catch(() => {}); if (view === 'credits') void loadCredits().catch(() => {}); }}
       />
 
       <main id="main-content" className={activeView === 'credits' ? 'page-main page-main--credits' : 'page-main'} ref={mainRef} tabIndex={-1}>
@@ -120,11 +133,7 @@ export function App() {
         {activeView === 'studio' && (
           <StudioLoadBoundary>
             <Suspense
-              fallback={
-                <div className="panel studio-load" role="status">
-                  Loading studioâ€¦
-                </div>
-              }
+              fallback={<LoadingIndicator />}
             >
               <StudioLayout
                 key={selectedStyleId}
@@ -133,7 +142,8 @@ export function App() {
             </Suspense>
           </StudioLoadBoundary>
         )}
-        {activeView === 'credits' && <Suspense fallback={<div className="panel studio-load" role="status">Loading credits...</div>}><CreditsView /></Suspense>}
+        {activeView === 'letters' && <Suspense fallback={<LoadingIndicator />}><LettersPage /></Suspense>}
+        {activeView === 'credits' && <Suspense fallback={<LoadingIndicator />}><CreditsView theme={theme} /></Suspense>}
       </main>
 
       <Footer />

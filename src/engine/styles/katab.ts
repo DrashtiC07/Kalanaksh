@@ -11,7 +11,9 @@ const craft: CraftInfo = {
   community: 'Kathiawar & Kutch women artisans',
   howMade: 'Cut fabric shapes with turned edges hand-tacked with running stitches.',
   giStatus: 'unknown',
-  sources: [{ label: 'Dastkari Haat Samiti', url: 'https://dastkarihaat.org/' }],
+  sources: [
+    { label: 'Appliqué in Kathiawar · PDF, p. 254', url: 'https://ignca.gov.in/PDF_data/Report_Mapping_Indian_Textiles.pdf#page=254' },
+  ],
 };
 
 const presets: Palette[] = [

@@ -113,16 +113,13 @@ export const ajrakhStyle: PatternStyle = secureStyle({
     craftName: 'Kutch Ajrakh Block Print',
     region: 'Kutch, Gujarat',
     community: 'Khatri community',
-    giStatus: 'unknown',
+    giStatus: 'yes',
+    giNote: 'Kutch Ajrakh Print of Gujarat',
 
     howMade:
       'Carved wooden blocks apply resist paste and natural dyes—indigo, madder red, and iron black—across multiple washing and dyeing stages.',
     sources: [
-      {
-        label: 'GI Registry of India (TODO: verify Ajrakhpur Vikas Sangathan GI URL)',
-        url: 'https://ipindia.gov.in/',
-        todo: true,
-      },
+      { label: 'Kutch Ajrakh Print of Gujarat · Application 1050', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1050' },
     ],
   },
   controls: [

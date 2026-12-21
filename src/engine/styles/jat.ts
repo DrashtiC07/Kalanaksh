@@ -15,9 +15,11 @@ const craft: CraftInfo = {
     'Dense geometric cross-stitches and tiny chain stitches worked tightly across cotton yokes, ' +
     'punctuated with small round or pear-shaped mirrors (abhla) framed in bright silk thread.',
   giStatus: 'unknown',
+  giNote: 'The registry lists Kutch Embroidery. A separate GI for Jat embroidery is unverified.',
 
   sources: [
-    { label: 'Ghagra & Kutch Traditions', url: 'https://en.wikipedia.org/wiki/Ghagra_choli' },
+    { label: 'Kutch Embroidery · Application 103 · Certificate 82', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/103' },
+    { label: 'Jat embroidery · PDF, p. 200', url: 'https://ignca.gov.in/PDF_data/Report_Mapping_Indian_Textiles.pdf#page=200' },
   ],
 };
 

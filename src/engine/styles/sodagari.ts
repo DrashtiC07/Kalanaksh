@@ -43,17 +43,14 @@ export const sodagariStyle: PatternStyle = secureStyle({
   craft: {
     craftName: 'Ahmedabad Sodagari Block Print',
     region: 'Ahmedabad, Gujarat',
-    community: 'Ahmedabad block-printing artisans (TODO: verify community name)',
-    giStatus: 'unknown',
+    community: 'Ahmedabad block-printing artisans',
+    giStatus: 'yes',
+    giNote: 'Sodagari Block Print',
 
     howMade:
       'Intricately carved teakwood blocks print cotton cloth in sequential layers—outline block, filler block, and background shade.',
     sources: [
-      {
-        label: 'GI Registry of India (GI 2023 — TODO: verify exact certificate URL)',
-        url: 'https://ipindia.gov.in/',
-        todo: true,
-      },
+      { label: 'Sodagari Block Print · Application 1063 · Certificate 628', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1063' },
     ],
   },
   controls: [

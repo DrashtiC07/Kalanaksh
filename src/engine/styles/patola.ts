@@ -167,16 +167,13 @@ export const patolaStyle: PatternStyle = secureStyle({
     craftName: 'Patan Patola (Double-Ikat)',
     region: 'Patan, Gujarat',
     community: 'Salvi weaving families',
-    giStatus: 'unknown',
+    giStatus: 'yes',
+    giNote: 'Patan Patola',
 
     howMade:
       'Both warp and weft silk threads are tie-dyed in precise colour sections before weaving, so the geometric pattern emerges on both faces of the cloth.',
     sources: [
-      {
-        label: 'GI Registry of India (Certificate No. 195 — TODO: verify exact URL)',
-        url: 'https://ipindia.gov.in/',
-        todo: true,
-      },
+      { label: 'Patan Patola · Application 232 · Certificate 195', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/232' },
     ],
   },
   controls: [

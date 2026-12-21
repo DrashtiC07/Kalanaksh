@@ -4,17 +4,17 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import site from './site.config.json' with { type: 'json' };
 import react from '@vitejs/plugin-react';
-import pkg from './package.json' with { type: 'json' };
+import crafts from './scripts/route-data.json' with { type: 'json' };
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const siteUrl = (env.VITE_SITE_URL || site.baseUrl).replace(/\/?$/, '/');
-  const archiveData = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Kalanaksh Studio', description: site.descriptions.home, url: siteUrl, license: 'https://spdx.org/licenses/MIT.html', ...('repository' in pkg && pkg.repository ? { codeRepository: typeof pkg.repository === 'string' ? pkg.repository : (pkg.repository as { url: string }).url } : {}) };
+  const archiveData = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', name: 'Kalanaksh Studio', description: site.descriptions.home, url: siteUrl }, { '@type': 'SoftwareSourceCode', name: 'Kalanaksh', description: site.descriptions.home, programmingLanguage: 'TypeScript', license: 'https://spdx.org/licenses/MIT.html', codeRepository: 'https://github.com/DrashtiC07/Kalanaksh' }] };
   const jsonLd = JSON.stringify(archiveData).replace(/</g, '\u003c');
   const hash = `'sha256-${createHash('sha256').update(jsonLd).digest('base64')}'`;
   const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const meta = (page: 'home' | 'studio' | 'credits') => {
-    const title = `${page === 'home' ? 'Archive' : page === 'studio' ? 'Studio' : 'Credits'} \u00b7 Kalanaksh Studio`;
+  const meta = (page: 'home' | 'studio' | 'letters' | 'credits') => {
+    const title = site.titles[page];
     const description = site.descriptions[page];
     const url = new URL(page === 'home' ? '' : `${page}/`, siteUrl).href;
     const image = new URL('og.png', siteUrl).href;
@@ -35,9 +35,9 @@ export default defineConfig(({ mode }) => {
     <meta name="twitter:title" content="${escape(title)}" />
     <meta name="twitter:description" content="${escape(description)}" />
     <meta name="twitter:image" content="${escape(image)}" />
-    <script id="site-structured-data" type="application/ld+json">${page === 'home' ? jsonLd : ''}</script>`;
+    <script id="site-structured-data" type="application/ld+json">${page === 'home' ? jsonLd : page === 'credits' ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Archive', item: siteUrl }, { '@type': 'ListItem', position: 2, name: 'Credits', item: url }] }) : ''}</script>`;
   };
-  const replaceMeta = (html: string, page: 'home' | 'studio' | 'credits') => html.replace(/<!-- SEO-START -->[\s\S]*?<!-- SEO-END -->/, `<!-- SEO-START -->\n    ${meta(page)}\n    <!-- SEO-END -->`).replace('%JSON_LD_HASH%', hash);
+  const replaceMeta = (html: string, page: 'home' | 'studio' | 'letters' | 'credits') => html.replace(/<!-- SEO-START -->[\s\S]*?<!-- SEO-END -->/, `<!-- SEO-START -->\n    ${meta(page)}\n    <!-- SEO-END -->`).replace('%JSON_LD_HASH%', hash).replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root"><main><h1>${escape(site.titles[page])}</h1><p>${escape(site.descriptions[page])}</p>${page === 'credits' ? `<ul>${crafts.map(craft => `<li>${escape(craft.name)}</li>`).join('')}</ul>` : ''}<noscript>JavaScript is required for the interactive studio.</noscript></main></div>`);
   let building = false;
   return {
   plugins: [react(), {
@@ -45,19 +45,19 @@ export default defineConfig(({ mode }) => {
     configResolved(config) { building = config.command === 'build'; },
     transformIndexHtml(html, ctx) {
       const part = ctx.path.split('/').filter(Boolean).at(-1);
-      return replaceMeta(html, part === 'studio' || part === 'credits' ? part : 'home');
+      return replaceMeta(html, part === 'letters' || part === 'studio' || part === 'credits' ? part : 'home');
     },
     enforce: 'post',
     closeBundle() {
       if (!building) return;
       const out = resolve(process.cwd(), 'dist');
       const home = readFileSync(resolve(out, 'index.html'), 'utf8');
-      for (const page of ['studio', 'credits'] as const) {
+      for (const page of ['studio', 'letters', 'credits'] as const) {
         mkdirSync(resolve(out, page), { recursive: true });
         writeFileSync(resolve(out, page, 'index.html'), replaceMeta(home, page));
       }
       writeFileSync(resolve(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', siteUrl).href}\n`);
-      writeFileSync(resolve(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'studio/', 'credits/'].map((path) => `<url><loc>${escape(new URL(path, siteUrl).href)}</loc></url>`).join('')}</urlset>\n`);
+      writeFileSync(resolve(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'studio/', 'letters/', 'credits/'].map((path) => `<url><loc>${escape(new URL(path, siteUrl).href)}</loc></url>`).join('')}</urlset>\n`);
     },
   }],
   base: env.VITE_BASE || '/',

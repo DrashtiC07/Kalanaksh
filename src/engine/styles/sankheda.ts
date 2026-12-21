@@ -9,8 +9,10 @@ const craft: CraftInfo = {
   community: 'Sankheda Kharadi artisans',
   howMade: 'Teak wood turned on a lathe, painted with floral sprigs, and burnished with tin-foil lacquer.',
   giStatus: 'yes',
-  giNote: 'Sankheda Furniture GI',
-  sources: [{ label: 'Gujarat Tourism', url: 'https://www.gujarattourism.com/' }],
+  giNote: 'Sankheda Furniture',
+  sources: [
+    { label: 'Sankheda Furniture · Application 100 · Certificate 79', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/100' },
+  ],
 };
 
 const presets: Palette[] = [

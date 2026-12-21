@@ -30,6 +30,14 @@ For theme colors, `patternSvg('bandhani', { palette: 'css-vars' })` returns SVG 
 
 ## Recipes
 
+### Using Kalanaksh? Add a credit
+
+```html
+<a href="https://kalanaksh.vercel.app/"><img src="https://kalanaksh.vercel.app/badge-light.svg" alt="Patterns by Kalanaksh" width="176" height="28"></a>
+```
+
+Use `badge-dark.svg` for dark backgrounds.
+
 Use `patternCss('ajrakh', { palette: 'kutch-indigo-madder', variables: true })` on a hero, or apply the result to a card element. Increase `scale` for a wallpaper repeat; swap palette IDs for dark mode. Palette variables include `--kalanaksh-ground`, `--kalanaksh-main`, and `--kalanaksh-accent`.
 
 For Tailwind CSS v3, add the plugin to `tailwind.config.js`:
@@ -111,13 +119,27 @@ The studio includes 24 styles. The examples below show five of the available gen
 
 ## What's in this repo
 
-| Path | What it is |
-| :--- | :--- |
-| `src/engine/` | Pure TypeScript pattern styles, export helpers, and Vitest seamless-tiling tests |
-| `src/components/` | React UI (`HomeView`, `StudioLayout`, `CraftCard`, `CreditsView`, `Header`) |
-| `src/styles/` | Light & dark theme CSS tokens and responsive layout |
-| `vite.lib.config.ts` | Library build config (`dist-lib/`) for the npm package |
-| `.github/workflows/deploy.yml` | GitHub Actions workflow for GitHub Pages |
+Start in the project root with `npm run dev`. Archive, Studio, Letters and Credits share one app, one package manifest and one dependency installation.
+
+| To change | Start here |
+| --- | --- |
+| Navigation, routing and page metadata | `src/App.tsx`, `src/components/Header.tsx`, `src/siteMetadata.ts`, `site.config.json` |
+| Archive and installation examples | `src/features/archive/` |
+| Pattern controls, library, mockups and image exports | `src/features/studio/` |
+| Letter editor, stationery, sharing and keepsakes | `src/features/letters/` |
+| Craft stories and attribution | `src/features/credits/` |
+| Shared UI and non-visual helpers | `src/components/` and `src/shared/` |
+| Theme, layout and responsive styles | `src/styles/` and CSS beside each feature |
+| Craft generators, colourways and library APIs | `src/engine/` and `src/engine/styles/` |
+| Public images, icons, fonts and licences | `public/` |
+| Website tests and engine tests | `src/tests/` and `src/engine/__tests__/` |
+| Pack exporter, metadata generation and size checks | `scripts/` |
+| Integration samples and optional services | `examples/` and `docs/` |
+| CI and release configuration | `.github/workflows/ci.yml` and `.github/workflows/release.yml` |
+
+The website builds into `dist/`. The npm library builds into `dist-lib/`. Both are generated. Edit source files and rebuild. The library entry configuration lives in `vite.lib.config.ts`.
+
+Scheduled email is inactive. Its handler and tests live under `src/features/letters/server/`. The postcard helpers under `src/tests/legacy-postcard/` support regression tests only.
 
 ---
 
@@ -131,7 +153,7 @@ npm run dev
 | Script | What it does |
 | :--- | :--- |
 | `npm run dev` | Start local Vite dev server |
-| `npm test` | Run Vitest seamless-tiling tests |
+| `npm test` | Run all Vitest suites |
 | `npm run build` | Type-check (`tsc`) and build the web app into `dist/` |
 | `npm run build:lib` | Build the zero-dependency `kalanaksh` npm library into `dist-lib/` |
 
@@ -142,7 +164,7 @@ npm run dev
 1. Create `src/engine/styles/my-style.ts` implementing `PatternStyle` from `src/engine/types.ts`.
 2. Keep `render(opts, palette)` pure (no `document` or `window`) and ensure shapes near any edge wrap onto the opposite edge.
 3. Include accurate `craft` metadata (`craftName`, `region`, `community`, `giStatus`, `howMade`, `sources`).
-4. Register the style in `PATTERN_STYLES` in `src/engine/index.ts`.
+4. Register the style in `PATTERN_STYLES` in `src/engine/index.ts` and the lazy loader in `src/shared/craftCatalog.ts`. Update `src/engine/crafts.ts` and run `npm run gen:routes` to refresh the Credits data.
 5. Add a seamless-tiling test in `src/engine/__tests__/my-style.test.ts` and run `npm test`.
 
 ---

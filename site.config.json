@@ -1,8 +1,15 @@
 {
   "baseUrl": "https://kalanaksh.vercel.app",
+  "titles": {
+    "letters": "Letters · Gujarati textile stationery | Kalanaksh",
+    "home": "Kalanaksh Studio · Gujarat textile patterns for the web",
+    "studio": "Pattern Studio · Customize Gujarat textile patterns | Kalanaksh",
+    "credits": "Credits · Gujarat craft communities and sources | Kalanaksh"
+  },
   "descriptions": {
-    "home": "Explore seamless digital patterns inspired by Gujarat's textile crafts with Kalanaksh Studio.",
-    "studio": "Create, customize, and export seamless patterns inspired by the textile crafts of Gujarat.",
-    "credits": "Discover the artisan communities, craft traditions, and sources behind Kalanaksh Studio."
+    "letters": "Write a letter on patterned paper, choose a wax seal and share a folded envelope inspired by the textile crafts of Gujarat.",
+    "home": "24 Gujarat textile patterns as CSS and SVG. Recolor in the Studio, then npm i kalanaksh.",
+    "studio": "Recolor and tweak Bandhani, Patola, Ajrakh and 21 more Gujarat patterns, then copy CSS, SVG or PNG.",
+    "credits": "The craft communities, regions and sources behind each Kalanaksh pattern, with attribution notes."
   }
 }
