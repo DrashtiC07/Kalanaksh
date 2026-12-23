@@ -37,13 +37,25 @@ export default defineConfig(({ mode }) => {
     <meta name="twitter:image" content="${escape(image)}" />
     <script id="site-structured-data" type="application/ld+json">${page === 'home' ? jsonLd : page === 'credits' ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Archive', item: siteUrl }, { '@type': 'ListItem', position: 2, name: 'Credits', item: url }] }) : ''}</script>`;
   };
-  const replaceMeta = (html: string, page: 'home' | 'studio' | 'letters' | 'credits') => html.replace(/<!-- SEO-START -->[\s\S]*?<!-- SEO-END -->/, `<!-- SEO-START -->\n    ${meta(page)}\n    <!-- SEO-END -->`).replace('%JSON_LD_HASH%', hash).replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root"><main><h1>${escape(site.titles[page])}</h1><p>${escape(site.descriptions[page])}</p>${page === 'credits' ? `<ul>${crafts.map(craft => `<li>${escape(craft.name)}</li>`).join('')}</ul>` : ''}<noscript>JavaScript is required for the interactive studio.</noscript></main></div>`);
+  const replaceMeta = (html: string, page: 'home' | 'studio' | 'letters' | 'credits') => html.replace(/<!-- SEO-START -->[\s\S]*?<!-- SEO-END -->/, `<!-- SEO-START -->\n    ${meta(page)}\n    <!-- SEO-END -->`).replace('%JSON_LD_HASH%', hash).replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root"><noscript><main><h1>${escape(site.titles[page])}</h1><p>${escape(site.descriptions[page])}</p>${page === 'credits' ? `<ul>${crafts.map(craft => `<li>${escape(craft.name)}</li>`).join('')}</ul>` : ''}<p>JavaScript is required for the interactive studio.</p></main></noscript></div>`);
   let building = false;
   return {
   plugins: [react(), {
     name: 'site-metadata',
+    configureServer(server) {
+      // Local visits never increment the production database.
+      let visits = 0;
+      server.middlewares.use('/api/visits', (req, res) => {
+        if (req.method === 'POST' && req.headers['x-kalanaksh-visit'] === '1') visits++;
+        res.setHeader('Content-Type', 'application/json');
+        res.setHeader('Cache-Control', 'no-store');
+        res.end(String(visits));
+      });
+    },
     configResolved(config) { building = config.command === 'build'; },
     transformIndexHtml(html, ctx) {
+      // Vite uses a blob worker while reconnecting after a local server restart.
+      if (ctx.server) html = html.replace("default-src 'self';", "default-src 'self'; worker-src 'self' blob:;")
       const part = ctx.path.split('/').filter(Boolean).at(-1);
       return replaceMeta(html, part === 'letters' || part === 'studio' || part === 'credits' ? part : 'home');
     },

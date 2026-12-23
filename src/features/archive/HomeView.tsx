@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PatternThumbnail } from '../../components/PatternThumbnail';
 import { InstallBox } from './InstallBox';
-import { craftCollection, loadCraft } from '../../shared/craftCatalog';
+import { craftCollection, getLoadedCraft, loadCraft } from '../../shared/craftCatalog';
 import { tileToDataUri } from '../../engine/export';
 import { getDefaultOptions } from '../../engine/utils';
 import type { PatternStyle } from '../../engine/types';
@@ -28,7 +28,7 @@ export function HomeView({ onOpenStudio }: HomeViewProps) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const skipClick = useRef(false);
   const [paletteIndex, setPaletteIndex] = useState(0);
-  const [style, setStyle] = useState<PatternStyle>();
+  const [style, setStyle] = useState<PatternStyle | undefined>(() => getLoadedCraft(swatches[active]));
   const [paused, setPaused] = useState(false);
   const [copied, setCopied] = useState('');
   const bookRef = useRef<HTMLDivElement>(null);
@@ -38,7 +38,16 @@ export function HomeView({ onOpenStudio }: HomeViewProps) {
   const [pageVisible, setPageVisible] = useState(!document.hidden);
   const [marqueeReady, setMarqueeReady] = useState(false);
   useEffect(() => { heroEntered = true; }, []);
-  useEffect(() => { let live = true; setStyle(undefined); setPaletteIndex(0); void loadCraft(swatches[active]).then((value) => { if (live) setStyle(value); }).catch(() => {}); return () => { live = false; }; }, [active]);
+  useEffect(() => {
+    const id = swatches[active];
+    const cached = getLoadedCraft(id);
+    setStyle(cached);
+    setPaletteIndex(0);
+    if (cached) return;
+    let live = true;
+    void loadCraft(id).then(value => { if (live) setStyle(value); }).catch(() => {});
+    return () => { live = false; };
+  }, [active]);
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const timer = window.setInterval(() => { if (shouldRotate(media.matches, document.hidden, paused || !bookVisible || manual)) setDeck((value) => nextDeck(value, 'next')); }, 6000);

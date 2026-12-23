@@ -76,6 +76,52 @@ const CSS = `
 @media (max-width:640px){.hf{--hf-dh:calc(var(--hf-h)*.78)}.hf-strands>:nth-child(n+15){display:none}.hf-stage{left:calc(50% + 22px);bottom:calc(var(--hf-h)*.045 + 4px)}.hf-pill{left:6px;bottom:6px;padding:4px 9px;font-size:9.5px}.hf-play{right:8px;bottom:4px}.hf-combo{right:50px;bottom:7px}}
 `;
 
+let visitRequest: Promise<number | undefined> | undefined
+
+async function countVisit(readOnly = false) {
+  const key = 'kalanaksh:visits'
+  let count = 0
+  try {
+    count = Number(sessionStorage.getItem(key))
+    const counted = readOnly || (Number.isSafeInteger(count) && count > 0)
+    const response = await fetch('/api/visits', {
+      method: counted ? 'GET' : 'POST', credentials: 'omit', referrerPolicy: 'origin',
+      headers: { 'X-Kalanaksh-Visit': '1' },
+    })
+    if (response.status !== 200) return
+    count = await response.json()
+    if (!Number.isSafeInteger(count) || count < 1) return
+    sessionStorage.setItem(key, String(count))
+    return count
+  } catch { return }
+}
+
+function VisitCount() {
+  const [count, setCount] = useState<number>()
+  useEffect(() => {
+    let active = true
+    const start = () => {
+      void (visitRequest ??= countVisit()).then(value => {
+        if (active && value) setCount(value)
+      })
+    }
+    const refresh = () => {
+      if (document.visibilityState !== 'visible' || !visitRequest) return
+      visitRequest = countVisit(true)
+      start()
+    }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      active = false
+      window.removeEventListener('load', start)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [])
+  return count ? <span className="hf-visits">{count.toLocaleString('en-IN')} {count === 1 ? 'visit' : 'visits'}</span> : null
+}
+
 export function Footer() {
   const sceneRef = useRef<HTMLDivElement>(null);
   const artRef = useRef<HTMLDivElement>(null);
@@ -595,7 +641,7 @@ export function Footer() {
           </div>
         </div>
 
-        <span className="hf-pill">© 2026 Kalanaksh Studio · MIT License</span>
+        <span className="hf-pill">© 2026 Kalanaksh Studio · MIT License<VisitCount/></span>
         <span
           className={`hf-combo${combo >= 3 ? " on" : ""}`}
           aria-hidden="true"

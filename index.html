@@ -7,6 +7,16 @@
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f1ec" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1c1a" />
     <meta name="color-scheme" content="light dark" />
+    <style>
+      html { background: var(--bg-page, #f3f1ec); color-scheme: light; }
+      html[data-theme="dark"] { color-scheme: dark; }
+      html:not([data-theme]) body { margin: 0; background: inherit; color: #272822; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) { background: #1b1c1a; color-scheme: dark; }
+        html:not([data-theme]) body { color: #f1efe9; }
+      }
+      noscript main { max-width: 42rem; margin: 5vh auto; padding: 1rem; font: 1rem/1.5 system-ui; }
+    </style>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />

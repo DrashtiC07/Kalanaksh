@@ -1,11 +1,13 @@
-import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Footer } from './components/Footer';
 import { Header, type Theme, type View } from './components/Header';
-import { HomeView } from './features/archive/HomeView';
 import { craftCollection, loadCraft } from './shared/craftCatalog';
 import { updatePageMetadata } from './siteMetadata';
 import { LoadingIndicator } from './components/LoadingIndicator';
 
+const loadArchive = () => Promise.all([import('./features/archive/HomeView'), loadCraft('patola')])
+  .then(([module]) => ({ default: module.HomeView }));
+const HomeView = lazy(loadArchive);
 const loadStudio = () => import('./features/studio/StudioLayout');
 const StudioLayout = lazy(loadStudio);
 const preloadStudio = (styleId: string) => {
@@ -37,14 +39,19 @@ class StudioLoadBoundary extends Component<{ children: ReactNode }, { failed: bo
 
 const Letter = lazy(() => import('./features/letters/Letter'));
 export function App() {
+  const [theme, setTheme] = useState<Theme>(() =>
+    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  );
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
   if (typeof location !== 'undefined' && location.hash.startsWith('#letter=')) {
     return <Suspense fallback={<LoadingIndicator />}><Letter shared={location.hash.slice(8)} close={() => location.replace(location.pathname)} /></Suspense>;
   }
-  return <Site />;
+  return <Site theme={theme} setTheme={setTheme} />;
 }
 
-function Site() {
-  const [theme, setTheme] = useState<Theme>('light');
+function Site({ theme, setTheme }: { theme: Theme; setTheme: React.Dispatch<React.SetStateAction<Theme>> }) {
   const initialCraft = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('craft');
   const sharedCraft = craftCollection.some((craft) => craft.id === initialCraft) ? initialCraft : null;
   const [activeView, setActiveView] = useState<View>(() => {
@@ -80,9 +87,6 @@ function Site() {
     previousView.current = activeView;
   }, [activeView]);
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
 
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -128,7 +132,7 @@ function Site() {
 
       <main id="main-content" className={activeView === 'credits' ? 'page-main page-main--credits' : 'page-main'} ref={mainRef} tabIndex={-1}>
         {activeView === 'home' && (
-          <HomeView onOpenStudio={openStudio} />
+          <Suspense fallback={<LoadingIndicator />}><HomeView onOpenStudio={openStudio} /></Suspense>
         )}
         {activeView === 'studio' && (
           <StudioLoadBoundary>
