@@ -1,5 +1,6 @@
 import { Melody, keepsake } from './LetterExtras';
 import { FutureLetter } from './FutureLetter';
+import { openLetterLink, saveLetter } from './shortLink';
 import { LetterPicker } from './LetterPicker';
 import { Logo } from '../../components/Logo';
 import { PatternThumbnail } from '../../components/PatternThumbnail';
@@ -96,15 +97,18 @@ function PresetButton({item, selected, apply}:{item:LetterSet; selected:boolean;
 
 type LetterProps={preset?:LetterSet;craft?:string;shared?:string;close:()=>void};
 export default function Letter(props:LetterProps) {
-  const token=props.shared?.match(/^future\.([a-f0-9]{48})$/)?.[1];
+  const short = props.shared?.match(/^[\w-]{22}$/)?.[0];
+  const token=short ?? props.shared?.match(/^future\.([a-f0-9]{48})$/)?.[1];
   const [encoded,setEncoded]=useState<string>();
   useEffect(()=>{
     if(!token)return;
     const controller=new AbortController();
-    fetch("/api/future",{method:"POST",signal:controller.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({token})})
-      .then(r=>r.json()).then(v=>setEncoded(v.letter||"")).catch(()=>{if(!controller.signal.aborted)setEncoded("");});
+    const request = short ? openLetterLink(short,controller.signal) :
+      fetch("/api/future",{method:"POST",signal:controller.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({token})})
+        .then(r=>r.json()).then(v=>v.letter);
+    request.then(value=>setEncoded(value||"")).catch(()=>{if(!controller.signal.aborted)setEncoded("");});
     return ()=>controller.abort();
-  },[token]);
+  },[token,short]);
   if(token && !encoded)return <main className="letter-fetch"><p role="status">{encoded===undefined?"Finding your letter…":"This letter is unavailable or has expired."}</p><a href="/">Visit Kalanaksh</a></main>;
   return <LetterRoom {...props} shared={token?encoded:props.shared}/>;
 }
@@ -184,20 +188,33 @@ function LetterRoom({preset,craft=preset?.craft ?? 'bandhani',shared,close}:Lett
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) go(3);
     else setOpening(true);
   }
-  function letterUrl() {
+  const saved = useRef<{payload:string,url:string} | null>(null);
+  const [busy,setBusy] = useState(false);
+  const failure = 'Could not create a link. Please try again.';
+  function payload() {
     const bytes = new TextEncoder().encode(JSON.stringify([wrap,edge,to,body,from,cut,paper,wax,emblem,emblem==='Initials'?initials:'',borderTone,override ? coverTone : borderTone,'greeting']));
-    return location.origin + import.meta.env.BASE_URL + '#letter=' + btoa(String.fromCharCode(...bytes));
+    return btoa(String.fromCharCode(...bytes));
   }
   async function send(share: boolean) {
-    const url = letterUrl();
+    if (busy) return;
+    if (share && !navigator.share && status.startsWith('http')) return report('');
+    const value = payload();
+    let url = saved.current?.payload === value ? saved.current.url : '';
     report('');
     try {
+      if (!url) {
+        setBusy(true);
+        url = await saveLetter(value);
+        saved.current = {payload:value,url};
+      }
       if (share && navigator.share) {
         await navigator.share({title:'A letter for you',url});
         report('Shared');
       }
+      else if (share) report(url);
       else { await navigator.clipboard.writeText(url); report('Link copied'); }
-    } catch (e) { if ((e as Error).name !== 'AbortError') report(url); }
+    } catch (e) { if (!url || (e as Error).name !== 'AbortError') report(url || failure); }
+    finally { setBusy(false); }
   }
   const picker = (label:string, value:string, change:(v:string)=>void, fabric:string, match=false) => {
     const choices = craftCollection.map(({id,name})=>({
@@ -285,25 +302,26 @@ function LetterRoom({preset,craft=preset?.craft ?? 'bandhani',shared,close}:Lett
         </div>}
 
         {step>=2 && !data && <>
-          {import.meta.env.VITE_FUTURE_LETTERS==="true" ? <FutureLetter expanded={future} payload={()=>letterUrl().split("#letter=")[1]}/> :
+          {import.meta.env.VITE_FUTURE_LETTERS==="true" ? <FutureLetter expanded={future} payload={payload}/> :
             future && <div className="future-note"><strong>To my future self</strong><p className="future-hint">Scheduled email is not available yet. Copy the link and save it in a private reminder.</p></div>}
           <div className="dispatch">
             <p>{step===2 ? 'Tap the seal to see how your letter opens.' : 'Your reader will see the sealed envelope first.'}</p>
             <div className="dispatch-actions">
-              <button className="seal-action" onClick={()=>send(false)}>
+              <button disabled={busy} className="seal-action" onClick={()=>send(false)}>
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d={status==='Link copied' ? 'M4 12l5 5L20 6' : 'M9 15l6-6M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2'}/></svg>
-                {status==='Link copied' ? 'Copied' : 'Copy link'}
+                {busy ? 'Saving…' : status==='Link copied' ? 'Copied' : 'Copy link'}
               </button>
-              <button onClick={()=>typeof navigator.share==='function' ? send(true) : report(status.startsWith('http') ? '' : letterUrl())}>
+              <button disabled={busy} onClick={()=>send(true)}>
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 13v7h16v-7"/></svg>
                 {typeof navigator.share==='function' ? 'Share' : status.startsWith('http') ? 'Hide link' : 'Show link'}
               </button>
             </div>
             <span className="sr-only" role="status">{status.startsWith('http') ? 'Letter link available below' : status}</span>
             {status.startsWith('http') && <input aria-label="Letter link" readOnly value={status} onFocus={e=>e.target.select()} onClick={e=>e.currentTarget.select()}/>}
-            <p className="dispatch-note"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg>Anyone with the link can read your letter.</p>
+            {status===failure && <p>{failure}</p>}
+            <p className="dispatch-note"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg>Sharing saves an encrypted copy for 365 days. Anyone with the link can read it.</p>
             <div className="dispatch-edit">
-              <button onClick={()=>go(1)}><span aria-hidden="true">←</span> Edit design</button>
+              <button disabled={busy} onClick={()=>go(1)}><span aria-hidden="true">←</span> Edit design</button>
               <button onClick={()=>step===2 ? openLetter() : go(2)}>{step===2 ? 'Open letter' : 'Close letter'}</button>
             </div>
           </div>

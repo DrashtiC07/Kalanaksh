@@ -43,6 +43,25 @@ export default defineConfig(({ mode }) => {
   plugins: [react(), {
     name: 'site-metadata',
     configureServer(server) {
+      // Development links only live until the local server stops.
+      const letters = new Map<string,string>();
+      server.middlewares.use('/api/letter', async (req,res) => {
+        if (req.method !== 'POST' || req.headers['content-type'] !== 'application/json') return res.writeHead(400).end();
+        let raw = '';
+        for await (const chunk of req) {
+          raw += chunk;
+          if (raw.length > 12500) return res.writeHead(413).end();
+        }
+        try {
+          const {id,box} = JSON.parse(raw);
+          if (typeof id !== 'string') throw Error();
+          if (typeof box === 'string' && !letters.has(id) && letters.size < 1000) {
+            letters.set(id,box);
+            return res.end('OK');
+          }
+          res.end(letters.get(id) ?? '');
+        } catch { res.writeHead(400).end(); }
+      });
       // Local visits never increment the production database.
       let visits = 0;
       server.middlewares.use('/api/visits', (req, res) => {
