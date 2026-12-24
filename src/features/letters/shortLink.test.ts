@@ -1,0 +1,32 @@
+import {afterEach, expect, it, vi} from 'vitest'
+import {saveLetter, openLetterLink} from './shortLink'
+
+afterEach(() => vi.unstubAllGlobals())
+
+it('round trips a long Unicode letter without sending the key or original payload',async () => {
+  vi.stubGlobal('location',{origin:'https://example.org'})
+  const payload = btoa(String.fromCharCode(...new TextEncoder().encode('પ્રેમ'.repeat(300))))
+  let stored = {id:'',box:''}
+  vi.stubGlobal('fetch',async (_:string, options:RequestInit) => {
+    const body = JSON.parse(String(options.body))
+    if (body.box) {
+      stored = body
+      return new Response('OK')
+    }
+    return new Response(body.id === stored.id ? stored.box : '',{status:body.id === stored.id ? 200 : 404})
+  })
+  const link = await saveLetter(payload)
+  const token = link.split('#letter=')[1]
+  expect(token).toMatch(/^[\w-]{22}$/)
+  expect(JSON.stringify(stored)).not.toContain(token)
+  expect(stored.box).not.toContain(payload)
+  expect(await openLetterLink(token)).toBe(payload)
+  stored.box = stored.box.slice(4)
+  await expect(openLetterLink(token)).rejects.toThrow()
+  await expect(openLetterLink('A'.repeat(22))).rejects.toThrow()
+})
+
+it('does not issue a link when storage is unavailable', async () => {
+  vi.stubGlobal('fetch',async () => new Response('',{status:503}))
+  await expect(saveLetter(btoa('test'))).rejects.toThrow()
+})
