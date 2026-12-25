@@ -17,6 +17,7 @@ import { readStudioState, writeStudioState } from './studioUrl';
 import { LoadingIndicator } from './LoadingIndicator';
 import { EXPORT_PRESETS, cmToPx, exportDimensions, type ExportPreset } from './exportPresets';
 
+const POSTCARD_ENABLED = false;
 const loadCardMaker = () => import('./CardMaker');
 const CardMaker = lazy(loadCardMaker);
 
@@ -873,7 +874,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
             </h2>
             <div className="usage-downloads">
               <div className="usage-actions" role="group" aria-label="Sharing and downloads">
-              <button type="button" className="btn btn--sm" onPointerEnter={() => { void loadCardMaker(); }} onFocus={() => { void loadCardMaker(); }} onClick={() => setCardOpen(true)}>Send a postcard</button>
+              {POSTCARD_ENABLED && <button type="button" className="btn btn--sm" onPointerEnter={() => { void loadCardMaker(); }} onFocus={() => { void loadCardMaker(); }} onClick={() => setCardOpen(true)}>Send a postcard</button>}
               <button type="button" className="btn btn--sm" onClick={handleCopyLink} title="Copy shareable link" aria-label="Copy shareable link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={linkCopied ? 'm5 12 4 4 10-10' : 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2'}/></svg><span className="usage-action-label">Copy link</span><span className="sr-only" aria-live="polite">{linkCopied ? 'Link copied' : ''}</span></button>
               <button
                 type="button"
@@ -1016,7 +1017,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
           </button>
           <button ref={codeTriggerRef} type="button" className="dock-button" aria-expanded={desktopPanel === 'code'} aria-controls="desktop-code" onClick={() => setDesktopPanel((panel) => panel === 'code' ? null : 'code')}>Code</button>
-          <button type="button" className="dock-button" onPointerEnter={() => { void loadCardMaker(); }} onFocus={() => { void loadCardMaker(); }} onClick={() => setCardOpen(true)}>Send a postcard</button>
+          {POSTCARD_ENABLED && <button type="button" className="dock-button" onPointerEnter={() => { void loadCardMaker(); }} onFocus={() => { void loadCardMaker(); }} onClick={() => setCardOpen(true)}>Send a postcard</button>}
           <button ref={libraryTriggerRef} type="button" className="dock-button dock-library" aria-haspopup="dialog" onClick={openLibrary}>Library <kbd>Ctrl / Cmd K</kbd></button>
         </div>
         <dialog ref={libraryRef} className="studio-library" aria-labelledby="studio-library-title" onClose={() => libraryTriggerRef.current?.focus()}>
@@ -1067,7 +1068,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
         {pngPreset === 'print' && <label className="usage-print-size">Size (cm) <input type="number" min="1" max="100" step="0.1" value={printCm} onChange={(event) => setPrintCm(Math.max(1, Math.min(100, Number(event.target.value) || 1)))} /> <span>{cmToPx(printCm)} × {cmToPx(printCm)} px at 300 DPI</span></label>}
       </div>, document.body)}
 
-      {cardOpen && <Suspense fallback={<LoadingIndicator />}><CardMaker palette={palette} accent={palette.accent} tile={tile} size={size} craft={style.id} craftName={style.name} region={style.craft.region} story={style.craft.howMade} initialPreset={pngPreset} initialCm={printCm} onClose={() => setCardOpen(false)} /></Suspense>}
+      {POSTCARD_ENABLED && cardOpen && <Suspense fallback={<LoadingIndicator />}><CardMaker palette={palette} accent={palette.accent} tile={tile} size={size} craft={style.id} craftName={style.name} region={style.craft.region} story={style.craft.howMade} initialPreset={pngPreset} initialCm={printCm} onClose={() => setCardOpen(false)} /></Suspense>}
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">
