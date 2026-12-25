@@ -1,10 +1,12 @@
 # Kalanaksh
 
-Kalanaksh is a collection of repeating patterns inspired by 24 crafts from Gujarat. Pick one in the [Studio](https://kalanaksh.vercel.app/studio/), change the colours and scale, then copy the CSS or save the design as an SVG or PNG.
+Kalanaksh turns patterns inspired by 24 crafts from Gujarat into repeating CSS backgrounds and SVG tiles. The pattern engine has no runtime dependencies.
 
-You can also [write a letter](https://kalanaksh.vercel.app/letters/) on patterned paper or collect a stamp. Anyone with the full letter link can read it, so share it with care.
+Try [Bandhani in the Studio](https://kalanaksh.vercel.app/studio/?craft=bandhani) to see how the dots repeat. Adjust the spacing and colours, then copy the CSS or download an SVG or PNG.
 
-## Use a pattern
+## Add a background
+
+Use ES modules and Node.js 22.12 or later.
 
 ```sh
 npm install kalanaksh
@@ -14,20 +16,34 @@ npm install kalanaksh
 import { patternCss } from 'kalanaksh/css'
 
 const banner = document.querySelector('.banner')
-banner.style.cssText = patternCss('bandhani')
+banner.style.cssText = patternCss('bandhani', { scale: 0.75 })
 ```
 
-## Run locally
+## Make a tile in your colours
 
-Use Node.js 22.12+ and npm.
+`colourways` gives you eight palettes from one hex colour. Here’s how to use the first one for a Patola tile.
+
+```js
+import { colourways } from 'kalanaksh/brand'
+import { patternSvg } from 'kalanaksh/svg'
+
+const [tonal] = colourways('#C2185B')
+const svg = patternSvg('patola', { palette: tonal })
+```
+
+`svg` is a complete SVG string. Save it as `patola.svg` or pass it to your design tool.
+
+## Run the Studio locally
+
+From a checkout of the [repository](https://github.com/DrashtiC07/Kalanaksh), run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Run `npm run build:lib` before `npm test`. The pattern pack tests use the built library. To build the website, run `npm run build`.
+Run `npm run build:lib` before `npm test`. The pattern pack tests use the built library.
 
 These are digital interpretations of Gujarat’s crafts. The [craft stories](https://kalanaksh.vercel.app/credits/) introduce the communities and techniques behind them.
 
-[MIT license](LICENSE)
+[MIT license](https://github.com/DrashtiC07/Kalanaksh/blob/heritage-maximalist-ui/LICENSE)

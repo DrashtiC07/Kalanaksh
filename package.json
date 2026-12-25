@@ -1,6 +1,6 @@
 {
   "name": "kalanaksh",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency seamless SVG/CSS pattern engine inspired by Gujarat's textile crafts",
   "homepage": "https://kalanaksh.vercel.app",
   "type": "module",
