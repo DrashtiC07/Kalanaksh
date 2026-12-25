@@ -12,6 +12,7 @@ export function readStudioState(search: string, style: PatternStyle): { options:
   try {
     const raw = JSON.parse(query.get('v') ?? query.get('params') ?? '{}');
     if (raw && typeof raw === 'object' && !Array.isArray(raw)) for (const control of style.controls) {
+      if (['__proto__', 'constructor', 'prototype'].includes(control.key) || !Object.hasOwn(raw, control.key)) continue;
       const value = raw[control.key];
       if (control.type === 'select' && control.options.some((option) => option.value === value)) options[control.key] = value;
       else if (control.type === 'range' && typeof value === 'number' && Number.isFinite(value)) options[control.key] = Math.min(control.max, Math.max(control.min, Number((control.min + Math.round((value - control.min) / control.step) * control.step).toFixed(8))));

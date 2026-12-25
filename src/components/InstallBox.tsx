@@ -68,7 +68,7 @@ export function InstallBox() {
       <div className="install-box__line" role="tabpanel" id={`${id}-command`} aria-labelledby={`${id}-${selected}`}>
         <code><span aria-hidden="true">$ </span>{installCommand(selected)}</code>
         <button type="button" className="install-box__copy" onClick={copy} aria-label={status === 'Copied' ? 'Copied' : 'Copy install command'}>
-          {status === 'Copied' ? <span>Copied</span> : <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" /><path d="M11 5V3a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></svg>}
+          {status === 'Copied' ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m3 8 3 3 7-7" /></svg> : <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" /><path d="M11 5V3a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></svg>}
         </button>
         <span className="install-box__status" role="status" aria-live="polite">{status}</span>
       </div>

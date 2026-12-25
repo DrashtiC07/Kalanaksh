@@ -9,6 +9,7 @@ interface HeaderProps {
   onToggleTheme: () => void;
   activeView: View;
   onSelectView: (view: View) => void;
+  onPrefetch?: (view: View) => void;
 }
 
 export function Header({
@@ -16,6 +17,7 @@ export function Header({
   onToggleTheme,
   activeView,
   onSelectView,
+  onPrefetch,
 }: HeaderProps) {
   const [themeHidden, setThemeHidden] = useState(false);
   useEffect(() => {
@@ -59,6 +61,7 @@ export function Header({
               type="button"
               className={`nav-tab ${activeView === 'studio' ? 'nav-tab--active' : ''}`}
               onClick={() => onSelectView('studio')}
+              onMouseEnter={() => onPrefetch?.('studio')} onFocus={() => onPrefetch?.('studio')} onTouchStart={() => onPrefetch?.('studio')}
               aria-current={activeView === 'studio' ? 'page' : undefined}
             >
               Studio
@@ -67,6 +70,7 @@ export function Header({
               type="button"
               className={`nav-tab ${activeView === 'credits' ? 'nav-tab--active' : ''}`}
               onClick={() => onSelectView('credits')}
+              onMouseEnter={() => onPrefetch?.('credits')} onFocus={() => onPrefetch?.('credits')} onTouchStart={() => onPrefetch?.('credits')}
               aria-current={activeView === 'credits' ? 'page' : undefined}
             >
               Credits

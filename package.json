@@ -73,6 +73,8 @@
   ],
   "scripts": {
     "dev": "vite",
+    "gen:routes": "node scripts/generate-route-data.mjs",
+    "prebuild": "node scripts/generate-route-data.mjs --check && npm run gen:routes",
     "build": "tsc && vite build",
     "build:lib": "vite build --config vite.lib.config.ts && tsc --ignoreConfig --declaration --emitDeclarationOnly --outDir dist-lib/types --rootDir src/engine --target es2022 --module esnext --moduleResolution bundler --jsx react-jsx --skipLibCheck src/engine/index.ts src/engine/react.tsx src/engine/vue.ts src/engine/css.ts src/engine/svg.ts src/engine/tailwind.ts src/engine/crafts.ts && node scripts/fix-declaration-imports.mjs",
     "preview": "vite preview",
@@ -84,18 +86,19 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "playwright": "^1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "svelte": "^5.60.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2",
-    "vue": "^3.5.47",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "vue": "^3.5.47"
   },
   "peerDependencies": {
     "react": ">=18",
-    "vue": ">=3",
-    "svelte": ">=5"
+    "svelte": ">=5",
+    "vue": ">=3"
   },
   "peerDependenciesMeta": {
     "react": {

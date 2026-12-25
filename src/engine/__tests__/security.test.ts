@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { patternCss, patternSvg } from '../pattern';
 import { tileToSvg, tileToPatternSvg } from '../export';
 import { PATTERN_STYLES } from '../index';
+import { readStudioState } from '../../components/studioUrl';
+import { postcardText } from '../../components/exportPresets';
 
 describe('untrusted pattern inputs', () => {
   it.each(['"/><script>alert(1)</script>', "');}", 'javascript:alert(1)', 'url(https://evil.test)', 'x'.repeat(10000)])('rejects unsafe palette colors', (color) => {
@@ -20,5 +22,23 @@ describe('untrusted pattern inputs', () => {
       const palette = { ...style.presets[0], ground: '\"/><script>alert(1)</script>' };
       expect(() => style.render({}, palette)).toThrow();
     }
+  });
+  it.each(['</style>', '</svg>', '\"/><script>', 'url(javascript:alert(1))', 'x'.repeat(10000)])('rejects hostile craft and palette values', value => {
+    expect(() => patternCss(value)).toThrow();
+    expect(() => patternSvg('bandhani', { palette: { ground: value, main: '#fff', accent: '#000' } })).toThrow();
+  });
+  it.each(['{', '{"__proto__":{"polluted":true},"constructor":{},"dotSize":1e300}', '{"dotSize":"\\u202e<script>"}', 'x'.repeat(10000)])('ignores hostile URL state', value => {
+    const style = PATTERN_STYLES.find(item => item.id === 'bandhani')!;
+    const query = `?craft=bandhani&params=${encodeURIComponent(value)}&c=bad.bad.bad`;
+    const state = readStudioState(query, style);
+    expect(Object.prototype).not.toHaveProperty('polluted');
+    expect(state.palette.ground).toMatch(/^#[0-9a-f]{3,8}$/i);
+    expect(JSON.stringify(state)).not.toContain('<script>');
+  });
+  it.each(['Hello\u202e world', 'e\u0301\u2066ok', '??'.repeat(10000), '</svg>\u0000'])('sanitizes postcard length and controls', value => {
+    const clean = postcardText(value, 60);
+    expect(Array.from(clean).length).toBeLessThanOrEqual(60);
+    expect(clean).not.toMatch(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/);
+    expect(clean).toBe(clean.normalize('NFC'));
   });
 });

@@ -30,6 +30,14 @@ For theme colors, `patternSvg('bandhani', { palette: 'css-vars' })` returns SVG 
 
 ## Recipes
 
+### Using Kalanaksh? Add a credit
+
+```html
+<a href="https://kalanaksh.vercel.app/"><img src="https://kalanaksh.vercel.app/badge-light.svg" alt="Patterns by Kalanaksh" width="176" height="28"></a>
+```
+
+Use `badge-dark.svg` for dark backgrounds.
+
 Use `patternCss('ajrakh', { palette: 'kutch-indigo-madder', variables: true })` on a hero, or apply the result to a card element. Increase `scale` for a wallpaper repeat; swap palette IDs for dark mode. Palette variables include `--kalanaksh-ground`, `--kalanaksh-main`, and `--kalanaksh-accent`.
 
 For Tailwind CSS v3, add the plugin to `tailwind.config.js`:

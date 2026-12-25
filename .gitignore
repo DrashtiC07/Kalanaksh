@@ -30,3 +30,13 @@ dist-lib
 !.env.example
 .kilo/
 *.tgz
+/*.png
+
+# Postcard source artwork
+art-source/
+/public/gate*.png
+/public/lotus*.png
+/public/swan*.png
+
+/docs/SECURITY-AUDIT.md
+/public/postcard/**/*.png

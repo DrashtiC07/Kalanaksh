@@ -1,13 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  PNG_PRESETS,
   downloadPng,
   downloadSvg,
   genSnippet,
   tileToDataUri,
   tileToPatternSvg,
-  type PngSizePreset,
   type SnippetTab,
 } from '../engine/export';
 import { getDefaultOptions } from '../engine/utils';
@@ -16,9 +14,27 @@ import { craftCollection, getLoadedCraft, loadCraft } from './craftCatalog';
 import { PatternThumbnail } from './PatternThumbnail';
 import { closeDialog, openDialog } from './dialogMotion';
 import { readStudioState, writeStudioState } from './studioUrl';
+import { LoadingIndicator } from './LoadingIndicator';
+import { EXPORT_PRESETS, cmToPx, exportDimensions, type ExportPreset } from './exportPresets';
+
+const loadCardMaker = () => import('./CardMaker');
+const CardMaker = lazy(loadCardMaker);
 
 type PreviewMode = 'tile' | 'wallpaper' | 'hero' | 'cloth';
 type CodeTab = Exclude<SnippetTab, 'css'>;
+
+export function LibraryTiles({ items, selected, onSelect }: { items: typeof craftCollection; selected: string; onSelect: (id: string) => void }) {
+  return <>{items.map((craft) => <button key={craft.id} type="button" aria-pressed={craft.id === selected} onClick={() => onSelect(craft.id)}><PatternThumbnail id={craft.id} className="studio-library__swatch" /><span>{craft.name}</span></button>)}</>;
+}
+
+function segmentKey(event: ReactKeyboardEvent<HTMLDivElement>) {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+  const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button'));
+  const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+  if (current < 0 || !buttons.length) return;
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+  event.preventDefault(); buttons[next].focus(); buttons[next].click();
+}
 
 /** Resolve keyboard navigation within the PNG size menu. */
 export function sizeMenuNextIndex(key: string, current: number, count: number): number | null {
@@ -113,6 +129,7 @@ export function StudioLayout({ initialStyleId = 'bandhani' }: StudioLayoutProps)
   }, [initialStyleId, attempt]);
 
   if (initialStyle) return <StudioWorkspace initialStyle={initialStyle} />;
+  if (!failed) return <LoadingIndicator />;
   return (
     <div className="panel studio-load">
       <p role="status">{failed ? 'Could not load the pattern.' : 'Loading pattern…'}</p>
@@ -233,14 +250,17 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
   const [previewMode, setPreviewMode] = useState<PreviewMode>('tile');
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [codeTab, setCodeTab] = useState<CodeTab>('js');
-  const [pngPreset, setPngPreset] = useState<PngSizePreset>('1x');
+  const [pngPreset, setPngPreset] = useState<ExportPreset>('1x');
+  const [printCm, setPrintCm] = useState(10);
+  const [cardOpen, setCardOpen] = useState(false);
+  const [pngDone, setPngDone] = useState(false);
   const openSizeMenu = () => {
     const button = sizeButtonRef.current;
     if (!button) return;
     const rect = button.getBoundingClientRect();
-    const menuHeight = Object.keys(PNG_PRESETS).length * 32 + 10;
+    const menuHeight = Math.min(window.innerHeight - 32, Object.keys(EXPORT_PRESETS).length * 44 + 75);
     const above = rect.bottom + menuHeight + 6 > window.innerHeight && rect.top > menuHeight + 6;
-    setSizeMenuPosition({ left: Math.max(8, Math.min(rect.left, window.innerWidth - 152)), top: above ? rect.top - menuHeight - 6 : rect.bottom + 6, above });
+    setSizeMenuPosition({ left: Math.max(8, Math.min(rect.left, window.innerWidth - 280)), top: above ? rect.top - menuHeight - 6 : rect.bottom + 6, above });
     setSizeMenuOpen(true);
   };
   const closeSizeMenu = (restoreFocus = true) => {
@@ -261,6 +281,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number | undefined>(undefined);
   const [copied, setCopied] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [exportingPng, setExportingPng] = useState(false);
 
   const showToast = (msg: string) => {
@@ -401,7 +422,8 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(writeStudioState(window.location.href, style.id, options, palette, style));
-      showToast('Link copied');
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 1500);
     } catch { showToast('Copy failed'); }
   };
 
@@ -410,7 +432,6 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
       await navigator.clipboard.writeText(activeCode);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
-      showToast(`${codeTab.toUpperCase()} copied`);
     } catch {
       showToast('Copy failed');
     }
@@ -427,7 +448,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
   };
 
   const handleDownloadPng = async () => {
-    const preset = PNG_PRESETS[pngPreset];
+    const preset = exportDimensions(pngPreset, printCm);
     setExportingPng(true);
     try {
       await downloadPng(
@@ -437,7 +458,8 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
         preset.width,
         preset.height,
       );
-      showToast(`Downloaded ${preset.width}×${preset.height} PNG`);
+      setPngDone(true); window.setTimeout(() => setPngDone(false), 1500);
+      if (preset.reduced) showToast(`Size reduced to ${preset.width} × ${preset.height} px`);
     } catch {
       showToast('PNG export failed');
     } finally {
@@ -745,7 +767,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
 
           <div className="preview-meta">
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem' }}>
-              <div className="pill-group" role="group" aria-label="Preview zoom scale">
+              <div className="pill-group" role="group" aria-label="Preview zoom scale" onKeyDown={segmentKey}>
                 {[0.75, 1, 1.5].map((s) => (
                   <button
                     key={s}
@@ -759,7 +781,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
                   </button>
                 ))}
               </div>
-              <div className="pill-group" role="group" aria-label="Preview mode">
+              <div className="pill-group" role="group" aria-label="Preview mode" onKeyDown={segmentKey}>
                 <button
                   type="button"
                   className={`btn btn--sm ${previewMode === 'tile' ? 'btn--active' : ''}`}
@@ -851,7 +873,8 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
             </h2>
             <div className="usage-downloads">
               <div className="usage-actions" role="group" aria-label="Sharing and downloads">
-              <button type="button" className="btn btn--sm" onClick={handleCopyLink} title="Copy shareable link" aria-label="Copy shareable link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span className="usage-action-label">Copy link</span></button>
+              <button type="button" className="btn btn--sm" onPointerEnter={() => { void loadCardMaker(); }} onFocus={() => { void loadCardMaker(); }} onClick={() => setCardOpen(true)}>Send a postcard</button>
+              <button type="button" className="btn btn--sm" onClick={handleCopyLink} title="Copy shareable link" aria-label="Copy shareable link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={linkCopied ? 'm5 12 4 4 10-10' : 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2'}/></svg><span className="usage-action-label">Copy link</span><span className="sr-only" aria-live="polite">{linkCopied ? 'Link copied' : ''}</span></button>
               <button
                 type="button"
                 className="btn btn--sm"
@@ -873,15 +896,16 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
                 aria-label="Download PNG"
               >
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M8 2v9M5 8l3 3 3-3M2 13h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d={pngDone ? 'm3 8 3 3 7-7' : 'M8 2v9M5 8l3 3 3-3M2 13h12'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
                 {exportingPng ? 'Exporting…' : 'PNG'}
+                <span className="sr-only" aria-live="polite">{pngDone ? 'PNG downloaded' : ''}</span>
               </button>
-              <button ref={sizeButtonRef} type="button" className="usage-size-segment" aria-label={`PNG size ${PNG_PRESETS[pngPreset].width} pixels`} aria-haspopup="menu" aria-expanded={sizeMenuOpen} aria-controls={sizeMenuOpen ? 'png-size-menu' : undefined}
+              <button ref={sizeButtonRef} type="button" className="usage-size-segment" aria-label={`PNG size ${exportDimensions(pngPreset, printCm).width} pixels`} aria-haspopup="menu" aria-expanded={sizeMenuOpen} aria-controls={sizeMenuOpen ? 'png-size-menu' : undefined}
                 onClick={() => sizeMenuOpen ? closeSizeMenu(false) : openSizeMenu()}
                 onKeyDown={(event) => { if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (!sizeMenuOpen) openSizeMenu(); } }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
-                <span>{PNG_PRESETS[pngPreset].width} px</span>
+                <span>{EXPORT_PRESETS[pngPreset].label}</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
               </button>
               </div>
@@ -938,7 +962,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
                     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                       <path d="M3 8.5l3.5 3.5 6.5-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
-                    Copied!
+                    Copy
                   </>
                 ) : (
                   <>
@@ -950,6 +974,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
                   </>
                 )}
               </button>
+              <span className="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
             </div>
             <pre id="usage-code" className="code-preview" role="tabpanel" tabIndex={0} aria-labelledby={`usage-tab-${codeTab}`}>
               <code>{activeCode.split(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:import|from|const|export|default|function|return)\b|[{}()[\];,:=<>])/g).map((part, index) => {
@@ -991,6 +1016,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
           </button>
           <button ref={codeTriggerRef} type="button" className="dock-button" aria-expanded={desktopPanel === 'code'} aria-controls="desktop-code" onClick={() => setDesktopPanel((panel) => panel === 'code' ? null : 'code')}>Code</button>
+          <button type="button" className="dock-button" onPointerEnter={() => { void loadCardMaker(); }} onFocus={() => { void loadCardMaker(); }} onClick={() => setCardOpen(true)}>Send a postcard</button>
           <button ref={libraryTriggerRef} type="button" className="dock-button dock-library" aria-haspopup="dialog" onClick={openLibrary}>Library <kbd>Ctrl / Cmd K</kbd></button>
         </div>
         <dialog ref={libraryRef} className="studio-library" aria-labelledby="studio-library-title" onClose={() => libraryTriggerRef.current?.focus()}>
@@ -1009,9 +1035,7 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
             const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowDown' ? columns : -columns;
             event.preventDefault(); buttons[Math.max(0, Math.min(buttons.length - 1, current + delta))]?.focus();
           }}>
-            {libraryItems.map((craft) => <button type="button" key={craft.id} aria-pressed={craft.id === style.id} onClick={() => { void handleSelectStyle(craft.id); libraryRef.current?.close(); }}>
-              <PatternThumbnail id={craft.id} className="studio-library__swatch" /><span>{craft.name}</span>
-            </button>)}
+            <LibraryTiles items={libraryItems} selected={style.id} onSelect={(id) => { void handleSelectStyle(id); libraryRef.current?.close(); }} />
           </div> : <p role="status">No patterns found.</p>}
         </dialog>
       </>}
@@ -1037,10 +1061,13 @@ function StudioWorkspace({ initialStyle }: { initialStyle: PatternStyle }) {
           const next = sizeMenuNextIndex(event.key, current, buttons.length);
           if (next !== null) buttons[next]?.focus();
         }}>
-        {(Object.entries(PNG_PRESETS) as [PngSizePreset, (typeof PNG_PRESETS)[PngSizePreset]][]).map(([key, value]) => <button type="button" key={key} role="menuitemradio" aria-checked={pngPreset === key} onClick={() => { setPngPreset(key); closeSizeMenu(); }}>
-          <span>{value.width} px</span>{pngPreset === key && <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m3 8 3 3 7-7" /></svg>}
+        {(Object.entries(EXPORT_PRESETS) as [ExportPreset, (typeof EXPORT_PRESETS)[ExportPreset]][]).map(([key, value]) => <button type="button" key={key} role="menuitemradio" aria-checked={pngPreset === key} onClick={() => { setPngPreset(key); if (key !== 'print') closeSizeMenu(); }}>
+          <span>{value.label}{key !== 'print' ? ` · ${value.width}×${value.height}` : ''}</span>{pngPreset === key && <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m3 8 3 3 7-7" /></svg>}
         </button>)}
+        {pngPreset === 'print' && <label className="usage-print-size">Size (cm) <input type="number" min="1" max="100" step="0.1" value={printCm} onChange={(event) => setPrintCm(Math.max(1, Math.min(100, Number(event.target.value) || 1)))} /> <span>{cmToPx(printCm)} × {cmToPx(printCm)} px at 300 DPI</span></label>}
       </div>, document.body)}
+
+      {cardOpen && <Suspense fallback={<LoadingIndicator />}><CardMaker palette={palette} accent={palette.accent} tile={tile} size={size} craft={style.id} craftName={style.name} region={style.craft.region} story={style.craft.howMade} initialPreset={pngPreset} initialCm={printCm} onClose={() => setCardOpen(false)} /></Suspense>}
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">

@@ -4,6 +4,7 @@ import { Header, type Theme, type View } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { craftCollection, loadCraft } from './components/craftCatalog';
 import { updatePageMetadata } from './siteMetadata';
+import { LoadingIndicator } from './components/LoadingIndicator';
 
 const loadStudio = () => import('./components/StudioLayout');
 const StudioLayout = lazy(loadStudio);
@@ -11,7 +12,8 @@ const preloadStudio = (styleId: string) => {
   void loadStudio().catch(() => {});
   void loadCraft(styleId).catch(() => {});
 };
-const CreditsView = lazy(() => import('./components/CreditsView').then((module) => ({ default: module.CreditsView }))); 
+const loadCredits = () => import('./components/CreditsView');
+const CreditsView = lazy(() => loadCredits().then((module) => ({ default: module.CreditsView })));
 
 class StudioLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -76,10 +78,10 @@ export function App() {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (connection?.saveData) return;
     if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(() => preloadStudio('bandhani'), { timeout: 3000 });
+      const id = window.requestIdleCallback(() => { preloadStudio('bandhani'); void loadCredits().catch(() => {}); }, { timeout: 3000 });
       return () => window.cancelIdleCallback(id);
     }
-    const id = setTimeout(() => preloadStudio('bandhani'), 1500);
+    const id = setTimeout(() => { preloadStudio('bandhani'); void loadCredits().catch(() => {}); }, 1500);
     return () => clearTimeout(id);
   }, []);
 
@@ -111,6 +113,7 @@ export function App() {
         onToggleTheme={toggleTheme}
         activeView={activeView}
         onSelectView={handleSelectView}
+        onPrefetch={(view) => { if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return; if (view === 'studio') preloadStudio(selectedStyleId); if (view === 'credits') void loadCredits().catch(() => {}); }}
       />
 
       <main id="main-content" className={activeView === 'credits' ? 'page-main page-main--credits' : 'page-main'} ref={mainRef} tabIndex={-1}>
@@ -120,11 +123,7 @@ export function App() {
         {activeView === 'studio' && (
           <StudioLoadBoundary>
             <Suspense
-              fallback={
-                <div className="panel studio-load" role="status">
-                  Loading studioâ€¦
-                </div>
-              }
+              fallback={<LoadingIndicator />}
             >
               <StudioLayout
                 key={selectedStyleId}
@@ -133,7 +132,7 @@ export function App() {
             </Suspense>
           </StudioLoadBoundary>
         )}
-        {activeView === 'credits' && <Suspense fallback={<div className="panel studio-load" role="status">Loading credits...</div>}><CreditsView /></Suspense>}
+        {activeView === 'credits' && <Suspense fallback={<LoadingIndicator />}><CreditsView /></Suspense>}
       </main>
 
       <Footer />

@@ -30,7 +30,8 @@ export function CreditsView() {
           </button>
         ))}</div>
       </section>
-      <section className="credits-content credits-note"><h2>A note on attribution</h2><p>Kalanaksh creates digital interpretations, not handmade textiles or replicas. GI details and sources are provided for research; unverified status is identified in each craft story.</p><p>Footer artwork is AI-generated illustration.</p></section>
+      <section className="credits-content credits-note"><h2>A note on attribution</h2><p>Kalanaksh creates digital interpretations, not handmade textiles or replicas. GI details and sources are provided for research; unverified status is identified in each craft story.</p><p>Footer artwork is AI-generated illustration.</p><p>Postcard illustrations are AI-assisted and are not part of the npm library.</p><p>Emoji: Microsoft Fluent Emoji (MIT). Fonts: Cormorant Garamond, Noto Serif Gujarati, Shrikhand, Hind Vadodara and Pinyon Script (OFL).</p></section>
+      <section className="credits-content credits-note"><h2>Using Kalanaksh? Add a credit</h2><pre><code>{'<a href="https://kalanaksh.vercel.app/"><img src="https://kalanaksh.vercel.app/badge-light.svg" alt="Patterns by Kalanaksh" width="176" height="28"></a>'}</code></pre></section>
       <dialog id="craft-story-dialog" ref={dialog} className="craft-dialog" aria-label="Craft story" onCancel={(event) => { event.preventDefault(); closeDialog(dialog.current); }} onClose={() => setOpenId(null)}>
         <div className="craft-dialog__header"><p className="textile-eyebrow">CRAFT NOTES</p><button type="button" className="btn" onClick={() => closeDialog(dialog.current)}>Close</button></div>
         {status && <p role="status">{status === 'loading' ? 'Loading craft story...' : 'Could not load this craft. Please try again.'}</p>}
