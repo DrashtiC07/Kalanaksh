@@ -1,10 +1,12 @@
+import { loadStickers, stickersAllowed } from '../../components/postcardAssets';
+import { blendPixel, waterFade } from '../../components/motifBlending';
 import { describe, expect, it } from 'vitest';
 import { PATTERN_STYLES, patternCss } from '../index';
 import kalanaksh from '../tailwind';
 import { readStudioState, writeStudioState } from '../../components/studioUrl';
 import type { PatternName, PaletteName } from '../types';
 import { EXPORT_PRESETS, capCanvas, cmToPx, contrastInk, exportDimensions, postcardText } from '../../components/exportPresets';
-import { fitLines, papers, intersectsLabel } from '../../components/postcardDrawing';
+import { fitLines, papers, intersectsLabel, portraitCardRect } from '../../components/postcardDrawing';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LibraryTiles } from '../../components/StudioLayout';
@@ -13,6 +15,10 @@ import { craftCollection } from '../../components/craftCatalog';
 const pattern: PatternName = 'bandhani';
 const palette: PaletteName = 'kumkum-cream';
 
+describe('motif blending', () => {
+  it('gently harmonizes colours without flattening artwork', () => { const result=blendPixel(180,100,80,'#f8d9e0'); expect(result[0]).toBeGreaterThan(result[1]); expect(result[0]).toBeLessThanOrEqual(180); expect(result[0]).toBeGreaterThan(150); });
+  it('fades only the lower water boundary', () => { expect(waterFade(20,100)).toBe(1); expect(waterFade(100,100)).toBe(0); expect(waterFade(93,100)).toBeCloseTo(.5); });
+});
 describe('developer experience', () => {
   it('renders uniform library buttons without story links', () => {
     const html = renderToStaticMarkup(createElement(LibraryTiles, { items: craftCollection, selected: 'bandhani', onSelect: () => {} }));
@@ -45,6 +51,10 @@ describe('developer experience', () => {
     expect(result.size).toBeLessThan(100);
     expect(result.lines).toHaveLength(2);
     expect(result.lines.every(line => measure(line, result.size) <= 400)).toBe(true);
+  });
+  it('fits common and Gujarati greetings without ellipsis', () => {
+    const measure=(text:string,size:number)=>Array.from(text).length*size*.45;
+    for(const greeting of ['Happy Navratri', 'Happy Uttarayan and best wishes', '\u0aa8\u0ab5\u0ab0\u0abe\u0aa4\u0acd\u0ab0\u0ac0\u0aa8\u0ac0 \u0ab6\u0ac1\u0aad\u0ac7\u0a9a\u0acd\u0a9b\u0abe']) { const result=fitLines(greeting,350,measure,100); expect(result.overflow).toBe(false); expect(result.lines.length).toBeLessThanOrEqual(2); expect(result.lines.join('')).not.toContain('\u2026'); }
   });
   it('selects AA text for every postcard paper', () => {
     const luminance = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
@@ -100,5 +110,24 @@ describe('developer experience', () => {
     expect(link).not.toContain('params=');
     expect(readStudioState(new URL(link).search, style).options.dotSize).toBe(4);
     expect(readStudioState(new URL(link).search, style).palette).toEqual(style.presets[1]);
+  });
+});
+
+
+describe('portrait card liner', () => {
+  it.each([[1080, 1920], [1170, 2532]])('keeps a square card in the safe zone at %s x %s', (width, height) => {
+    const card = portraitCardRect(width, height);
+    expect(card.size / width).toBeCloseTo(.86);
+    expect(card.x).toBeCloseTo((width - card.size) / 2);
+    expect(card.y).toBeGreaterThanOrEqual(height * .14);
+    expect(card.y + card.size).toBeLessThanOrEqual(height * .82);
+  });
+});
+
+describe('disabled postcard stickers', () => {
+  it('skips asset loading and rendering for every selection', async () => {
+    expect(stickersAllowed()).toBe(false);
+    expect(await loadStickers('Auto', 'Happy Navratri')).toEqual([]);
+    expect(await loadStickers('Floral', 'Happy Holi')).toEqual([]);
   });
 });

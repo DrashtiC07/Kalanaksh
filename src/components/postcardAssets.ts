@@ -1,3 +1,5 @@
+export const STICKERS_ENABLED = false;
+export const stickersAllowed = () => STICKERS_ENABLED;
 const fontDefs = [
   ['Cormorant Garamond','cormorant-garamond','latin',[600,700],'italic'], ['Rasa','rasa','latin',[500,700],'normal'], ['Rasa','rasa','gujarati',[500,700],'normal'], ['Shrikhand','shrikhand','latin',[400],'normal'], ['Kumar One','kumar-one','gujarati',[400],'normal'], ['Kumar One','kumar-one','latin',[400],'normal'], ['Great Vibes','great-vibes','latin',[400],'normal'], ['Pinyon Script','pinyon-script','latin',[400],'normal'],
 ] as const;
@@ -15,7 +17,7 @@ export async function loadBackFonts(name: string, region: string, story: string)
 }
 const cache = new Map<string,Promise<HTMLImageElement | null>>();
 export async function loadStickers(selection: string, greeting: string) {
-  if (selection === 'Off' || /holi/i.test(greeting)) return [];
+  if (!stickersAllowed() || selection === 'Off' || /holi/i.test(greeting)) return [];
   const sets: Record<string,string[]> = { Navratri:['diya-lamp','cherry-blossom','sparkles'], Deepavali:['diya-lamp','sparkles','lotus'], Uttarayan:['kite','sun-with-face'], Eid:['crescent-moon','star','sparkles'], Vivah:['lotus','swan','blossom'], Birthday:['sparkles','cherry-blossom','blossom'], Floral:['lotus','cherry-blossom','hibiscus','blossom','leaf-fluttering-in-wind'] };
   const auto = /navratri/i.test(greeting) ? 'Navratri' : /deepavali/i.test(greeting) ? 'Deepavali' : /uttarayan/i.test(greeting) ? 'Uttarayan' : /eid/i.test(greeting) ? 'Eid' : /vivah/i.test(greeting) ? 'Vivah' : /birthday/i.test(greeting) ? 'Birthday' : 'Floral';
   const picks = sets[selection === 'Auto' ? auto : selection] ?? sets.Floral;

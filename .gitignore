@@ -40,3 +40,7 @@ art-source/
 
 /docs/SECURITY-AUDIT.md
 /public/postcard/**/*.png
+
+postcard-qa-final/
+postcard-pink-check/
+postcard-qa/
