@@ -1,3 +1,4 @@
+import '../styles/footer.css'
 import { useEffect, useRef, useState } from "react";
 
 const BASE = import.meta.env.BASE_URL;
@@ -23,58 +24,7 @@ const ARC = 106.8; // circumference of the energy ring (r = 17)
 const BASS = [1, 0, 0, 0, 1, 0.55, 0, 0]; // dhol, 8 steps per bar
 const TILLI = [0, 0, 1, 0.5, 0, 0, 1, 0.5];
 
-const CSS = `
-.hf{--hf-h:clamp(104px,8.5vw,140px);--hf-dh:calc(var(--hf-h)*.8);position:relative;width:100%;overflow:hidden;isolation:isolate}
-.hf-defs{position:absolute;width:0;height:0;overflow:hidden}
-.hf-scene{position:relative;height:calc(var(--hf-h) + 28px);touch-action:pan-y}
-.hf-sky{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(255,236,190,0) 0%,rgba(250,200,120,.30) 70%,rgba(244,170,90,.42) 100%)}
 
-.hf-art{position:absolute;inset:0;z-index:1;will-change:transform}
-.hf-scene:not(.hf-scene--ready) .hf-art,.hf-scene:not(.hf-scene--ready) .hf-stage{opacity:0}
-.hf-track{position:absolute;bottom:0;left:50%;display:flex;transform:translateX(-50.98%)}
-.hf-img{display:block;flex:none;max-width:none;height:calc(var(--hf-h)*1.25);width:auto;user-select:none;-webkit-user-drag:none}
-.hf-img--flip{transform:scaleX(-1)}
-
-.hf-glow{position:absolute;left:50%;bottom:0;z-index:2;pointer-events:none;width:calc(var(--hf-h)*1.9);height:calc(var(--hf-h)*1.15);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,238,200,.55),rgba(255,238,200,0))}
-
-.hf-stage{position:absolute;left:50%;bottom:calc(var(--hf-h)*.045);z-index:3;display:flex;align-items:flex-end;gap:clamp(3px,.6vw,10px);transform:translateX(-50%);pointer-events:none}
-.hf-lean{position:relative;transform-origin:50% 100%}
-.hf-lean::after{content:"";position:absolute;left:8%;right:8%;bottom:-3%;height:9%;z-index:-1;background:radial-gradient(closest-side,rgba(28,10,2,.5),rgba(28,10,2,0))}
-.hf-dancer{transform-origin:50% 100%;will-change:transform}
-.hf-dancer img{display:block;height:var(--hf-dh);width:auto;filter:drop-shadow(0 3px 4px rgba(25,10,3,.35));user-select:none;-webkit-user-drag:none}
-.hf-ring{position:absolute;left:4%;right:4%;bottom:-5%;height:13%;border-radius:50%;border:1.5px solid rgba(255,206,110,.95);box-shadow:0 0 8px rgba(255,190,80,.55);opacity:0;pointer-events:none}
-.hf-spark{position:absolute;z-index:2;left:calc(var(--hf-dh)*.8133 + 2px);top:calc(var(--hf-dh)*.3);width:calc(var(--hf-dh)*.55);height:calc(var(--hf-dh)*.55);margin:calc(var(--hf-dh)*-.275) 0 0 calc(var(--hf-dh)*-.275);border-radius:50%;background:radial-gradient(circle,rgba(255,250,225,.95) 0%,rgba(255,205,90,.75) 28%,rgba(255,150,40,0) 68%);opacity:0;transform:scale(.25);pointer-events:none}
-
-.hf-pads{position:absolute;inset:0;z-index:4;display:flex;pointer-events:none}
-.hf-pad{flex:1}
-.hf-live .hf-pad{pointer-events:auto;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
-
-.hf-toran{position:absolute;top:0;left:0;right:0;z-index:4;pointer-events:none}
-.hf-rope{display:block;width:100%;height:8px}
-.hf-rope path{fill:none;stroke:#a9772a;stroke-width:1.3;vector-effect:non-scaling-stroke}
-.hf-strands{position:absolute;top:3px;left:0;right:0;display:flex;justify-content:space-between;padding:0 10px}
-.hf-strand{display:block;flex:none;transform-origin:50% 0;animation:hf-sway 4.4s ease-in-out infinite}
-.hf-live .hf-strand{animation-duration:2.6s}
-
-.hf-pill{position:absolute;left:10px;bottom:8px;z-index:5;padding:5px 11px;border-radius:999px;font:500 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#4a3a22;background:rgba(246,236,214,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 3px rgba(0,0,0,.18);pointer-events:none}
-
-.hf-play{position:absolute;right:12px;bottom:6px;z-index:5;width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#4a3a22;background:rgba(246,236,214,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hf-play:not(.on){animation:hf-breathe 3.2s ease-in-out infinite}
-.hf-play:focus-visible{outline:2px solid #b45309;outline-offset:3px}
-.hf-play svg.i{width:12px;height:12px;fill:currentColor}
-.hf-arc{position:absolute;left:-4px;top:-4px;width:38px;height:38px;transform:rotate(-90deg);pointer-events:none;fill:none;stroke-width:2.2}
-.hf-arc circle:first-child{stroke:rgba(120,80,20,.18)}
-.hf-arc circle:last-child{stroke:#e08a0b;stroke-linecap:round}
-
-.hf-combo{position:absolute;right:54px;bottom:9px;z-index:5;padding:5px 10px;border-radius:999px;font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#7a3b00;background:rgba(255,232,170,.94);box-shadow:0 1px 3px rgba(0,0,0,.18);opacity:0;transform:translateY(4px) scale(.96);transition:opacity .2s,transform .2s;pointer-events:none}
-.hf-combo.on{opacity:1;transform:none}
-
-@keyframes hf-sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
-@keyframes hf-breathe{0%,100%{box-shadow:0 1px 3px rgba(0,0,0,.2),0 0 0 0 rgba(224,138,11,.35)}60%{box-shadow:0 1px 3px rgba(0,0,0,.2),0 0 0 8px rgba(224,138,11,0)}}
-
-@media (prefers-reduced-motion:reduce){.hf-strand,.hf-play:not(.on){animation:none}}
-@media (max-width:640px){.hf{--hf-dh:calc(var(--hf-h)*.78)}.hf-strands>:nth-child(n+15){display:none}.hf-stage{left:calc(50% + 22px);bottom:calc(var(--hf-h)*.045 + 4px)}.hf-pill{left:6px;bottom:6px;padding:4px 9px;font-size:9.5px}.hf-play{right:8px;bottom:4px}.hf-combo{right:50px;bottom:7px}}
-`;
 
 let visitRequest: Promise<number | undefined> | undefined
 
@@ -509,7 +459,6 @@ export function Footer() {
 
   return (
     <footer className={`hf${playing ? " hf-live" : ""}`} aria-label="Footer">
-      <style>{CSS}</style>
       <svg
         className="hf-defs"
         width="0"

@@ -90,6 +90,13 @@ export function CreditsView({ theme = 'light' }: { theme?: Theme }) {
             <dd>Kalanaksh Letters uses Great Vibes, Cormorant Garamond and Rasa under the SIL Open Font License.</dd>
           </dl>
         </section>
+        <section id="privacy" aria-labelledby="privacy-heading">
+          <h2 id="privacy-heading">Privacy</h2>
+          <p>Creating a link encrypts your letter in this browser. Upstash stores the encrypted copy for up to 365 days. Anyone with the full link can read it. Keep it private.</p>
+          <p>New links have a separate revocation key in this browser’s local storage. Reopen the letter here to revoke it. Clearing or blocking storage removes that option. Revocation cannot erase saved copies or older letters embedded directly in links.</p>
+          <p>Vercel handles site requests. We use temporary counters keyed by a hash of your IP address to limit traffic. Upstash keeps an aggregate visit count. This tab remembers whether it has counted a visit. Preferences and saved palettes stay in your browser.</p>
+          <a href="https://github.com/DrashtiC07/Kalanaksh/security/advisories/new">Report a security issue</a>
+        </section>
         <section aria-labelledby="badge-heading">
           <h2 id="badge-heading">Credit Kalanaksh</h2>
           <p>Copy the badge HTML and paste it on your site where you’d like the credit to appear.</p>

@@ -1,5 +1,10 @@
-# Security policy
+# Reporting a security issue
 
-Security fixes are supported for the latest release only.
+Please [report a vulnerability privately](https://github.com/DrashtiC07/Kalanaksh/security/advisories/new).
+Include the affected page or package version, what you observed and steps to reproduce
+with a test letter. Please leave out real letter links, tokens and personal information.
 
-Please report vulnerabilities through GitHub private vulnerability reporting at https://github.com/DrashtiC07/Kalanaksh/security/advisories/new. For non-sensitive issues, use the repository's Issues page. Do not disclose vulnerabilities publicly before a fix is available.
+Security fixes are supported for the latest release only. Please avoid public
+disclosure until a fix is available. Use GitHub Issues for non-sensitive bugs.
+Please avoid testing against other
+people’s letters or sending high volumes of traffic to the live site.
