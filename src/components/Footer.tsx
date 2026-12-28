@@ -641,7 +641,7 @@ export function Footer() {
           </div>
         </div>
 
-        <span className="hf-pill">© 2026 Kalanaksh Studio · MIT License<VisitCount/></span>
+        <span className="hf-pill">© 2026 Kalanaksh<span className="hf-studio"> Studio</span> · MIT<span className="hf-license"> License</span> · <a href="https://github.com/DrashtiC07/Kalanaksh">GitHub</a><VisitCount/></span>
         <span
           className={`hf-combo${combo >= 3 ? " on" : ""}`}
           aria-hidden="true"

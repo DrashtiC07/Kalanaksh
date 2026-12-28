@@ -81,6 +81,7 @@ export function CreditsView({ theme = 'light' }: { theme?: Theme }) {
       <div className="credits-content credits-colophon">
         <section aria-labelledby="attribution-heading">
           <h2 id="attribution-heading">A note on attribution</h2>
+          <p>Kalanaksh is open source. <a href="https://github.com/DrashtiC07/Kalanaksh">Explore on GitHub</a></p>
           <p>Gujarat’s textile traditions inspire these digital patterns. Each story links to official references. A geographical indication (GI) applies to the named regional product. Our digital designs carry no GI certification.</p>
           <dl>
             <dt>Illustration</dt>
