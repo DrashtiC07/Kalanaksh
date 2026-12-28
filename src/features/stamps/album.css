@@ -15,3 +15,5 @@
 .stamp-album figcaption small{display:block;margin-top:6px;text-transform:capitalize;letter-spacing:.04em}.stamp-plate .stamp-lining{transform:none;rotate:none}.stamp-tray button{font-size:12px;padding-inline:0}
 
 .stamp-album .letters-start {width:fit-content;min-height:44px;height:44px;padding-inline:20px;font-size:14px;justify-self:center}
+
+.stamp-save{display:contents}.stamp-plate .route-loader{min-height:0;height:100%;position:relative}

@@ -1,4 +1,5 @@
-import {useEffect,useState} from 'react'
+import {LoadingIndicator} from '../../components/LoadingIndicator'
+import {useEffect,useState,useRef} from 'react'
 import {PatternThumbnail} from '../../components/PatternThumbnail'
 import {stampImage, stamps} from './stamps'
 import {textilePlates,textileStamp} from './textileStamps'
@@ -12,47 +13,34 @@ const plates = [
 ] as const
 const originals = stamps.map(stampImage)
 
-// Prepare the file before the tap so mobile browsers can use a native download.
 function StampDownload({image,place}:{image:string;place:string}){
-  const [mobile]=useState(()=>window.matchMedia('(pointer: coarse), (max-width: 820px)'))
-  const [png,setPng]=useState(mobile.matches)
-  const [url,setUrl]=useState<string>()
-  useEffect(()=>{
-    const update=()=>setPng(mobile.matches)
-    mobile.addEventListener('change',update)
-    return ()=>mobile.removeEventListener('change',update)
-  },[mobile])
-  useEffect(()=>{
-    if(!png)return
-    let active=true
-    let download=''
-    const source=new Image()
-    source.src=image
-    source.decode().then(()=>{
-      if(!active)return
-      const canvas=document.createElement('canvas')
-      canvas.width=source.naturalWidth
-      canvas.height=source.naturalHeight
-      const context=canvas.getContext('2d')
-      if(!context)throw Error('Canvas unavailable')
-      context.drawImage(source,0,0)
-      canvas.toBlob(blob=>{
-        if(!active)return
-        download=blob ? URL.createObjectURL(blob) : ''
-        setUrl(download)
-      },'image/png')
-    }).catch(()=>{if(active)setUrl('')})
-    return ()=>{
-      active=false
-      if(download)URL.revokeObjectURL(download)
-      setUrl(undefined)
-    }
-  },[image,png])
-  if(png && !url)return <span className="letters-start" role="status">
-    {url===''?'Could not prepare PNG. Please reload and try again.':'Preparing stamp…'}
-  </span>
-  return <a className="btn letters-start" href={png?url:image}
-    download={'kalanaksh-'+place.toLowerCase()+(png?'.png':'.svg')}>Save stamp</a>
+  const [busy,setBusy]=useState(false)
+  const [url,setUrl]=useState('')
+  const [error,setError]=useState(false)
+  const controller=useRef<AbortController | null>(null)
+  useEffect(()=>()=>{controller.current?.abort(); if(url)URL.revokeObjectURL(url)},[url])
+  const filename='kalanaksh-'+place.toLowerCase()+'.png'
+  async function save(){
+    const {signal}=controller.current=new AbortController()
+    setBusy(true)
+    setError(false)
+    try{
+      const {stampPng}=await import('./stampPng')
+      const blob=await stampPng(image,signal)
+      if(signal.aborted)return
+      const link=document.createElement('a')
+      link.href=URL.createObjectURL(blob)
+      link.download=filename
+      setUrl(link.href)
+      link.click()
+    }catch{if(!signal.aborted)setError(true)}
+    finally{setBusy(false)}
+  }
+  return url ? <a className="btn letters-start" href={url} download={filename}>Save stamp</a> :
+    <div className="stamp-save">
+      <button className="btn letters-start" disabled={busy} onClick={save}>{busy?'Saving 8K\u2026':'Save stamp'}</button>
+      {error && <p role="alert">PNG unavailable. <a href={image} download={filename.replace('.png','.svg')}>Save vector SVG</a></p>}
+    </div>
 }
 
 export default function StampAlbum(){
@@ -85,7 +73,7 @@ export default function StampAlbum(){
     <figure aria-live="polite">
       <div className="stamp-plate">
         <PatternThumbnail key={craft} className="stamp-lining" id={craft} eager scale={.58}/>
-        {image ? <img src={image} alt={subject}/> : <p role="status">{image===''?'Stamp unavailable':'Preparing stamp…'}</p>}
+        {image ? <img src={image} alt={subject}/> : image===''?<p role="status">Stamp unavailable</p>:<LoadingIndicator/>}
       </div>
       <figcaption>{subject}, {place}
         {second && <small>{craft} × {second}</small>}

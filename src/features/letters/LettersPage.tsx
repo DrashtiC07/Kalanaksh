@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../components/LoadingIndicator';
 import { lazy, Suspense, useState } from 'react';
 import Letter, { letterSets, useFabric } from './Letter';
 import { Envelope, Letterhead, Paper, PressedFlowers } from './Stationery';
@@ -27,7 +28,7 @@ export default function LettersPage(){
       <button aria-pressed={!album} onClick={()=>setAlbum(false)}>Letters</button>
       <button aria-pressed={album} onClick={()=>setAlbum(true)}>Stamps</button>
     </div>}
-    {album ? <Suspense fallback={<p role="status">Opening album…</p>}><StampAlbum/></Suspense> : <div className="letters-page">
+    {album ? <Suspense fallback={<LoadingIndicator />}><StampAlbum/></Suspense> : <div className="letters-page">
     <div className="letters-copy">
       <p className="textile-eyebrow">Kalanaksh  /  Letters</p>
       <h1>Put it in <em>writing.</em></h1>
