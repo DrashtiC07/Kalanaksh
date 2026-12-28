@@ -18,7 +18,8 @@ export default defineConfig(({ mode }) => {
     const description = site.descriptions[page];
     const url = new URL(page === 'home' ? '' : `${page}/`, siteUrl).href;
     const image = new URL('og.png', siteUrl).href;
-    return `<title>${escape(title)}</title>
+    const verification = env.VITE_GOOGLE_SITE_VERIFICATION?.trim() || (siteUrl === site.baseUrl + '/' ? 'wSf6Q3eK5jkQ8t7TlMpyxpqWrAiUkA627wnEHak9Nj0' : '');
+    return `${page === 'home' && verification ? `<meta name="google-site-verification" content="${escape(verification)}" />` : ''}<title>${escape(title)}</title>
     <meta name="description" content="${escape(description)}" />
     <link rel="canonical" href="${escape(url)}" />
     <meta property="og:type" content="website" />
@@ -35,7 +36,7 @@ export default defineConfig(({ mode }) => {
     <meta name="twitter:title" content="${escape(title)}" />
     <meta name="twitter:description" content="${escape(description)}" />
     <meta name="twitter:image" content="${escape(image)}" />
-    <script id="site-structured-data" type="application/ld+json">${page === 'home' ? jsonLd : page === 'credits' ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Archive', item: siteUrl }, { '@type': 'ListItem', position: 2, name: 'Credits', item: url }] }) : ''}</script>`;
+    <script id="site-structured-data" type="application/ld+json">${page === 'home' ? jsonLd : JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Archive', item: siteUrl }, { '@type': 'ListItem', position: 2, name: { studio: 'Studio', letters: 'Post', credits: 'Credits' }[page], item: url }] })}</script>`;
   };
   const replaceMeta = (html: string, page: 'home' | 'studio' | 'letters' | 'credits') => html.replace(/<!-- SEO-START -->[\s\S]*?<!-- SEO-END -->/, `<!-- SEO-START -->\n    ${meta(page)}\n    <!-- SEO-END -->`).replace('%JSON_LD_HASH%', hash).replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root"><noscript><main><h1>${escape(site.titles[page])}</h1><p>${escape(site.descriptions[page])}</p>${page === 'credits' ? `<ul>${crafts.map(craft => `<li>${escape(craft.name)}</li>`).join('')}</ul>` : ''}<p>JavaScript is required for the interactive studio.</p></main></noscript></div>`);
   let building = false;
