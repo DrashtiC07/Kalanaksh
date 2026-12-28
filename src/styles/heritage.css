@@ -1924,6 +1924,10 @@ body { font-size: 16px; line-height: 1.5; }
 .hf .hf-stage { bottom: calc(var(--hf-h) * .045 + 48px) !important; }
 .hf .hf-pill, .hf .hf-play { position: static !important; grid-row: 2; z-index: 5; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .hf .hf-pill { grid-column: 1; justify-self: start; margin-left: 16px; background: transparent; }
+.hf .hf-pill a { pointer-events: auto; color: inherit; padding-block: 10px; text-underline-offset: 3px; }
+@media (max-width: 400px) {
+  .hf-license, .hf-studio { display: none; }
+}
 .hf .hf-visits { display:inline-block; margin-left:12px; padding-left:12px; border-left:1px solid #4a3a2255; font-variant-numeric:tabular-nums; }
 .hf .hf-play { grid-column: 2; justify-self: end; margin-right: 16px; width: 44px; height: 44px; background: transparent; }
 @media (max-width: 440px) {
