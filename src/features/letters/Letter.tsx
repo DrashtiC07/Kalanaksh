@@ -1,6 +1,6 @@
 import { Melody, keepsake } from './LetterExtras';
 import { FutureLetter } from './FutureLetter';
-import { openLetterLink, saveLetter } from './shortLink';
+import { openLetterLink, saveLetter, revoker } from './shortLink';
 import { LetterPicker } from './LetterPicker';
 import { Logo } from '../../components/Logo';
 import { PatternThumbnail } from '../../components/PatternThumbnail';
@@ -113,6 +113,20 @@ export default function Letter(props:LetterProps) {
   return <LetterRoom {...props} shared={token?encoded:props.shared}/>;
 }
 
+function Revoke({token,onDone}:{token:string,onDone:()=>void}) {
+  const [remove,setRemove]=useState<()=>Promise<void>>()
+  const [message,setMessage]=useState('')
+  useEffect(()=>{void revoker(token).then(fn=>setRemove(()=>fn))},[token])
+  if (!remove) return null
+  return <div className="dispatch-edit">
+    <button disabled={message==='Revoking…'} onClick={async()=>{
+      if (!confirm('Revoke this link permanently? Saved copies will remain.')) return
+      setMessage('Revoking…')
+      try {await remove(); onDone()} catch {setMessage('Could not revoke. Try again.')}
+    }}>Revoke link</button><span role="status">{message}</span>
+  </div>
+}
+
 function LetterRoom({preset,craft=preset?.craft ?? 'bandhani',shared,close}:LetterProps) {
   const [data,setData] = useState(() => shared === undefined ? undefined : read(shared));
   const [edge, setEdge] = useState(data?.edge ?? craft);
@@ -190,6 +204,7 @@ function LetterRoom({preset,craft=preset?.craft ?? 'bandhani',shared,close}:Lett
   }
   const saved = useRef<{payload:string,url:string} | null>(null);
   const [busy,setBusy] = useState(false);
+  const [activeLink,setActiveLink] = useState('');
   const failure = 'Could not create a link. Please try again.';
   function payload() {
     const bytes = new TextEncoder().encode(JSON.stringify([wrap,edge,to,body,from,cut,paper,wax,emblem,emblem==='Initials'?initials:'',borderTone,override ? coverTone : borderTone,'greeting']));
@@ -206,6 +221,7 @@ function LetterRoom({preset,craft=preset?.craft ?? 'bandhani',shared,close}:Lett
         setBusy(true);
         url = await saveLetter(value);
         saved.current = {payload:value,url};
+        setActiveLink(url);
       }
       if (share && navigator.share) {
         await navigator.share({title:'A letter for you',url});
@@ -293,6 +309,7 @@ function LetterRoom({preset,craft=preset?.craft ?? 'bandhani',shared,close}:Lett
         {data && <div className="letter-receive">
           {step===2 ? <p>Tap the wax seal to open your letter.</p> : <>
             <button className="seal-action" onClick={writeBack}>Write back</button>
+            {/^#letter=[\w-]{22}$/.test(location.hash) && <Revoke token={location.hash.slice(8)} onDone={close}/>}
             <button disabled={!border.url} onClick={()=>keepsake(border.url,cut,to,body,from).catch(()=>report("Please use Print / Save PDF instead."))}>Save PNG</button>
             <button onClick={()=>window.print()}>Print / Save PDF</button>
             <button onClick={()=>go(2)}>Close letter</button>
@@ -319,6 +336,10 @@ function LetterRoom({preset,craft=preset?.craft ?? 'bandhani',shared,close}:Lett
             <span className="sr-only" role="status">{status.startsWith('http') ? 'Letter link available below' : status}</span>
             {status.startsWith('http') && <input aria-label="Letter link" readOnly value={status} onFocus={e=>e.target.select()} onClick={e=>e.currentTarget.select()}/>}
             {status===failure && <p>{failure}</p>}
+            {activeLink && saved.current?.payload===payload() && <Revoke key={activeLink} token={activeLink.split('#letter=')[1]} onDone={()=>{
+              saved.current=null; setActiveLink(''); report('Link revoked')
+            }}/>}
+            {status==='Link revoked' && <p>Link revoked</p>}
             <p className="dispatch-note"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg>Sharing saves an encrypted copy for 365 days. Anyone with the link can read it.</p>
             <div className="dispatch-edit">
               <button disabled={busy} onClick={()=>go(1)}><span aria-hidden="true">←</span> Edit design</button>

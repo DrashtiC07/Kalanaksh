@@ -44,7 +44,7 @@ export default defineConfig(({ mode }) => {
     name: 'site-metadata',
     configureServer(server) {
       // Development links only live until the local server stops.
-      const letters = new Map<string,string>();
+      const letters = new Map<string,{box:string,owner:string}>();
       server.middlewares.use('/api/letter', async (req,res) => {
         if (req.method !== 'POST' || req.headers['content-type'] !== 'application/json') return res.writeHead(400).end();
         let raw = '';
@@ -53,13 +53,18 @@ export default defineConfig(({ mode }) => {
           if (raw.length > 12500) return res.writeHead(413).end();
         }
         try {
-          const {id,box} = JSON.parse(raw);
+          const {id,box,owner,revoke} = JSON.parse(raw);
           if (typeof id !== 'string') throw Error();
-          if (typeof box === 'string' && !letters.has(id) && letters.size < 1000) {
-            letters.set(id,box);
+          if (revoke) {
+            if (!owner || letters.get(id)?.owner!==owner) return res.writeHead(404).end();
+            letters.delete(id);
             return res.end('OK');
           }
-          res.end(letters.get(id) ?? '');
+          if (typeof box === 'string' && !letters.has(id) && letters.size < 1000) {
+            letters.set(id,{box,owner});
+            return res.end('OK');
+          }
+          res.end(letters.get(id)?.box ?? '');
         } catch { res.writeHead(400).end(); }
       });
       // Local visits never increment the production database.
@@ -75,6 +80,7 @@ export default defineConfig(({ mode }) => {
     transformIndexHtml(html, ctx) {
       // Vite uses a blob worker while reconnecting after a local server restart.
       if (ctx.server) html = html.replace("default-src 'self';", "default-src 'self'; worker-src 'self' blob:;")
+      if (!ctx.server) html = html.replace("style-src 'self' 'unsafe-inline';", "style-src 'self'; style-src-attr 'unsafe-inline'; style-src-elem 'self';");
       const part = ctx.path.split('/').filter(Boolean).at(-1);
       return replaceMeta(html, part === 'letters' || part === 'studio' || part === 'credits' ? part : 'home');
     },
