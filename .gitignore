@@ -28,6 +28,16 @@ dist-lib
 # Local environment configuration
 .env*
 !.env.example
+.vercel/
+.npmrc
+*.pem
+*.p12
+*.pfx
+*.key
+*.keystore
+*.jks
+credentials.json
+service-account*.json
 .kilo/
 *.tgz
 /*.png
@@ -38,15 +48,20 @@ art-source/
 /public/lotus*.png
 /public/swan*.png
 
-/docs/SECURITY-AUDIT.md
 /public/postcard/**/*.png
 
 postcard-qa-final/
 postcard-pink-check/
 postcard-qa/
+
+# Local planning, personal guides and review notes
 PROJECT-SUMMARY.md
-docs/AUDIT.md
-docs/SECURITY-AUDIT.md
+/docs/private/
+/docs/AUDIT.md
+/docs/*-AUDIT.md
+/docs/FUTURE-LETTERS.md
+/docs/LETTER-PAYMENTS.md
+/docs/Kalanaksh-Guide.html
 
 pack-out/
 *-pack/
